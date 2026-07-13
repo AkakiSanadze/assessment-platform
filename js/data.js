@@ -1,4 +1,64 @@
 const ASSESSMENTS = {
+  "coffee-dependency": {
+    id: "coffee-dependency",
+    title: "☕ ყავაზე დამოკიდებულების ტესტი",
+    icon: "☕",
+    subtitle: "20-პუნქტიანი ტესტი — Physical, Emotional, Productivity, Identity",
+    description: "რამდენად ხარ დამოკიდებული ყავაზე? 4 კატეგორია, 20 კითხვა",
+    standalone: "coffee-dependency.html",
+    footer: "Based on behavioral psychology — caffeine dependency, tolerance, and withdrawal patterns",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Physical Dependency", icon: "🫀", weight: 0.35,
+        questions: [
+          { id: "A1", text: "დღეში 3+ ფინჯან ყავას ვსვამ" },
+          { id: "A2", text: "თუ ყავა არ დავლიე, მაქვს თავის ტკივილი" },
+          { id: "A3", text: "ყავის გამოტოვებას ფიზიკურად ვგრძნობ — თავის ტკივილი, დაღლილობა" },
+          { id: "A4", text: "დროთა განმავლობაში მეტი ყავა მჭირდება იგივე ეფექტისთვის" },
+          { id: "A5", text: "ყავის გარეშე ვგრძნობ ძლიერ დაღლილობას და ლეთარგიას" }
+        ]
+      },
+      {
+        id: "B", name: "Emotional Reliance", icon: "🧠", weight: 0.25,
+        questions: [
+          { id: "B1", text: "ყავის დალევა ჩემთვის რიტუალია, რომელსაც ვტკბები" },
+          { id: "B2", text: "ყავა მაუმჯობესებს გუნება-განწყობას" },
+          { id: "B3", text: "ყავის გარეშე ვხდები გაღიზიანებული" },
+          { id: "B4", text: "ყავა ჩემთვის კომფორტია — stress-ის დროს პირველ რიგში ყავას ვეძებ" },
+          { id: "B5", text: "ყავის სუნი და გემო უფრო მნიშვნელოვანია ვიდრე კოფეინი" }
+        ]
+      },
+      {
+        id: "C", name: "Productivity Crutch", icon: "⚡", weight: 0.25,
+        questions: [
+          { id: "C1", text: "სამუშაოს დაწყებამდე ყავა აუცილებლად მჭირდება" },
+          { id: "C2", text: "ყავის გარეშე კონცენტრაცია მიჭირს" },
+          { id: "C3", text: "ყავა ჩემი #1 productivity tool-ია" },
+          { id: "C4", text: "ყავის გარეშე ვერ ვახერხებ სამუშაო დავალებების შესრულებას" },
+          { id: "C5", text: "თუ ყავა არ მაქვს, სამუშაოს გადავდებ" }
+        ]
+      },
+      {
+        id: "D", name: "Identity & Social", icon: "🎭", weight: 0.15,
+        questions: [
+          { id: "D1", text: "ჩემი მეგობრები მიცნობენ როგორც \"ყავის მოყვარულს\"" },
+          { id: "D2", text: "ყავის შეხვედრები (coffee dates/meetings) ჩემი სოციალური ცხოვრების ნაწილია" },
+          { id: "D3", text: "ყავის გარეშე თავს არასრულფასოვნად ვგრძნობ" },
+          { id: "D4", text: "მიყვარს ყავის ახალი სახეობებისა და ყავახანების გამოცდა" },
+          { id: "D5", text: "\"მე ყავის ადამიანი ვარ\" — ეს ჩემი იმიჯის ნაწილია" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🆘 Coffee Dependent", desc: "სერიოზული დამოკიდებულება. ყავა აკონტროლებს შენს ცხოვრებას — ფიზიკურად, ემოციურად და პროდუქტიულობის დონეზე. სცადე თანდათანობით შემცირება: 1 ფინჯნით ნაკლები ყოველ კვირას, ან 1 დღე/კვირა ყავის გარეშე.", prob: "Dependency level: Critical", color: "#dc2626" },
+      { min: 70, grade: "B", label: "🚨 Functional Addict", desc: "დამოკიდებული ხარ, მაგრამ ჯერ ფუნქციონირებ. Physical withdrawal გაქვს, ყავა = productivity. სცადე 'კოფეინის არდადეგები' — weekend-ზე ყავის გარეშე, ან ჩაით ჩანაცვლება.", prob: "Dependency level: High", color: "#ef4444" },
+      { min: 55, grade: "C", label: "⚡ Habitual User", desc: "ყავა შენი ჩვევაა, მაგრამ ჯერ კონტროლის ქვეშ ხარ. გიყვარს რიტუალი, იყენებ productivity-სთვის. ყურადღება მიაქციე — თუ headache გაჩნდება ყავის გარეშე, ეს უკვე physical dependency-ის ნიშანია.", prob: "Dependency level: Moderate", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🔄 Ritual Drinker", desc: "რიტუალი გიყვარს, მაგრამ არ გჭირდება. ყავას ტკბები, მაგრამ უპრობლემოდ ჩაანაცვლებ. იდეალური balance — enjoy without dependency. გააგრძელე ასე!", prob: "Dependency level: Low", color: "#3b82f6" },
+      { min: 0,  grade: "F", label: "😌 Casual Sipper", desc: "ყავას სვამ, მაგრამ სრულიად თავისუფალი ხარ. არც physical dependency, არც emotional reliance. ყავა შენთვის უბრალოდ სასიამოვნო სასმელია — ისე, როგორც უნდა იყოს.", prob: "Dependency level: None", color: "#10b981" }
+    ]
+  },
   trader: {
     id: "trader",
     title: "ტრეიდერის Self-Assessment",

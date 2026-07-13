@@ -140,7 +140,10 @@ function renderCatalog() {
       card.appendChild(btn);
 
       card.addEventListener('click', function (id) {
-        return function () { window.location.href = 'assessment.html?id=' + id; };
+        return function () {
+          var target = ASSESSMENTS[id].standalone || 'assessment.html?id=' + id;
+          window.location.href = target;
+        };
       }(keys[ki]));
 
       grid.appendChild(card);
