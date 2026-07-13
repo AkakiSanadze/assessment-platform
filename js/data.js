@@ -250,5 +250,65 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "📋 Template User", desc: "You know basic patterns (role, format) but rely on templates without understanding why they work. Growth path: learn why templates work, experiment with variations, and start iterating based on output analysis.", prob: "Maturity: Template User", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🌱 Prompt Novice", desc: "You prompt like you search Google — short, unstructured, hoping for the best. The good news: basic structure (role, format, examples) improves output 10x immediately. Start with system prompts.", prob: "Maturity: Novice", color: "#dc2626" }
     ]
+  },
+  "vibe-coding": {
+    id: "vibe-coding",
+    title: "🎵 Vibe Coding Assessment",
+    icon: "🎵",
+    subtitle: "20-question test — AI Reliance, Understanding, Prompt Craft, Safety",
+    description: "What kind of vibe coder are you? Pure vibe? Strategic hybrid? Old guard purist?",
+    standalone: "vibe-coding.html",
+    footer: "Behavioral self-assessment — 4 dimensions of vibe coding style",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "AI Reliance", icon: "🤖", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I describe what I want in plain English and let AI write 90%+ of the code" },
+          { id: "A2", text: "I reach for an AI tool (Cursor, Copilot, Claude Code) before opening a text editor" },
+          { id: "A3", text: "I have written entire projects without manually typing a single line of code myself" },
+          { id: "A4", text: "If all AI tools go offline, I struggle to make progress — my workflow depends on them" },
+          { id: "A5", text: "I trust AI to make architectural decisions — which framework, how to structure files, etc." }
+        ]
+      },
+      {
+        id: "B", name: "Code Understanding", icon: "🧠", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I read every line of code AI generates before accepting or committing it" },
+          { id: "B2", text: "I understand all the code AI writes — I can explain it to someone else confidently" },
+          { id: "B3", text: "I catch subtle bugs in AI-generated code that the AI itself missed" },
+          { id: "B4", text: "When AI generates code I don't understand, I ask it to explain rather than blindly accepting" },
+          { id: "B5", text: "I can spot when AI is hallucinating or generating plausible-looking nonsense" }
+        ]
+      },
+      {
+        id: "C", name: "Prompt Craft", icon: "✍️", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I write detailed specifications for AI — not just 'make a website' but actual requirements" },
+          { id: "C2", text: "When output isn't right, I iterate on my prompt rather than manually editing the generated code" },
+          { id: "C3", text: "I break complex features into step-by-step prompts instead of one giant request" },
+          { id: "C4", text: "I provide context — file structure, existing patterns, coding conventions — before asking AI to code" },
+          { id: "C5", text: "I use system prompts and project-level instructions to guide AI behavior consistently" }
+        ]
+      },
+      {
+        id: "D", name: "Quality & Safety", icon: "🛡️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I run tests on AI-generated code — I don't deploy based on 'looks good to me'" },
+          { id: "D2", text: "I review AI-generated code for security vulnerabilities before merging" },
+          { id: "D3", text: "I keep AI-generated code in version control and review diffs carefully before committing" },
+          { id: "D4", text: "I refactor AI-generated code to match my project's style and patterns before shipping" },
+          { id: "D5", text: "I have a personal policy for what AI can and cannot do without human review" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🎵 Pure Vibe", desc: "Full send energy. You describe, AI codes, you ship. The diff is a suggestion. You trust the vibe. But watch out — blind trust in AI can lead to garbage code, security holes, and technical debt. Try reading the diff once in a while. Your future self will thank you.", prob: "Vibe: Pure", color: "#8b5cf6" },
+      { min: 70, grade: "B", label: "🧭 Vibe Navigator", desc: "You vibe hard, but you steer. Heavy AI use with active review. You understand what's generated and catch issues. The sweet spot between speed and quality. Push yourself: write more specs upfront, and learn to spot AI hallucinations.", prob: "Vibe: Guided", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚖️ Code Diplomat", desc: "You know when to vibe and when to code. Strategic AI use — you reach for AI for boilerplate and exploration, but write critical logic yourself. Balanced and effective. Your next level: deeper prompt craft and systematic AI output review.", prob: "Vibe: Hybrid", color: "#10b981" },
+      { min: 40, grade: "D", label: "🐢 Old Guard", desc: "You use AI, but with skepticism. Every line gets checked, every suggestion questioned. You're thorough but slow. The tools are better than you think. Try trusting AI for boilerplate and simple tasks — it will save you hours.", prob: "Vibe: Skeptical", color: "#f59e0b" },
+      { min: 0,  grade: "F", label: "🏛️ Purist", desc: "You write every line by hand. AI is just a fancy autocomplete or search engine to you. Respect for the craft, but you're leaving productivity on the table. AI won't replace you — but someone using AI will. Try vibe coding one small feature.", prob: "Vibe: Purist", color: "#ef4444" }
+    ]
   }
 };
