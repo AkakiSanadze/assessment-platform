@@ -61,10 +61,10 @@ const ASSESSMENTS = {
   },
   trader: {
     id: "trader",
-    title: "ტრეიდერის Self-Assessment",
+    title: "🧠 Trader Self-Assessment",
     icon: "🧠",
-    subtitle: "30-პუნქტიანი ტესტი — Barber, Lee, Liu & Odean",
-    description: "რისკის მართვა, ემოციური დისციპლინა, პროცესი, სწავლა",
+    subtitle: "30-question test — Barber, Lee, Liu & Odean",
+    description: "Risk Management, Emotional Discipline, Process, Learning",
     footer: "Based on Barber, Lee, Liu & Odean (2020) · 28-year longitudinal study",
     questionsPerCategory: 5,
     maxPerQuestion: 5,
@@ -75,11 +75,11 @@ const ASSESSMENTS = {
         icon: "🛡️",
         weight: 0.40,
         questions: [
-          { id: "A1", text: "მე 1%-ზე მეტს არ ვრისკავ ერთ trade-ში" },
-          { id: "A2", text: "Stop-loss-ს ყოველთვის ვდებ და არასდროს გადავაადგილებ" },
-          { id: "A3", text: "2 consecutive loss-ის შემდეგ — ვჩერდები 24h-ით" },
-          { id: "A4", text: "Position size-ს fixed-ად ვინახავ, 'conviction'-ით არ ვზრდი" },
-          { id: "A5", text: "10x+ leverage-ს არ ვიყენებ" }
+          { id: "A1", text: "I never risk more than 1% on a single trade" },
+          { id: "A2", text: "I always set a stop-loss and never move it" },
+          { id: "A3", text: "After 2 consecutive losses, I stop trading for 24 hours" },
+          { id: "A4", text: "I keep my position size fixed — I don't increase it based on 'conviction'" },
+          { id: "A5", text: "I never use 10x+ leverage" }
         ]
       },
       {
@@ -88,11 +88,11 @@ const ASSESSMENTS = {
         icon: "🧠",
         weight: 0.30,
         questions: [
-          { id: "B1", text: "Winning trade-ს euphoria-ს გარეშე ვხვდები — 'just another trade'" },
-          { id: "B2", text: "Losing trade-ს frustration-ის გარეშე ვიღებ — 'part of the game'" },
-          { id: "B3", text: "FOMO-ს არ ვემორჩილები — пропускаю trade-ს, მაგრამ non-ალ setup-ს" },
-          { id: "B4", text: "'დაბრუნების' (revenge) trade-ს არ ვხსნი — loss = stop, not double down" },
-          { id: "B5", text: "P&L-ს trade-ს შუაში არ ვამოწმებ — entry → SL → close, without checking" }
+          { id: "B1", text: "I handle winning trades without euphoria — it's 'just another trade'" },
+          { id: "B2", text: "I accept losing trades without frustration — 'part of the game'" },
+          { id: "B3", text: "I don't give in to FOMO — I skip trades that don't fit my setup" },
+          { id: "B4", text: "I never open a revenge trade — loss means stop, not double down" },
+          { id: "B5", text: "I don't check P&L mid-trade — entry → SL → close, without checking" }
         ]
       },
       {
@@ -101,11 +101,11 @@ const ASSESSMENTS = {
         icon: "📓",
         weight: 0.20,
         questions: [
-          { id: "C1", text: "Trade journal-ს ვაწარმოებ — entry, exit, emotion, screenshot" },
-          { id: "C2", text: "Weekly review — ვაანალიზებ რა იმუშავა, რა არა, რატომ" },
-          { id: "C3", text: "Strategy-ის rules-ებს 95%+ compliance-ს ვიცავ" },
-          { id: "C4", text: "Backtest-ს ვაკეთებ strategy-ის გამოყენებამდე" },
-          { id: "C5", text: "80% time-ს ველოდები, 20% time-ს ვაჭრობ — patience is skill" }
+          { id: "C1", text: "I keep a trade journal — entry, exit, emotion, screenshot" },
+          { id: "C2", text: "I do weekly reviews — analyze what worked, what didn't, and why" },
+          { id: "C3", text: "I follow my strategy rules with 95%+ compliance" },
+          { id: "C4", text: "I backtest my strategy before using it live" },
+          { id: "C5", text: "I spend 80% of my time waiting and 20% trading — patience is skill" }
         ]
       },
       {
@@ -114,20 +114,20 @@ const ASSESSMENTS = {
         icon: "📚",
         weight: 0.10,
         questions: [
-          { id: "D1", text: "3-5-წლიან learning curve-ს ვაღიარებ — 'I'm not ready yet'" },
-          { id: "D2", text: "'I know where BTC is going' — ეს ილუზიაა, მე ვერ ვიწინასწარმეტყველებ" },
-          { id: "D3", text: "Testnet-ზე 1-2 წელი მზად ვარ — ნულოვანი რისკი" },
-          { id: "D4", text: "'Get rich quick' — ის იმედი არ მაქვს, 97% fail rate-ს ვიღებ" },
-          { id: "D5", text: "97% failure rate-ს ვიცი — მისი ნაწილი ვიქნები (at least initially)" }
+          { id: "D1", text: "I accept a 3-5 year learning curve — 'I'm not ready yet'" },
+          { id: "D2", text: "\"I know where BTC is going\" — I recognize this is an illusion, I can't predict" },
+          { id: "D3", text: "I'm willing to spend 1-2 years on testnet — zero risk" },
+          { id: "D4", text: "I don't have 'get rich quick' hopes — I accept the 97% failure rate" },
+          { id: "D5", text: "I know the 97% failure rate — I'll be part of it (at least initially)" }
         ]
       }
     ],
     gradeBands: [
-      { min: 85, grade: "A", label: "🏆 მზად ხარ დასაწყებად", desc: "შენ გაქვს იმ 1-3%-ის პოტენციალი, ვინც წარმატებას აღწევს. მაგრამ 97% fails — იყავი ფხიზლად.", prob: "5-10%", color: "#10b981" },
-      { min: 70, grade: "B", label: "✅ კარგი საფუძველი", desc: "კარგი foundation გაქვს, მაგრამ 1-2 წელი Testnet-ზე გჭირდება. 95% market-ს ვერ სჯობნიან.", prob: "3-5%", color: "#3b82f6" },
-      { min: 55, grade: "C", label: "⚠️ დისციპლინაზე მუშაობა გჭირდება", desc: "Risk management-სა და emotional control-ზე მუშაობა გჭირდება. 2+ წელი Testnet-ზე.", prob: "1-3%", color: "#f59e0b" },
-      { min: 40, grade: "D", label: "🔴 მნიშვნელოვანი ხარვეზები", desc: "Risk management-ი სუსტია. 2-3 წელი Testnet-ზე, 1% rule-ის დამახსოვრება.", prob: "< 1%", color: "#ef4444" },
-      { min: 0,  grade: "F", label: "🚫 ჯერ არ ხარ მზად", desc: "97% failure rate-ს 99%-მდე ზრდი. Testnet-ზე 3+ წელი, 1% rule-ის სწავლა.", prob: "< 0.5%", color: "#dc2626" }
+      { min: 85, grade: "A", label: "🏆 Ready to Start", desc: "You have the potential of the 1-3% who succeed. But 97% fail — stay vigilant.", prob: "5-10%", color: "#10b981" },
+      { min: 70, grade: "B", label: "✅ Good Foundation", desc: "Solid foundation, but you need 1-2 years on testnet. 95% of the market can't be beaten.", prob: "3-5%", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚠️ Need Work on Discipline", desc: "You need to work on risk management and emotional control. 2+ years on testnet.", prob: "1-3%", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🔴 Significant Gaps", desc: "Risk management is weak. 2-3 years on testnet, learn the 1% rule.", prob: "< 1%", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🚫 Not Ready Yet", desc: "You're turning the 97% failure rate into 99%. 3+ years on testnet, learn the 1% rule.", prob: "< 0.5%", color: "#dc2626" }
     ]
   }
 };

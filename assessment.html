@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="container">
-    <a href="index.html" class="back-link">← უკან</a>
+    <a href="index.html" class="back-link">← Back</a>
 
     <header class="header assessment-header" id="assessmentHeader">
       <!-- Filled by app.js -->
@@ -17,22 +17,22 @@
 
     <div class="stats-bar" id="statsBar">
       <div class="stat-card">
-        <div class="stat-label">შევსებული</div>
+        <div class="stat-label">Answered</div>
         <div class="stat-value" id="answeredCount">0</div>
-        <div class="stat-sub">/ 20 კითხვა</div>
+        <div class="stat-sub">/ 20 questions</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">შენი ქულა</div>
+        <div class="stat-label">Your Score</div>
         <div class="stat-value" id="totalScore">—</div>
-        <div class="stat-sub">100-დან</div>
+        <div class="stat-sub">out of 100</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">დონე</div>
+        <div class="stat-label">Grade</div>
         <div class="stat-value" id="gradeDisplay">—</div>
-        <div class="stat-sub" id="gradeSub">შეავსე ტესტი</div>
+        <div class="stat-sub" id="gradeSub">Complete the test</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">წარმატების %</div>
+        <div class="stat-label">Success Prob.</div>
         <div class="stat-value" id="probDisplay">—</div>
         <div class="stat-sub">1-3% (best case)</div>
       </div>
@@ -40,7 +40,7 @@
 
     <div class="progress-container">
       <div class="progress-header">
-        <span class="progress-label">📊 პროგრესი</span>
+        <span class="progress-label">📊 Progress</span>
         <span class="progress-count" id="progressText">0/20</span>
       </div>
       <div class="progress-bar">
@@ -54,7 +54,7 @@
 
     <div class="results-section" id="resultsSection" style="display: none;">
       <div class="results-card">
-        <div class="results-title">🎯 შენი შედეგი</div>
+        <div class="results-title">🎯 Your Results</div>
         <div class="results-grade" id="finalGrade">—</div>
         <div class="results-label" id="finalLabel">—</div>
         <div class="results-desc" id="finalDesc">—</div>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-danger" id="resetBtn">🔄 თავიდან დაწყება</button>
+          <button class="btn btn-danger" id="resetBtn">🔄 Reset & Start Over</button>
         </div>
       </div>
     </div>

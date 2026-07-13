@@ -131,12 +131,12 @@ function renderCatalog() {
 
       var metaEl = document.createElement('div');
       metaEl.className = 'card-meta';
-      metaEl.textContent = totalQ + ' კითხვა · ' + catCount + ' კატეგორია';
+      metaEl.textContent = totalQ + ' questions · ' + catCount + ' categories';
       card.appendChild(metaEl);
 
       var btn = document.createElement('button');
       btn.className = 'card-btn';
-      btn.textContent = 'შევსება →';
+      btn.textContent = 'Take Test →';
       card.appendChild(btn);
 
       card.addEventListener('click', function (id) {
@@ -152,7 +152,7 @@ function renderCatalog() {
     if (!hasResults) {
       var empty = document.createElement('div');
       empty.className = 'empty-search';
-      empty.textContent = '🔍 ვერაფერი მოიძებნა';
+      empty.textContent = '🔍 No tests found';
       grid.appendChild(empty);
     }
   }
@@ -187,7 +187,7 @@ function initAssessment() {
   /* Update stat-sub text with real total */
   var answeredSub = document.querySelector('.stat-card:first-child .stat-sub');
   if (answeredSub) {
-    answeredSub.textContent = '/ ' + totalQ + ' კითხვა';
+    answeredSub.textContent = '/ ' + totalQ + ' questions';
   }
 
   document.getElementById('progressText').textContent = '0/' + totalQ;
@@ -224,7 +224,7 @@ function initAssessment() {
 }
 
 function showAssessmentError() {
-  document.title = 'ტესტი ვერ მოიძებნა — Self-Assessment';
+  document.title = 'Test not found — Self-Assessment';
 
   var container = document.querySelector('.container');
   if (!container) return;
@@ -245,18 +245,18 @@ function showAssessmentError() {
 
   var title = document.createElement('div');
   title.className = 'error-title';
-  title.textContent = 'ტესტი ვერ მოიძებნა';
+  title.textContent = 'Test not found';
   err.appendChild(title);
 
   var desc = document.createElement('div');
   desc.className = 'error-desc';
-  desc.textContent = 'ასეთი იდენტიფიკატორით ტესტი არ არსებობს.';
+  desc.textContent = 'No test found with this identifier.';
   err.appendChild(desc);
 
   var link = document.createElement('a');
   link.className = 'error-link';
   link.href = 'index.html';
-  link.textContent = '← მთავარ გვერდზე დაბრუნება';
+  link.textContent = '← Back to home';
   err.appendChild(link);
 
   container.appendChild(err);
@@ -494,9 +494,9 @@ function updateUI(assessment, ratings, storageKey) {
   }
   if (gradeSub) {
     if (answered === totalQ) {
-      gradeSub.textContent = 'დასრულებულია';
+      gradeSub.textContent = 'Completed';
     } else {
-      gradeSub.textContent = 'შეავსე ტესტი';
+      gradeSub.textContent = 'Complete the test';
     }
   }
 
