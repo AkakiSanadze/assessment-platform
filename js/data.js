@@ -130,4 +130,65 @@ const ASSESSMENTS = {
       { min: 0,  grade: "F", label: "🚫 Not Ready Yet", desc: "You're turning the 97% failure rate into 99%. 3+ years on testnet, learn the 1% rule.", prob: "< 0.5%", color: "#dc2626" }
     ]
   }
+,
+  "python-maturity": {
+    id: "python-maturity",
+    title: "🐍 Python Developer Maturity",
+    icon: "🐍",
+    subtitle: "20-question test — Clean Code, Testing, Architecture, Tooling",
+    description: "How mature are you as a Python developer? Not about what you know — about how you work.",
+    standalone: "python-maturity.html",
+    footer: "Behavioral self-assessment — 4 dimensions of development maturity",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Clean Code & Quality", icon: "✨", weight: 0.35,
+        questions: [
+          { id: "A1", text: "I use meaningful variable names — user_count over x or data" },
+          { id: "A2", text: "I write docstrings and type hints for every function I create" },
+          { id: "A3", text: "I refactor code to make it cleaner — even if it already works" },
+          { id: "A4", text: "I follow PEP 8 conventions without needing a linter to remind me" },
+          { id: "A5", text: "I actively participate in code reviews — both giving and receiving feedback" }
+        ]
+      },
+      {
+        id: "B", name: "Testing & Reliability", icon: "🧪", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I write tests for my code before or alongside the implementation" },
+          { id: "B2", text: "I practice test-driven development (TDD) — red, green, refactor" },
+          { id: "B3", text: "I track code coverage and aim for 80%+ in my projects" },
+          { id: "B4", text: "I test edge cases — empty inputs, type mismatches, boundary values" },
+          { id: "B5", text: "My tests run automatically in CI on every push" }
+        ]
+      },
+      {
+        id: "C", name: "Architecture & Design", icon: "🏗️", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I apply SOLID principles in my Python projects" },
+          { id: "C2", text: "I structure projects with clear separation — src/, tests/, docs/" },
+          { id: "C3", text: "I use design patterns (Factory, Strategy, Observer) when appropriate" },
+          { id: "C4", text: "I separate business logic from I/O — data, display, and logic are in different modules" },
+          { id: "C5", text: "I manage dependencies carefully — no pip install everything, I use explicit requirements" }
+        ]
+      },
+      {
+        id: "D", name: "Tooling & Workflow", icon: "🛠️", weight: 0.15,
+        questions: [
+          { id: "D1", text: "I use virtual environments (venv, conda, or uv) for every project" },
+          { id: "D2", text: "I use Git with branching strategy — feature branches, PRs, meaningful commits" },
+          { id: "D3", text: "I use the debugger (pdb/ipdb) regularly — not just print statements" },
+          { id: "D4", text: "I can set up a Python project from scratch — package structure, dependencies, entry points" },
+          { id: "D5", text: "I profile my code to find bottlenecks instead of guessing" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🐍 Python Architect", desc: "You don't just write code — you design systems. Your code is clean, tested, and well-architected. You mentor others, review PRs thoughtfully, and make architectural decisions. Keep contributing to OSS and sharing your knowledge.", prob: "Maturity: Expert", color: "#10b981" },
+      { min: 70, grade: "B", label: "💼 Professional Pythonista", desc: "Solid, reliable, and professional. Your code is clean and tested. You understand architecture and tooling. The gap between you and an Architect is mostly experience and scope. Focus on design patterns and mentoring.", prob: "Maturity: Professional", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🔨 Builder", desc: "You can build real applications, but there's room to grow. Focus on testing (write tests before refactoring), clean code (refactor mercilessly), and architecture (SOLID principles). The Builder-to-Professional jump is the hardest — and most rewarding.", prob: "Maturity: Intermediate", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🎮 Hobbyist", desc: "You can write scripts and small projects, but professional structure is missing. Start with: virtual environments, Git, and writing tests. The Hobbyist-to-Builder shift is where real growth happens.", prob: "Maturity: Beginner", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🌱 Novice", desc: "Every expert was once a beginner. Focus on fundamentals: meaningful variable names, project structure, and reading code. Follow PEP 8, use a linter, and write small projects. The journey of 10,000 hours starts with the first line of code.", prob: "Maturity: Novice", color: "#dc2626" }
+    ]
+  }
 };
