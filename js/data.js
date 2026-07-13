@@ -370,5 +370,69 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🌱 Curious Beginner", desc: "You've heard about Bitcoin and know it's 'digital gold', but can't explain how or why. Start with the basics: what is money, why 21 million, how mining works, and how to use a wallet safely.", prob: "Literacy: Beginner", color: "#f59e0b" },
       { min: 0,  grade: "F", label: "❓ Bitcoin Outsider", desc: "You know Bitcoin from headlines — volatile, scams, Elon Musk. But the real Bitcoin is deeper. Start with the Bitcoin whitepaper (9 pages), watch 'But how does Bitcoin actually work?' by 3Blue1Brown, and read 'The Bitcoin Standard'.", prob: "Literacy: Outsider", color: "#ef4444" }
     ]
+  },
+  "ai-ethics-literacy": {
+    id: "ai-ethics-literacy",
+    title: "🤖 AI Ethics & Safety Literacy",
+    icon: "🤖",
+    subtitle: "24-question test — Bias, Privacy, Accountability, Misuse",
+    description: "How ethically aware are you when working with AI? Measure your literacy across Bias, Privacy, Accountability, and Misuse Prevention.",
+    standalone: "ai-ethics-literacy.html",
+    footer: "Behavioral self-assessment based on AI ethics frameworks (NIST AI RMF, EU AI Act, AI Fairness 360)",
+    questionsPerCategory: 6,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Bias Awareness", icon: "⚖️", weight: 0.28,
+        questions: [
+          { id: "A1", text: "I check whether my training data represents diverse demographics before building an AI model." },
+          { id: "A2", text: "I can identify common sources of bias (sampling bias, labeling bias, historical bias) in AI systems." },
+          { id: "A3", text: "When I see an AI prediction that seems unfair, I investigate the root cause rather than accepting it." },
+          { id: "A4", text: "I consider how an AI model might perform differently across gender, race, age, or other demographic groups." },
+          { id: "A5", text: "I test AI outputs for fairness using established metrics before deploying to production." },
+          { id: "A6", text: "I understand the difference between statistical parity, equal opportunity, and other fairness metrics." }
+        ]
+      },
+      {
+        id: "B", name: "Privacy Consciousness", icon: "🔒", weight: 0.24,
+        questions: [
+          { id: "B1", text: "I review what personal data an AI system collects before I use or deploy it." },
+          { id: "B2", text: "I ensure that AI training data has been properly anonymized or de-identified." },
+          { id: "B3", text: "I understand the privacy implications of sharing data with third-party AI APIs." },
+          { id: "B4", text: "I know what data minimization means and apply it when designing AI solutions." },
+          { id: "B5", text: "I can explain the consent requirements for using personal data in AI systems." },
+          { id: "B6", text: "I stay informed about privacy regulations (GDPR, CCPA, etc.) that apply to AI systems." }
+        ]
+      },
+      {
+        id: "C", name: "Accountability Mindset", icon: "📋", weight: 0.24,
+        questions: [
+          { id: "C1", text: "I believe humans should always have the final say in high-stakes AI decisions." },
+          { id: "C2", text: "I document my AI model's decisions, limitations, and known failure modes for auditability." },
+          { id: "C3", text: "I know who is responsible when an AI system causes harm — and I believe that person is human, not the AI." },
+          { id: "C4", text: "I advocate for transparency and explainability in AI systems I build or work with." },
+          { id: "C5", text: "I support independent auditing and third-party review of AI systems for ethical compliance." },
+          { id: "C6", text: "I push back when I see AI being deployed without adequate human oversight or ethical review." }
+        ]
+      },
+      {
+        id: "D", name: "Misuse Prevention", icon: "🚫", weight: 0.24,
+        questions: [
+          { id: "D1", text: "I consider how the AI tools I build or use could be misused by bad actors." },
+          { id: "D2", text: "I implement safeguards (rate limits, content filters, authentication) to prevent AI abuse." },
+          { id: "D3", text: "I am aware of common AI misuse scenarios: deepfakes, automated harassment, and disinformation campaigns." },
+          { id: "D4", text: "I think twice before using AI for tasks where errors could cause real-world harm." },
+          { id: "D5", text: "I can clearly distinguish between legitimate AI use and potentially harmful applications." },
+          { id: "D6", text: "I follow responsible disclosure practices when I discover vulnerabilities in AI systems." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🛡️ Ethics Guardian", desc: "You embody AI ethics across all dimensions — bias awareness, privacy, accountability, and misuse prevention. You're the person others turn to for ethical guidance. Keep leading by example and mentoring those around you.", prob: "Guardian", color: "#10b981" },
+      { min: 70, grade: "B", label: "👁️ Conscious Practitioner", desc: "You have solid ethical awareness with clear strengths. You understand the landscape but have areas where deeper knowledge or consistent practice would help. Focus on your lowest-scoring category.", prob: "Conscious Practitioner", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🌱 Developing Awareness", desc: "You have a foundation and recognize that AI ethics matters. Some gaps exist in specific areas. Consistent learning and deliberate practice will elevate your maturity significantly.", prob: "Developing", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "⚠️ Limited Awareness", desc: "Your understanding of AI ethics is partial. You may recognize some risks but haven't developed consistent practices. Start with foundational concepts in your weakest category.", prob: "Limited", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "❌ Unaware", desc: "AI ethics is new territory for you. You haven't thought deeply about bias, privacy, accountability, or misuse. The good news: the journey starts here. Pick one category and begin learning today.", prob: "Unaware", color: "#dc2626" }
+    ]
   }
 };

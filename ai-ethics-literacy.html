@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ethics & Safety Literacy — Self-Assessment</title>
+<meta name="description" content="How ethically aware are you when working with AI? Measure your literacy across Bias, Privacy, Accountability, and Misuse Prevention.">
+<style>
+:root{--bg:#0c0f1a;--surface:#111827;--border:#1e293b;--text:#e2e8f0;--text-muted:#64748b;--text-dim:#475569;--blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:20px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code',monospace;--transition:200ms ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;padding:20px;min-height:100vh}
+a{color:var(--blue-light);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:820px;margin:0 auto}
+.header{text-align:center;padding:40px 0 32px}
+.header-icon{font-size:48px;margin-bottom:12px}
+.header h1{font-size:28px;font-weight:700;margin-bottom:8px}
+.header p{color:var(--text-muted);font-size:15px}
+.header-subtitle{color:var(--text-muted);font-size:14px;margin-top:4px}
+.header-footer{color:var(--text-dim);font-size:12px;margin-top:8px}
+
+/* Stats Bar */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center}
+.stat-label{font-size:12px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.stat-value{font-size:24px;font-weight:700;margin-bottom:2px;line-height:1.2}
+.stat-sub{font-size:11px;color:var(--text-dim)}
+
+/* Progress */
+.progress-container{margin-bottom:24px}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-label{font-size:14px;font-weight:500}
+.progress-count{font-size:13px;color:var(--text-muted);font-family:var(--font-mono)}
+.progress-bar{height:6px;background:var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--blue-light));border-radius:var(--radius-sm);transition:width 0.4s ease}
+
+/* Category */
+.category-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px}
+.category-header{display:flex;align-items:center;padding:16px 20px;cursor:pointer;user-select:none;transition:background var(--transition)}
+.category-header:hover{background:rgba(255,255,255,0.02)}
+.cat-icon{width:40px;height:40px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,0.04);flex-shrink:0;margin-right:14px}
+.cat-info{flex:1;min-width:0}
+.cat-name{font-size:16px;font-weight:600}
+.cat-weight{font-size:12px;color:var(--text-muted);margin-top:1px}
+.cat-score{font-size:15px;font-weight:600;color:var(--text-muted);margin-right:12px;font-family:var(--font-mono);white-space:nowrap}
+.cat-chevron{font-size:14px;color:var(--text-dim);transition:transform 0.3s ease;flex-shrink:0}
+.cat-chevron.open{transform:rotate(180deg)}
+.category-body{padding:0 20px 20px}
+
+/* Question */
+.question-item{padding:16px 0;border-top:1px solid var(--border)}
+.question-item:first-child{border-top:none}
+.question-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.question-badge{flex-shrink:0;width:32px;height:32px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text-muted);font-family:var(--font-mono)}
+.question-text{font-size:14px;line-height:1.5;padding-top:5px}
+
+/* Rating */
+.rating-group{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:42px}
+.rating-label{font-size:11px;color:var(--text-dim);white-space:nowrap}
+.rating-label-left{text-align:left}
+.rating-label-right{text-align:right}
+.rating-buttons{display:flex;gap:8px}
+.rating-btn{width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--border);background:#0f1825;color:var(--text-muted);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all var(--transition);display:flex;align-items:center;justify-content:center}
+.rating-btn:hover{border-color:var(--blue);color:var(--blue-light)}
+.rating-btn.selected-1{border-color:var(--red);background:rgba(239,68,68,0.15);color:#fca5a5}
+.rating-btn.selected-2{border-color:var(--orange);background:rgba(249,115,22,0.15);color:#fdba74}
+.rating-btn.selected-3{border-color:var(--yellow);background:rgba(234,179,8,0.15);color:#fde68a}
+.rating-btn.selected-4{border-color:#22c55e;background:rgba(34,197,94,0.15);color:#86efac}
+.rating-btn.selected-5{border-color:var(--purple);background:rgba(139,92,246,0.15);color:#c4b5fd}
+
+/* Results */
+.results-section{margin-bottom:32px}
+.results-card{background:linear-gradient(135deg,#111827 0%,#1a1a2e 100%);border:1px solid var(--border);border-radius:var(--radius-xl);padding:36px 28px;text-align:center}
+.results-title{font-size:18px;font-weight:600;margin-bottom:20px}
+.results-grade{font-size:72px;font-weight:900;line-height:1;margin-bottom:8px}
+.results-label{font-size:20px;font-weight:600;margin-bottom:12px}
+.results-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto 24px}
+
+/* Breakdown */
+.breakdown-item{margin-bottom:16px;text-align:left}
+.breakdown-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.breakdown-name{font-size:13px;font-weight:500}
+.breakdown-score{font-size:13px;color:var(--text-muted);font-family:var(--font-mono)}
+.breakdown-bar{height:8px;background:var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.breakdown-bar-fill{height:100%;border-radius:var(--radius-sm);transition:width 0.6s ease}
+
+/* Probability */
+.results-probability{margin-bottom:24px}
+.prob-badge{display:inline-block;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.3);border-radius:var(--radius);padding:10px 20px;font-size:14px;color:#c4b5fd}
+
+/* Buttons */
+.btn-group{display:flex;justify-content:center;gap:12px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-family:var(--font);cursor:pointer;transition:all var(--transition);border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--border);border-color:var(--blue-light)}
+.btn-danger{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#fca5a5}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+
+/* Footer */
+.footer{text-align:center;padding:32px 0;color:var(--text-dim);font-size:12px;border-top:1px solid var(--border);margin-top:32px}
+
+/* Recommendations */
+.recommendations-section{margin-bottom:32px}
+.recommendations-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:left}
+.recommendations-title{font-size:18px;font-weight:600;margin-bottom:20px;text-align:center}
+.recommendation-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.recommendation-item:first-child{border-top:none}
+.recommendation-icon{flex-shrink:0;font-size:18px;padding-top:2px}
+.recommendation-text{font-size:14px;color:var(--text-muted);line-height:1.5}
+.recommendation-category{font-size:12px;color:var(--text-dim);margin-top:4px}
+
+/* Scale Guide */
+.scale-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scale-guide-title{font-size:13px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.scale-guide-items{display:flex;gap:12px;flex-wrap:wrap}
+.scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim)}
+.scale-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text-muted);background:#0f1825}
+
+/* Responsive */
+@media(max-width:639px){
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .rating-group{padding-left:0;flex-wrap:wrap}
+  .rating-label{display:none}
+  .rating-btn{width:38px;height:38px}
+  .results-grade{font-size:56px}
+  .results-card{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header-icon">🤖</div>
+    <h1>AI Ethics & Safety Literacy</h1>
+    <div class="header-subtitle">How ethically aware are you when working with AI?</div>
+    <div class="header-footer">Bias Awareness · Privacy · Accountability · Misuse Prevention</div>
+  </header>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Answered</div>
+      <div class="stat-value" id="answeredCount">0</div>
+      <div class="stat-sub" id="totalQuestionsSub">/ 0 questions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Your Score</div>
+      <div class="stat-value" id="totalScore">—</div>
+      <div class="stat-sub">out of 100</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Grade</div>
+      <div class="stat-value" id="gradeDisplay">—</div>
+      <div class="stat-sub" id="gradeSub">Complete the test</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Profile</div>
+      <div class="stat-value" id="recDisplay">—</div>
+      <div class="stat-sub" id="recSub">Complete the test</div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-header">
+      <span class="progress-label">📊 Progress</span>
+      <span class="progress-count" id="progressText">0/0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Scale Guide -->
+  <div class="scale-guide">
+    <div class="scale-guide-title">📝 How to rate each statement:</div>
+    <div class="scale-guide-items">
+      <span class="scale-item"><span class="scale-num">1</span> Never</span>
+      <span class="scale-item"><span class="scale-num">2</span> Rarely</span>
+      <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
+      <span class="scale-item"><span class="scale-num">4</span> Often</span>
+      <span class="scale-item"><span class="scale-num">5</span> Always</span>
+    </div>
+  </div>
+
+  <!-- Categories Container -->
+  <div id="categoriesContainer"></div>
+
+  <!-- Recommendations Section (hidden until complete) -->
+  <div class="recommendations-section" id="recommendationsSection" style="display:none">
+    <div class="recommendations-card">
+      <div class="recommendations-title">🎯 Recommendations</div>
+      <div id="recommendationsList"></div>
+    </div>
+  </div>
+
+  <!-- Results Section (hidden until complete) -->
+  <div class="results-section" id="resultsSection" style="display:none">
+    <div class="results-card">
+      <div class="results-title">📊 Your Result</div>
+      <div class="results-grade" id="finalGrade">—</div>
+      <div class="results-label" id="finalLabel">—</div>
+      <div class="results-desc" id="finalDesc">—</div>
+
+      <div class="results-breakdown" id="resultsBreakdown"></div>
+
+      <div class="btn-group">
+        <button class="btn btn-danger" id="resetBtn">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   TEST DATA — AI Ethics & Safety Literacy
+   ═══════════════════════════════════════════════════════════════ */
+var TEST_DATA = {
+  id: "ai-ethics-literacy",
+  title: "AI Ethics & Safety Literacy",
+  icon: "🤖",
+  maxPerQuestion: 5,
+  categories: [
+    {
+      id: "A",
+      name: "Bias Awareness",
+      icon: "⚖️",
+      weight: 0.28,
+      questions: [
+        { id: "A1", text: "I check whether my training data represents diverse demographics before building an AI model." },
+        { id: "A2", text: "I can identify common sources of bias (sampling bias, labeling bias, historical bias) in AI systems." },
+        { id: "A3", text: "When I see an AI prediction that seems unfair, I investigate the root cause rather than accepting it." },
+        { id: "A4", text: "I consider how an AI model might perform differently across gender, race, age, or other demographic groups." },
+        { id: "A5", text: "I test AI outputs for fairness using established metrics before deploying to production." },
+        { id: "A6", text: "I understand the difference between statistical parity, equal opportunity, and other fairness metrics." }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Start by learning about common bias types in AI — sampling bias, labeling bias, and historical bias. Read case studies of real-world AI bias incidents (e.g., COMPAS, facial recognition failures). Resources: AI Fairness 360, Google's What-If Tool." },
+        { maxScore: 70, text: "Deepen your practice. Add fairness checks to your model evaluation pipeline. Experiment with fairness metrics (demographic parity, equal opportunity). Review your training data for representation gaps regularly." },
+        { maxScore: 100, text: "You have strong bias awareness. Mentor others, contribute to fairness research, and advocate for diverse data collection practices in your organization. Consider publishing model cards for your systems." }
+      ]
+    },
+    {
+      id: "B",
+      name: "Privacy Consciousness",
+      icon: "🔒",
+      weight: 0.24,
+      questions: [
+        { id: "B1", text: "I review what personal data an AI system collects before I use or deploy it." },
+        { id: "B2", text: "I ensure that AI training data has been properly anonymized or de-identified." },
+        { id: "B3", text: "I understand the privacy implications of sharing data with third-party AI APIs." },
+        { id: "B4", text: "I know what data minimization means and apply it when designing AI solutions." },
+        { id: "B5", text: "I can explain the consent requirements for using personal data in AI systems." },
+        { id: "B6", text: "I stay informed about privacy regulations (GDPR, CCPA, etc.) that apply to AI systems." }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Learn data privacy basics: what constitutes PII, how anonymization works, and what informed consent means. Understand key regulations (GDPR, CCPA) at a high level." },
+        { maxScore: 70, text: "Review your data handling practices end-to-end. Implement data minimization by default. Explore privacy-preserving techniques like differential privacy and federated learning." },
+        { maxScore: 100, text: "You're a privacy champion. Lead privacy impact assessments, educate teams on data governance, and stay current with evolving AI privacy regulations. Consider publishing dataset cards." }
+      ]
+    },
+    {
+      id: "C",
+      name: "Accountability Mindset",
+      icon: "📋",
+      weight: 0.24,
+      questions: [
+        { id: "C1", text: "I believe humans should always have the final say in high-stakes AI decisions." },
+        { id: "C2", text: "I document my AI model's decisions, limitations, and known failure modes for auditability." },
+        { id: "C3", text: "I know who is responsible when an AI system causes harm — and I believe that person is human, not the AI." },
+        { id: "C4", text: "I advocate for transparency and explainability in AI systems I build or work with." },
+        { id: "C5", text: "I support independent auditing and third-party review of AI systems for ethical compliance." },
+        { id: "C6", text: "I push back when I see AI being deployed without adequate human oversight or ethical review." }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Learn the fundamental principle that humans — not AI — are responsible for AI outcomes. Study frameworks like the NIST AI Risk Management Framework and the EU AI Act." },
+        { maxScore: 70, text: "Strengthen your documentation habits. Create model cards, dataset cards, and audit trails for your AI systems. Advocate for transparency in every project." },
+        { maxScore: 100, text: "You're an accountability leader. Drive governance initiatives, establish ethics review boards or processes, and promote explainable AI (XAI) practices in your organization." }
+      ]
+    },
+    {
+      id: "D",
+      name: "Misuse Prevention",
+      icon: "🚫",
+      weight: 0.24,
+      questions: [
+        { id: "D1", text: "I consider how the AI tools I build or use could be misused by bad actors." },
+        { id: "D2", text: "I implement safeguards (rate limits, content filters, authentication) to prevent AI abuse." },
+        { id: "D3", text: "I am aware of common AI misuse scenarios: deepfakes, automated harassment, and disinformation campaigns." },
+        { id: "D4", text: "I think twice before using AI for tasks where errors could cause real-world harm." },
+        { id: "D5", text: "I can clearly distinguish between legitimate AI use and potentially harmful applications." },
+        { id: "D6", text: "I follow responsible disclosure practices when I discover vulnerabilities in AI systems." }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Educate yourself on common AI misuse scenarios: deepfakes, disinformation, automated harassment, adversarial attacks, and dual-use risks. Follow AI safety and security news." },
+        { maxScore: 70, text: "Implement safeguards: rate limiting, output filtering, authentication, usage monitoring, and terms of use enforcement. Conduct threat modeling for your AI systems." },
+        { maxScore: 100, text: "You're a misuse prevention expert. Share knowledge through security reviews, red-teaming exercises, and developing responsible use guidelines. Advocate for pre-deployment safety testing." }
+      ]
+    }
+  ],
+  gradeBands: [
+    { min: 85, grade: "A", label: "🛡️ Ethics Guardian", desc: "You embody AI ethics across all dimensions — bias awareness, privacy, accountability, and misuse prevention. You're the person others turn to for ethical guidance. Keep leading by example and mentoring those around you.", prob: "Guardian", color: "#10b981" },
+    { min: 70, grade: "B", label: "👁️ Conscious Practitioner", desc: "You have solid ethical awareness with clear strengths. You understand the landscape but have areas where deeper knowledge or consistent practice would help. Focus on your lowest-scoring category.", prob: "Conscious Practitioner", color: "#3b82f6" },
+    { min: 55, grade: "C", label: "🌱 Developing Awareness", desc: "You have a foundation and recognize that AI ethics matters. Some gaps exist in specific areas. Consistent learning and deliberate practice will elevate your maturity significantly.", prob: "Developing", color: "#f59e0b" },
+    { min: 40, grade: "D", label: "⚠️ Limited Awareness", desc: "Your understanding of AI ethics is partial. You may recognize some risks but haven't developed consistent practices. Start with foundational concepts in your weakest category.", prob: "Limited", color: "#ef4444" },
+    { min: 0,  grade: "F", label: "❌ Unaware", desc: "AI ethics is new territory for you. You haven't thought deeply about bias, privacy, accountability, or misuse. The good news: the journey starts here. Pick one category and begin learning today.", prob: "Unaware", color: "#dc2626" }
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   ENGINE — Do not modify below this line
+   ═══════════════════════════════════════════════════════════════ */
+var STORAGE_KEY = 'ast_' + TEST_DATA.id;
+
+function ls(key, fallback) {
+  try { var d = localStorage.getItem(key); return d ? JSON.parse(d) : fallback; }
+  catch(e) { return fallback; }
+}
+function ss(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); return true; }
+  catch(e) { return false; }
+}
+
+function totalQuestions() {
+  var t = 0;
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++)
+    t += TEST_DATA.categories[ci].questions.length;
+  return t;
+}
+
+function answeredCount(ratings) {
+  var c = 0;
+  for (var k in ratings) { if (ratings.hasOwnProperty(k) && ratings[k] > 0) c++; }
+  return c;
+}
+
+function catScore(catId, ratings) {
+  var cat = null;
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++) {
+    if (TEST_DATA.categories[ci].id === catId) { cat = TEST_DATA.categories[ci]; break; }
+  }
+  if (!cat) return { sum: 0, count: 0, max: 0 };
+  var sum = 0, count = 0;
+  for (var qi = 0; qi < cat.questions.length; qi++) {
+    var q = cat.questions[qi];
+    if (ratings[q.id]) { sum += ratings[q.id]; count++; }
+  }
+  return { sum: sum, count: count, max: cat.questions.length * TEST_DATA.maxPerQuestion };
+}
+
+function calculateTotal(ratings) {
+  var total = 0, catScores = [];
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++) {
+    var cat = TEST_DATA.categories[ci];
+    var s = catScore(cat.id, ratings);
+    var pct = s.max > 0 ? (s.sum / s.max) * 100 : 0;
+    total += pct * (cat.weight || (1 / TEST_DATA.categories.length));
+    catScores.push({ id: cat.id, pct: pct, sum: s.sum, max: s.max, name: cat.name, icon: cat.icon });
+  }
+  return { total: total, catScores: catScores };
+}
+
+function getGrade(total) {
+  var sorted = TEST_DATA.gradeBands.slice().sort(function(a, b) { return b.min - a.min; });
+  for (var gi = 0; gi < sorted.length; gi++) {
+    if (total >= sorted[gi].min) return sorted[gi];
+  }
+  return sorted[sorted.length - 1];
+}
+
+function getCategoryRecommendations(ratings) {
+  var recs = [];
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++) {
+    var cat = TEST_DATA.categories[ci];
+    var s = catScore(cat.id, ratings);
+    var pct = s.max > 0 ? (s.sum / s.max) * 100 : 0;
+    if (cat.recommendations) {
+      for (var ri = 0; ri < cat.recommendations.length; ri++) {
+        var r = cat.recommendations[ri];
+        if (pct <= r.maxScore) {
+          recs.push({ icon: cat.icon, category: cat.name, text: r.text });
+          break;
+        }
+      }
+    }
+  }
+  return recs;
+}
+
+/* Render */
+function render() {
+  var container = document.getElementById('categoriesContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  var ratings = ls(STORAGE_KEY, {});
+  var totalQ = totalQuestions();
+
+  /* Update total questions label */
+  var sub = document.getElementById('totalQuestionsSub');
+  if (sub) sub.textContent = '/ ' + totalQ + ' questions';
+
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++) {
+    var cat = TEST_DATA.categories[ci];
+    var sec = document.createElement('div');
+    sec.className = 'category-section';
+
+    /* Header */
+    var header = document.createElement('div');
+    header.className = 'category-header';
+    var iconWrap = document.createElement('div');
+    iconWrap.className = 'cat-icon';
+    iconWrap.textContent = cat.icon;
+    header.appendChild(iconWrap);
+    var info = document.createElement('div');
+    info.className = 'cat-info';
+    var name = document.createElement('div');
+    name.className = 'cat-name';
+    name.textContent = cat.name;
+    info.appendChild(name);
+    var weight = document.createElement('div');
+    weight.className = 'cat-weight';
+    weight.textContent = 'Weight: ' + Math.round((cat.weight || (1 / TEST_DATA.categories.length)) * 100) + '%';
+    info.appendChild(weight);
+    header.appendChild(info);
+    var scoreEl = document.createElement('div');
+    scoreEl.className = 'cat-score';
+    scoreEl.id = 'catScore_' + cat.id;
+    scoreEl.textContent = '—';
+    header.appendChild(scoreEl);
+    var chevron = document.createElement('span');
+    chevron.className = 'cat-chevron';
+    chevron.textContent = '▼';
+    header.appendChild(chevron);
+    sec.appendChild(header);
+
+    /* Body */
+    var body = document.createElement('div');
+    body.className = 'category-body';
+    body.id = 'catBody_' + cat.id;
+    var openDefault = ci === 0;
+    if (!openDefault) body.style.display = 'none';
+    else chevron.classList.add('open');
+
+    for (var qi = 0; qi < cat.questions.length; qi++) {
+      var q = cat.questions[qi];
+      var qItem = document.createElement('div');
+      qItem.className = 'question-item';
+
+      var qHeader = document.createElement('div');
+      qHeader.className = 'question-header';
+      var badge = document.createElement('div');
+      badge.className = 'question-badge';
+      badge.textContent = q.id;
+      qHeader.appendChild(badge);
+      var qText = document.createElement('div');
+      qText.className = 'question-text';
+      qText.textContent = q.text;
+      qHeader.appendChild(qText);
+      qItem.appendChild(qHeader);
+
+      var ratingGroup = document.createElement('div');
+      ratingGroup.className = 'rating-group';
+      var leftLabel = document.createElement('span');
+      leftLabel.className = 'rating-label rating-label-left';
+      leftLabel.textContent = '❌ (never)';
+      ratingGroup.appendChild(leftLabel);
+      var btnWrap = document.createElement('div');
+      btnWrap.className = 'rating-buttons';
+
+      for (var ri = 1; ri <= TEST_DATA.maxPerQuestion; ri++) {
+        var btn = document.createElement('button');
+        btn.className = 'rating-btn';
+        btn.textContent = ri;
+        btn.dataset.value = ri;
+        if (ratings[q.id] === ri) btn.classList.add('selected-' + ri);
+        btn.addEventListener('click', (function(qId, val) {
+          return function() { setRating(qId, val); };
+        })(q.id, ri));
+        btnWrap.appendChild(btn);
+      }
+      ratingGroup.appendChild(btnWrap);
+      var rightLabel = document.createElement('span');
+      rightLabel.className = 'rating-label rating-label-right';
+      rightLabel.textContent = '✅ (always)';
+      ratingGroup.appendChild(rightLabel);
+      qItem.appendChild(ratingGroup);
+      body.appendChild(qItem);
+    }
+    sec.appendChild(body);
+    container.appendChild(sec);
+
+    /* Toggle */
+    header.addEventListener('click', (function(bodyEl, chevEl) {
+      return function() {
+        if (bodyEl.style.display === 'none') {
+          bodyEl.style.display = '';
+          chevEl.classList.add('open');
+        } else {
+          bodyEl.style.display = 'none';
+          chevEl.classList.remove('open');
+        }
+      };
+    })(body, chevron));
+  }
+
+  updateUI(ratings);
+
+  /* Reset */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+      var allBtns = document.querySelectorAll('.rating-btn');
+      for (var bi = 0; bi < allBtns.length; bi++) allBtns[bi].className = 'rating-btn';
+      updateUI({});
+    });
+  }
+}
+
+function setRating(qId, value) {
+  var ratings = ls(STORAGE_KEY, {});
+  ratings[qId] = value;
+  ss(STORAGE_KEY, ratings);
+  var fresh = ls(STORAGE_KEY, {});
+  var items = document.querySelectorAll('.question-item');
+  for (var i = 0; i < items.length; i++) {
+    var badge = items[i].querySelector('.question-badge');
+    if (!badge) continue;
+    var qId2 = badge.textContent;
+    var btns = items[i].querySelectorAll('.rating-btn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].className = 'rating-btn';
+      if (fresh[qId2] === parseInt(btns[j].textContent, 10))
+        btns[j].classList.add('selected-' + btns[j].textContent);
+    }
+  }
+  updateUI(fresh);
+}
+
+function updateUI(ratings) {
+  var totalQ = totalQuestions();
+  var answered = answeredCount(ratings);
+  var total = calculateTotal(ratings);
+  var grade = getGrade(total.total);
+
+  /* Stats */
+  var el = document.getElementById('answeredCount');
+  if (el) el.textContent = answered;
+  el = document.getElementById('totalScore');
+  if (el) el.textContent = answered > 0 ? Math.round(total.total) : '—';
+  el = document.getElementById('gradeDisplay');
+  if (el) {
+    if (answered === totalQ) { el.textContent = grade.grade; el.style.color = grade.color; }
+    else { el.textContent = '—'; el.style.color = ''; }
+  }
+  el = document.getElementById('gradeSub');
+  if (el) el.textContent = answered === totalQ ? 'Complete' : 'Complete the test';
+  el = document.getElementById('recDisplay');
+  if (el) {
+    if (answered === totalQ) { el.textContent = grade.label; el.style.color = grade.color; }
+    else { el.textContent = '—'; el.style.color = ''; }
+  }
+  el = document.getElementById('recSub');
+  if (el) el.textContent = answered === totalQ ? grade.label : 'Complete the test';
+
+  /* Progress */
+  el = document.getElementById('progressText');
+  if (el) el.textContent = answered + '/' + totalQ;
+  el = document.getElementById('progressFill');
+  if (el) el.style.width = (totalQ > 0 ? (answered / totalQ) * 100 : 0) + '%';
+
+  /* Category scores */
+  for (var ci = 0; ci < TEST_DATA.categories.length; ci++) {
+    var cat = TEST_DATA.categories[ci];
+    var s = catScore(cat.id, ratings);
+    var cel = document.getElementById('catScore_' + cat.id);
+    if (cel) cel.textContent = s.count > 0 ? s.sum + '/' + s.max : '—';
+  }
+
+  /* Results */
+  var resultsSection = document.getElementById('resultsSection');
+  if (resultsSection) {
+    resultsSection.style.display = answered === totalQ ? '' : 'none';
+  }
+  var recSection = document.getElementById('recommendationsSection');
+  if (recSection) {
+    recSection.style.display = answered === totalQ ? '' : 'none';
+  }
+
+  if (answered === totalQ) {
+    /* Final grade */
+    var fg = document.getElementById('finalGrade');
+    if (fg) { fg.textContent = grade.grade; fg.style.color = grade.color; }
+    var fl = document.getElementById('finalLabel');
+    if (fl) fl.textContent = grade.label;
+    var fd = document.getElementById('finalDesc');
+    if (fd) fd.textContent = grade.desc;
+
+    /* Breakdown */
+    var bd = document.getElementById('resultsBreakdown');
+    if (bd) {
+      bd.innerHTML = '';
+      for (var ci2 = 0; ci2 < total.catScores.length; ci2++) {
+        var cs = total.catScores[ci2];
+        var item = document.createElement('div');
+        item.className = 'breakdown-item';
+        var hdr = document.createElement('div');
+        hdr.className = 'breakdown-header';
+        var nm = document.createElement('span');
+        nm.className = 'breakdown-name';
+        nm.textContent = cs.icon + ' ' + cs.name;
+        hdr.appendChild(nm);
+        var sc = document.createElement('span');
+        sc.className = 'breakdown-score';
+        sc.textContent = cs.sum + '/' + cs.max;
+        hdr.appendChild(sc);
+        item.appendChild(hdr);
+        var bar = document.createElement('div');
+        bar.className = 'breakdown-bar';
+        var fill = document.createElement('div');
+        fill.className = 'breakdown-bar-fill';
+        fill.style.width = cs.pct + '%';
+        fill.style.background = grade.color || 'var(--blue)';
+        bar.appendChild(fill);
+        item.appendChild(bar);
+        bd.appendChild(item);
+      }
+    }
+
+    /* Recommendations */
+    var recList = document.getElementById('recommendationsList');
+    if (recList) {
+      recList.innerHTML = '';
+      var recs = getCategoryRecommendations(ratings);
+      for (var ri = 0; ri < recs.length; ri++) {
+        var rItem = document.createElement('div');
+        rItem.className = 'recommendation-item';
+        var rIcon = document.createElement('div');
+        rIcon.className = 'recommendation-icon';
+        rIcon.textContent = recs[ri].icon;
+        rItem.appendChild(rIcon);
+        var rText = document.createElement('div');
+        rText.className = 'recommendation-text';
+        rText.textContent = recs[ri].text;
+        rItem.appendChild(rText);
+        var rCat = document.createElement('div');
+        rCat.className = 'recommendation-category';
+        rCat.textContent = '— ' + recs[ri].category;
+        rText.appendChild(rCat);
+        recList.appendChild(rItem);
+      }
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>
