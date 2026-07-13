@@ -190,5 +190,65 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🎮 Hobbyist", desc: "You can write scripts and small projects, but professional structure is missing. Start with: virtual environments, Git, and writing tests. The Hobbyist-to-Builder shift is where real growth happens.", prob: "Maturity: Beginner", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🌱 Novice", desc: "Every expert was once a beginner. Focus on fundamentals: meaningful variable names, project structure, and reading code. Follow PEP 8, use a linter, and write small projects. The journey of 10,000 hours starts with the first line of code.", prob: "Maturity: Novice", color: "#dc2626" }
     ]
+  },
+  "prompt-engineering": {
+    id: "prompt-engineering",
+    title: "🤖 AI Prompt Engineering Maturity",
+    icon: "🤖",
+    subtitle: "20-question test — Precision, Context, Iteration, Advanced Techniques",
+    description: "How good are you at talking to AI? Not about knowing tools — about how you craft prompts.",
+    standalone: "prompt-engineering.html",
+    footer: "Behavioral self-assessment — 4 dimensions of prompt engineering maturity",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Precision & Clarity", icon: "🎯", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I specify exact output format (JSON, markdown, bullet points) before asking for content" },
+          { id: "A2", text: "I anticipate how the AI might misunderstand my request and preemptively clarify" },
+          { id: "A3", text: "I explicitly state what the AI should do AND what it should NOT do" },
+          { id: "A4", text: "When the AI follows instructions incorrectly, I diagnose why and fix the prompt — not repeat it" },
+          { id: "A5", text: "I design prompts that work correctly even when the input varies wildly — not just happy path" }
+        ]
+      },
+      {
+        id: "B", name: "Context Management", icon: "📋", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I use system prompts to set the AI's role, tone, and constraints before the first user message" },
+          { id: "B2", text: "I provide 2-3 examples (few-shot) when I need consistent output format" },
+          { id: "B3", text: "I design personas carefully — 'you are a senior engineer' vs specific traits relevant to the task" },
+          { id: "B4", text: "I vary the examples in few-shot prompts to cover different edge cases, not just identical patterns" },
+          { id: "B5", text: "I manage context window — trimming irrelevant history, summarizing prior turns, avoiding token waste" }
+        ]
+      },
+      {
+        id: "C", name: "Iteration & Evaluation", icon: "🔄", weight: 0.25,
+        questions: [
+          { id: "C1", text: "When a prompt fails, I change the prompt — not the model or luck" },
+          { id: "C2", text: "I have a standard way to evaluate prompt quality — I can tell when a prompt is 'good enough'" },
+          { id: "C3", text: "If the first response is wrong, I try a different approach — not repeat the same prompt louder" },
+          { id: "C4", text: "I run A/B tests on my prompts — compare two versions systematically, not just feeling" },
+          { id: "C5", text: "I test prompts with adversarial inputs — empty strings, conflicting instructions, injection attempts" }
+        ]
+      },
+      {
+        id: "D", name: "Advanced Techniques", icon: "⚡", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I use chain-of-thought prompting for reasoning tasks — 'let's think step by step' or similar" },
+          { id: "D2", text: "I use structured output schemas (JSON mode, function calling) instead of asking for 'raw text'" },
+          { id: "D3", text: "I break complex tasks into multi-step chains — first plan, then execute, then review" },
+          { id: "D4", text: "I adjust temperature, top-p, and max tokens based on the task — creative vs factual" },
+          { id: "D5", text: "I build prompts that call external tools (calculators, search, code execution) autonomously" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🤖 Prompt Architect", desc: "You don't just write prompts — you design prompt systems. You think in constraints, evaluation, edge cases, and agentic workflows. Your prompts are production-ready. Share your knowledge — write guides, create templates, mentor others.", prob: "Maturity: Master", color: "#10b981" },
+      { min: 70, grade: "B", label: "🛠️ Prompt Engineer", desc: "Solid engineering approach. You use structure, context, iteration, and advanced techniques deliberately. The gap between you and an Architect is system-level thinking — designing for reuse, evaluation, and autonomy. Push yourself to think beyond single prompts.", prob: "Maturity: Expert", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "✍️ Prompt Practitioner", desc: "You craft prompts deliberately — system prompts, few-shot, persona. But iteration and advanced techniques are areas to grow. Focus on: testing systematically, using chain-of-thought, and handling failure gracefully.", prob: "Maturity: Practitioner", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "📋 Template User", desc: "You know basic patterns (role, format) but rely on templates without understanding why they work. Growth path: learn why templates work, experiment with variations, and start iterating based on output analysis.", prob: "Maturity: Template User", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🌱 Prompt Novice", desc: "You prompt like you search Google — short, unstructured, hoping for the best. The good news: basic structure (role, format, examples) improves output 10x immediately. Start with system prompts.", prob: "Maturity: Novice", color: "#dc2626" }
+    ]
   }
 };
