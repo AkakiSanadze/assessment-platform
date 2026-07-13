@@ -82,6 +82,14 @@ a:hover{text-decoration:underline}
 .recommendation-icon{flex-shrink:0;font-size:18px;padding-top:2px}
 .recommendation-text{font-size:14px;color:var(--text-muted);line-height:1.5}
 .recommendation-category{font-size:12px;color:var(--text-dim);margin-top:4px}
+
+/* Scale Guide */
+.scale-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scale-guide-title{font-size:13px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.scale-guide-items{display:flex;gap:12px;flex-wrap:wrap}
+.scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim)}
+.scale-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text-muted);background:#0f1825}
+
 @media(max-width:639px){
   .stats-bar{grid-template-columns:repeat(2,1fr)}
   .rating-group{padding-left:0;flex-wrap:wrap}
@@ -103,34 +111,46 @@ a:hover{text-decoration:underline}
 
   <div class="stats-bar">
     <div class="stat-card">
-      <div class="stat-label">შევსებული</div>
+      <div class="stat-label">Answered</div>
       <div class="stat-value" id="answeredCount">0</div>
-      <div class="stat-sub" id="totalQuestionsSub">/ 20 კითხვა</div>
+      <div class="stat-sub" id="totalQuestionsSub">/ 20 questions</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">შენი ქულა</div>
+      <div class="stat-label">Your Score</div>
       <div class="stat-value" id="totalScore">—</div>
-      <div class="stat-sub">100-დან</div>
+      <div class="stat-sub">out of 100</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">დონე</div>
+      <div class="stat-label">Grade</div>
       <div class="stat-value" id="gradeDisplay">—</div>
-      <div class="stat-sub" id="gradeSub">შეავსე ტესტი</div>
+      <div class="stat-sub" id="gradeSub">Complete the test</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">რეკომენდაცია</div>
+      <div class="stat-label">Level</div>
       <div class="stat-value" id="recDisplay">—</div>
-      <div class="stat-sub" id="recSub">შეავსე ტესტი</div>
+      <div class="stat-sub" id="recSub">Complete the test</div>
     </div>
   </div>
 
   <div class="progress-container">
     <div class="progress-header">
-      <span class="progress-label">📊 პროგრესი</span>
+      <span class="progress-label">📊 Progress</span>
       <span class="progress-count" id="progressText">0/20</span>
     </div>
     <div class="progress-bar">
       <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Scale Guide -->
+  <div class="scale-guide">
+    <div class="scale-guide-title">📝 How to rate each statement:</div>
+    <div class="scale-guide-items">
+      <span class="scale-item"><span class="scale-num">1</span> Never</span>
+      <span class="scale-item"><span class="scale-num">2</span> Rarely</span>
+      <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
+      <span class="scale-item"><span class="scale-num">4</span> Often</span>
+      <span class="scale-item"><span class="scale-num">5</span> Always</span>
     </div>
   </div>
 
@@ -145,13 +165,13 @@ a:hover{text-decoration:underline}
 
   <div class="results-section" id="resultsSection" style="display:none">
     <div class="results-card">
-      <div class="results-title">📊 შენი შედეგი</div>
+      <div class="results-title">📊 Your Results</div>
       <div class="results-grade" id="finalGrade">—</div>
       <div class="results-label" id="finalLabel">—</div>
       <div class="results-desc" id="finalDesc">—</div>
       <div class="results-breakdown" id="resultsBreakdown"></div>
       <div class="btn-group">
-        <button class="btn btn-danger" id="resetBtn">🔄 თავიდან დაწყება</button>
+        <button class="btn btn-danger" id="resetBtn">🔄 Reset & Start Over</button>
       </div>
     </div>
   </div>
@@ -483,14 +503,14 @@ function updateUI(ratings) {
     else { el.textContent = '—'; el.style.color = ''; }
   }
   el = document.getElementById('gradeSub');
-  if (el) el.textContent = answered === totalQ ? 'დასრულებულია' : 'შეავსე ტესტი';
+  if (el) el.textContent = answered === totalQ ? 'Completed' : 'Complete the test';
   el = document.getElementById('recDisplay');
   if (el) {
     if (answered === totalQ) { el.textContent = grade.label; el.style.color = grade.color; }
     else { el.textContent = '—'; el.style.color = ''; }
   }
   el = document.getElementById('recSub');
-  if (el) el.textContent = answered === totalQ ? grade.label : 'შეავსე ტესტი';
+  if (el) el.textContent = answered === totalQ ? grade.label : 'Complete the test';
 
   el = document.getElementById('progressText');
   if (el) el.textContent = answered + '/' + totalQ;
