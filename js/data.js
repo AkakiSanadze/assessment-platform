@@ -310,5 +310,65 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🐢 Old Guard", desc: "You use AI, but with skepticism. Every line gets checked, every suggestion questioned. You're thorough but slow. The tools are better than you think. Try trusting AI for boilerplate and simple tasks — it will save you hours.", prob: "Vibe: Skeptical", color: "#f59e0b" },
       { min: 0,  grade: "F", label: "🏛️ Purist", desc: "You write every line by hand. AI is just a fancy autocomplete or search engine to you. Respect for the craft, but you're leaving productivity on the table. AI won't replace you — but someone using AI will. Try vibe coding one small feature.", prob: "Vibe: Purist", color: "#ef4444" }
     ]
+  },
+  "bitcoin-literacy": {
+    id: "bitcoin-literacy",
+    title: "₿ Bitcoin Literacy Assessment",
+    icon: "₿",
+    subtitle: "20-question test — Fundamentals, Economics, Technology, Security",
+    description: "How well do you really understand Bitcoin? Not about price — about what it is, how it works, and why it matters.",
+    standalone: "bitcoin-literacy.html",
+    footer: "Self-assessment — 4 dimensions of Bitcoin literacy",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Core Fundamentals", icon: "⛏️", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I know that Bitcoin's supply is capped at 21 million — and I understand why that number exists" },
+          { id: "A2", text: "I can explain Bitcoin's halving mechanism — how it works, when it happens, and why it matters" },
+          { id: "A3", text: "I can explain proof-of-work and why it's fundamentally different from proof-of-stake" },
+          { id: "A4", text: "I understand why Bitcoin transactions are immutable — once confirmed, they can't be reversed by anyone" },
+          { id: "A5", text: "I understand the game theory of Bitcoin mining — why miners follow the rules even without trust" }
+        ]
+      },
+      {
+        id: "B", name: "Economic Understanding", icon: "📈", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I understand that Bitcoin is sound money first, not an investment — the difference matters to me" },
+          { id: "B2", text: "I can explain why Bitcoin's fixed supply matters in a world where central banks print unlimited money" },
+          { id: "B3", text: "I can articulate why Bitcoin is different from gold — digital scarcity, verifiability, portability, divisibility" },
+          { id: "B4", text: "I understand Austrian economic concepts — Cantillon effect, time preference, malinvestment — and how Bitcoin relates" },
+          { id: "B5", text: "I understand Metcalfe's law and network effects as they apply to Bitcoin's valuation" }
+        ]
+      },
+      {
+        id: "C", name: "Technical Literacy", icon: "🔗", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I know the difference between a Bitcoin wallet and a crypto exchange — and I use a wallet, not an exchange, for storage" },
+          { id: "C2", text: "I understand UTXOs — that Bitcoin doesn't have 'balances', it has unspent transaction outputs" },
+          { id: "C3", text: "I understand the mempool — how transactions wait, fees are prioritized, and blocks are filled" },
+          { id: "C4", text: "I know why 6 confirmations is the standard for finality and how block time affects security" },
+          { id: "C5", text: "I understand the Lightning Network — how it works, why it exists, and its trade-offs vs on-chain" }
+        ]
+      },
+      {
+        id: "D", name: "Security & Self-Custody", icon: "🔒", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I know what a seed phrase (mnemonic) is — and I understand that whoever has it, owns the Bitcoin" },
+          { id: "D2", text: "I understand the principle of 'not your keys, not your coins' — and I practice self-custody" },
+          { id: "D3", text: "I use a hardware wallet (or similar cold storage) and understand the difference from hot wallets" },
+          { id: "D4", text: "I can identify common Bitcoin scams — dusting, fake wallets, phishing, recovery scams — and avoid them" },
+          { id: "D5", text: "I have a plan for inheritance of my Bitcoin — my family can access it if something happens to me" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "₿ Bitcoin Maximalist", desc: "You don't just understand Bitcoin — you live it. Game theory, Austrian economics, self-custody, Lightning Network. You can explain it to anyone. Keep deepening your knowledge and help onboard others. The rabbit hole goes deeper.", prob: "Literacy: Deep", color: "#f7931a" },
+      { min: 70, grade: "B", label: "🧠 Informed Bitcoiner", desc: "Solid understanding across the board. You know the fundamentals, economics, and security. The gap to Maximalist is mostly depth — Austrian economics, technical details, and Lightning. Keep reading and experimenting.", prob: "Literacy: Informed", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "💪 Competent User", desc: "You know the basics and have used Bitcoin. But there are gaps in economic understanding and technical depth. Focus on: why Bitcoin is sound money, how UTXOs work, and mastering self-custody.", prob: "Literacy: Competent", color: "#10b981" },
+      { min: 40, grade: "D", label: "🌱 Curious Beginner", desc: "You've heard about Bitcoin and know it's 'digital gold', but can't explain how or why. Start with the basics: what is money, why 21 million, how mining works, and how to use a wallet safely.", prob: "Literacy: Beginner", color: "#f59e0b" },
+      { min: 0,  grade: "F", label: "❓ Bitcoin Outsider", desc: "You know Bitcoin from headlines — volatile, scams, Elon Musk. But the real Bitcoin is deeper. Start with the Bitcoin whitepaper (9 pages), watch 'But how does Bitcoin actually work?' by 3Blue1Brown, and read 'The Bitcoin Standard'.", prob: "Literacy: Outsider", color: "#ef4444" }
+    ]
   }
 };

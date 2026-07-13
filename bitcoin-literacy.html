@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>₿ Bitcoin Literacy Assessment — Self-Assessment</title>
+<meta name="description" content="How well do you really understand Bitcoin? Not about price — about what it is, how it works, and why it matters.">
+<style>
+:root{--bg:#0c0f1a;--surface:#111827;--border:#1e293b;--text:#e2e8f0;--text-muted:#64748b;--text-dim:#475569;--blue:#3b82f6;--blue-light:#60a5fa;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--btc:#f7931a;--radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:20px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code',monospace;--transition:200ms ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;padding:20px;min-height:100vh}
+a{color:var(--blue-light);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:820px;margin:0 auto}
+.header{text-align:center;padding:40px 0 32px}
+.header-icon{font-size:48px;margin-bottom:12px}
+.header h1{font-size:28px;font-weight:700;margin-bottom:8px}
+.header p{color:var(--text-muted);font-size:15px}
+.header-subtitle{color:var(--text-muted);font-size:14px;margin-top:4px}
+.header-footer{color:var(--text-dim);font-size:12px;margin-top:8px}
+
+/* Stats Bar */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center}
+.stat-label{font-size:12px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.stat-value{font-size:24px;font-weight:700;margin-bottom:2px;line-height:1.2}
+.stat-sub{font-size:11px;color:var(--text-dim)}
+
+/* Progress */
+.progress-container{margin-bottom:24px}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-label{font-size:14px;font-weight:500}
+.progress-count{font-size:13px;color:var(--text-muted);font-family:var(--font-mono)}
+.progress-bar{height:6px;background:var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--btc),var(--orange));border-radius:var(--radius-sm);transition:width 0.4s ease}
+
+/* Category */
+.category-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px}
+.category-header{display:flex;align-items:center;padding:16px 20px;cursor:pointer;user-select:none;transition:background var(--transition)}
+.category-header:hover{background:rgba(255,255,255,0.02)}
+.cat-icon{width:40px;height:40px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,0.04);flex-shrink:0;margin-right:14px}
+.cat-info{flex:1;min-width:0}
+.cat-name{font-size:16px;font-weight:600}
+.cat-weight{font-size:12px;color:var(--text-muted);margin-top:1px}
+.cat-score{font-size:15px;font-weight:600;color:var(--text-muted);margin-right:12px;font-family:var(--font-mono);white-space:nowrap}
+.cat-chevron{font-size:14px;color:var(--text-dim);transition:transform 0.3s ease;flex-shrink:0}
+.cat-chevron.open{transform:rotate(180deg)}
+.category-body{padding:0 20px 20px}
+
+/* Question */
+.question-item{padding:16px 0;border-top:1px solid var(--border)}
+.question-item:first-child{border-top:none}
+.question-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.question-badge{flex-shrink:0;width:32px;height:32px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text-muted);font-family:var(--font-mono)}
+.question-text{font-size:14px;line-height:1.5;padding-top:5px}
+
+/* Rating */
+.rating-group{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:42px}
+.rating-label{font-size:11px;color:var(--text-dim);white-space:nowrap}
+.rating-label-left{text-align:left}
+.rating-label-right{text-align:right}
+.rating-buttons{display:flex;gap:8px}
+.rating-btn{width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--border);background:#0f1825;color:var(--text-muted);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all var(--transition);display:flex;align-items:center;justify-content:center}
+.rating-btn:hover{border-color:var(--blue);color:var(--blue-light)}
+.rating-btn.selected-1{border-color:var(--red);background:rgba(239,68,68,0.15);color:#fca5a5}
+.rating-btn.selected-2{border-color:var(--orange);background:rgba(249,115,22,0.15);color:#fdba74}
+.rating-btn.selected-3{border-color:var(--yellow);background:rgba(234,179,8,0.15);color:#fde68a}
+.rating-btn.selected-4{border-color:#22c55e;background:rgba(34,197,94,0.15);color:#86efac}
+.rating-btn.selected-5{border-color:var(--btc);background:rgba(247,147,26,0.15);color:#fbd38d}
+
+/* Results */
+.results-section{margin-bottom:32px}
+.results-card{background:linear-gradient(135deg,#111827 0%,#1c1208 100%);border:1px solid var(--border);border-radius:var(--radius-xl);padding:36px 28px;text-align:center}
+.results-title{font-size:18px;font-weight:600;margin-bottom:20px}
+.results-grade{font-size:72px;font-weight:900;line-height:1;margin-bottom:8px}
+.results-label{font-size:20px;font-weight:600;margin-bottom:12px}
+.results-desc{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:500px;margin:0 auto 24px}
+
+/* Breakdown */
+.breakdown-item{margin-bottom:16px;text-align:left}
+.breakdown-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.breakdown-name{font-size:13px;font-weight:500}
+.breakdown-score{font-size:13px;color:var(--text-muted);font-family:var(--font-mono)}
+.breakdown-bar{height:8px;background:var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.breakdown-bar-fill{height:100%;border-radius:var(--radius-sm);transition:width 0.6s ease}
+
+/* Buttons */
+.btn-group{display:flex;justify-content:center;gap:12px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-family:var(--font);cursor:pointer;transition:all var(--transition);border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--border);border-color:var(--blue-light)}
+.btn-danger{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#fca5a5}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+
+/* Footer */
+.footer{text-align:center;padding:32px 0;color:var(--text-dim);font-size:12px;border-top:1px solid var(--border);margin-top:32px}
+
+/* Recommendations */
+.recommendations-section{margin-bottom:32px}
+.recommendations-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:left}
+.recommendations-title{font-size:18px;font-weight:600;margin-bottom:20px;text-align:center}
+.recommendation-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.recommendation-item:first-child{border-top:none}
+.recommendation-icon{flex-shrink:0;font-size:18px;padding-top:2px}
+.recommendation-text{font-size:14px;color:var(--text-muted);line-height:1.5}
+.recommendation-category{font-size:12px;color:var(--text-dim);margin-top:4px}
+
+/* Scale Guide */
+.scale-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scale-guide-title{font-size:13px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.scale-guide-items{display:flex;gap:12px;flex-wrap:wrap}
+.scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim)}
+.scale-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text-muted);background:#0f1825}
+
+/* Responsive */
+@media(max-width:639px){
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .rating-group{padding-left:0;flex-wrap:wrap}
+  .rating-label{display:none}
+  .rating-btn{width:38px;height:38px}
+  .results-grade{font-size:56px}
+  .results-card{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header-icon">₿</div>
+    <h1>₿ Bitcoin Literacy Assessment</h1>
+    <div class="header-subtitle">How well do you really understand Bitcoin? Not about price — about what it is, how it works, and why it matters.</div>
+    <div class="header-footer">4 dimensions · 20 questions · Fundamentals, Economics, Technology, Security</div>
+  </header>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Answered</div>
+      <div class="stat-value" id="answeredCount">0</div>
+      <div class="stat-sub" id="totalQuestionsSub">/ 0 questions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Your Score</div>
+      <div class="stat-value" id="totalScore">—</div>
+      <div class="stat-sub">out of 100</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Grade</div>
+      <div class="stat-value" id="gradeDisplay">—</div>
+      <div class="stat-sub" id="gradeSub">Complete the test</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Literacy</div>
+      <div class="stat-value" id="recDisplay">—</div>
+      <div class="stat-sub" id="recSub">Complete the test</div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-header">
+      <span class="progress-label">📊 Progress</span>
+      <span class="progress-count" id="progressText">0/0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Scale Guide -->
+  <div class="scale-guide">
+    <div class="scale-guide-title">📝 How to rate each statement:</div>
+    <div class="scale-guide-items">
+      <span class="scale-item"><span class="scale-num">1</span> Never</span>
+      <span class="scale-item"><span class="scale-num">2</span> Rarely</span>
+      <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
+      <span class="scale-item"><span class="scale-num">4</span> Often</span>
+      <span class="scale-item"><span class="scale-num">5</span> Always</span>
+    </div>
+  </div>
+
+  <!-- Categories Container -->
+  <div id="categoriesContainer"></div>
+
+  <!-- Recommendations Section (hidden until complete) -->
+  <div class="recommendations-section" id="recommendationsSection" style="display:none">
+    <div class="recommendations-card">
+      <div class="recommendations-title">🎯 Recommendations</div>
+      <div id="recommendationsList"></div>
+    </div>
+  </div>
+
+  <!-- Results Section (hidden until complete) -->
+  <div class="results-section" id="resultsSection" style="display:none">
+    <div class="results-card">
+      <div class="results-title">📊 Your Result</div>
+      <div class="results-grade" id="finalGrade">—</div>
+      <div class="results-label" id="finalLabel">—</div>
+      <div class="results-desc" id="finalDesc">—</div>
+
+      <div class="results-breakdown" id="resultsBreakdown"></div>
+
+      <div class="btn-group">
+        <button class="btn btn-danger" id="resetBtn">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   TEST DATA
+   ═══════════════════════════════════════════════════════════════ */
+var TEST_DATA = {
+  id: "bitcoin-literacy",
+  title: "₿ Bitcoin Literacy Assessment",
+  icon: "₿",
+  maxPerQuestion: 5,
+  categories: [
+    {
+      id: "A", name: "Core Fundamentals", icon: "⛏️", weight: 0.30,
+      questions: [
+        { id: "A1", text: "I know that Bitcoin's supply is capped at 21 million — and I understand why that number exists" },
+        { id: "A2", text: "I can explain Bitcoin's halving mechanism — how it works, when it happens, and why it matters" },
+        { id: "A3", text: "I can explain proof-of-work and why it's fundamentally different from proof-of-stake" },
+        { id: "A4", text: "I understand why Bitcoin transactions are immutable — once confirmed, they can't be reversed by anyone" },
+        { id: "A5", text: "I understand the game theory of Bitcoin mining — why miners follow the rules even without trust" }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Start with the basics: read the Bitcoin whitepaper (9 pages), watch 'But how does Bitcoin actually work?' by 3Blue1Brown. Understand the 21M cap and what makes it different from fiat." },
+        { maxScore: 70, text: "Good fundamentals. Level up by understanding proof-of-work vs proof-of-stake, the game theory of mining, and why immutability is Bitcoin's superpower." },
+        { maxScore: 100, text: "Deep understanding. Share your knowledge — explain Bitcoin's fundamentals to a beginner, write a blog post, or contribute to Bitcoin educational resources." }
+      ]
+    },
+    {
+      id: "B", name: "Economic Understanding", icon: "📈", weight: 0.25,
+      questions: [
+        { id: "B1", text: "I understand that Bitcoin is sound money first, not an investment — the difference matters to me" },
+        { id: "B2", text: "I can explain why Bitcoin's fixed supply matters in a world where central banks print unlimited money" },
+        { id: "B3", text: "I can articulate why Bitcoin is different from gold — digital scarcity, verifiability, portability, divisibility" },
+        { id: "B4", text: "I understand Austrian economic concepts — Cantillon effect, time preference, malinvestment — and how Bitcoin relates" },
+        { id: "B5", text: "I understand Metcalfe's law and network effects as they apply to Bitcoin's valuation" }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Start with 'The Bitcoin Standard' by Saifedean Ammous. Learn what sound money is, why gold was money, and how Bitcoin improves on gold. Understand the Cantillon effect." },
+        { maxScore: 70, text: "Good economic understanding. Level up by studying Austrian economics, Metcalfe's law, and the history of monetary debasement. Read 'The Price of Tomorrow' by Jeff Booth." },
+        { maxScore: 100, text: "Economic depth. Write about Bitcoin's monetary properties, give a talk on sound money, or mentor others on the economic case for Bitcoin." }
+      ]
+    },
+    {
+      id: "C", name: "Technical Literacy", icon: "🔗", weight: 0.25,
+      questions: [
+        { id: "C1", text: "I know the difference between a Bitcoin wallet and a crypto exchange — and I use a wallet, not an exchange, for storage" },
+        { id: "C2", text: "I understand UTXOs — that Bitcoin doesn't have 'balances', it has unspent transaction outputs" },
+        { id: "C3", text: "I understand the mempool — how transactions wait, fees are prioritized, and blocks are filled" },
+        { id: "C4", text: "I know why 6 confirmations is the standard for finality and how block time affects security" },
+        { id: "C5", text: "I understand the Lightning Network — how it works, why it exists, and its trade-offs vs on-chain" }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "Learn the difference between a wallet and an exchange. Practice sending a small test transaction. Understand addresses, keys, and the blockchain explorer." },
+        { maxScore: 70, text: "Good technical understanding. Level up by learning about UTXOs, the mempool, and how fees work. Run a Bitcoin node if you haven't already." },
+        { maxScore: 100, text: "Technical mastery. Explore Lightning Network, learn about taproot, and consider running a Lightning node. Share your technical knowledge with others." }
+      ]
+    },
+    {
+      id: "D", name: "Security & Self-Custody", icon: "🔒", weight: 0.20,
+      questions: [
+        { id: "D1", text: "I know what a seed phrase (mnemonic) is — and I understand that whoever has it, owns the Bitcoin" },
+        { id: "D2", text: "I understand the principle of 'not your keys, not your coins' — and I practice self-custody" },
+        { id: "D3", text: "I use a hardware wallet (or similar cold storage) and understand the difference from hot wallets" },
+        { id: "D4", text: "I can identify common Bitcoin scams — dusting, fake wallets, phishing, recovery scams — and avoid them" },
+        { id: "D5", text: "I have a plan for inheritance of my Bitcoin — my family can access it if something happens to me" }
+      ],
+      recommendations: [
+        { maxScore: 40, text: "First rule: never share your seed phrase. Learn about hardware wallets, practice with small amounts, and understand the 'not your keys, not your coins' principle." },
+        { maxScore: 70, text: "Good security practices. Level up by using a hardware wallet, understanding multisig, and learning to identify common scams." },
+        { maxScore: 100, text: "Security master. Create an inheritance plan, document your security setup, and help friends and family secure their Bitcoin properly." }
+      ]
+    }
+  ],
+  gradeBands: [
+    { min: 85, grade: "A", label: "₿ Bitcoin Maximalist", desc: "You don't just understand Bitcoin — you live it. Game theory, Austrian economics, self-custody, Lightning Network. You can explain it to anyone. Keep deepening your knowledge and help onboard others. The rabbit hole goes deeper.", color: "#f7931a" },
+    { min: 70, grade: "B", label: "🧠 Informed Bitcoiner", desc: "Solid understanding across the board. You know the fundamentals, economics, and security. The gap to Maximalist is mostly depth — Austrian economics, technical details, and Lightning. Keep reading and experimenting.", color: "#3b82f6" },
+    { min: 55, grade: "C", label: "💪 Competent User", desc: "You know the basics and have used Bitcoin. But there are gaps in economic understanding and technical depth. Focus on: why Bitcoin is sound money, how UTXOs work, and mastering self-custody.", color: "#10b981" },
+    { min: 40, grade: "D", label: "🌱 Curious Beginner", desc: "You've heard about Bitcoin and know it's 'digital gold', but can't explain how or why. Start with the basics: what is money, why 21 million, how mining works, and how to use a wallet safely.", color: "#f59e0b" },
+    { min: 0,  grade: "F", label: "❓ Bitcoin Outsider", desc: "You know Bitcoin from headlines — volatile, scams, Elon Musk. But the real Bitcoin is deeper. Start with the Bitcoin whitepaper (9 pages), watch 'But how does Bitcoin actually work?' by 3Blue1Brown, and read 'The Bitcoin Standard'.", color: "#ef4444" }
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   ENGINE
+   ═══════════════════════════════════════════════════════════════ */
+var STORAGE_KEY = 'ast_' + TEST_DATA.id;
+function ls(k,f){try{var d=localStorage.getItem(k);return d?JSON.parse(d):f}catch(e){return f}}
+function ss(k,d){try{localStorage.setItem(k,JSON.stringify(d));return true}catch(e){return false}}
+function totalQuestions(){var t=0;for(var ci=0;ci<TEST_DATA.categories.length;ci++)t+=TEST_DATA.categories[ci].questions.length;return t}
+function answeredCount(r){var c=0;for(var k in r){if(r.hasOwnProperty(k)&&r[k]>0)c++}return c}
+function catScore(catId,r){var cat=null;for(var ci=0;ci<TEST_DATA.categories.length;ci++){if(TEST_DATA.categories[ci].id===catId){cat=TEST_DATA.categories[ci];break}}if(!cat)return{sum:0,count:0,max:0};var sum=0,count=0;for(var qi=0;qi<cat.questions.length;qi++){var q=cat.questions[qi];if(r[q.id]){sum+=r[q.id];count++}}return{sum:sum,count:count,max:cat.questions.length*TEST_DATA.maxPerQuestion}}
+function calculateTotal(r){var total=0,catScores=[];for(var ci=0;ci<TEST_DATA.categories.length;ci++){var cat=TEST_DATA.categories[ci];var s=catScore(cat.id,r);var pct=s.max>0?(s.sum/s.max)*100:0;total+=pct*(cat.weight||(1/TEST_DATA.categories.length));catScores.push({id:cat.id,pct:pct,sum:s.sum,max:s.max,name:cat.name,icon:cat.icon})}return{total:total,catScores:catScores}}
+function getGrade(t){var sorted=TEST_DATA.gradeBands.slice().sort(function(a,b){return b.min-a.min});for(var gi=0;gi<sorted.length;gi++){if(t>=sorted[gi].min)return sorted[gi]}return sorted[sorted.length-1]}
+function getCategoryRecommendations(r){var recs=[];for(var ci=0;ci<TEST_DATA.categories.length;ci++){var cat=TEST_DATA.categories[ci];var s=catScore(cat.id,r);var pct=s.max>0?(s.sum/s.max)*100:0;if(cat.recommendations){for(var ri=0;ri<cat.recommendations.length;ri++){var rec=cat.recommendations[ri];if(pct<=rec.maxScore){recs.push({icon:cat.icon,category:cat.name,text:rec.text});break}}}}return recs}
+function render(){var container=document.getElementById('categoriesContainer');if(!container)return;container.innerHTML='';var ratings=ls(STORAGE_KEY,{});var totalQ=totalQuestions();var sub=document.getElementById('totalQuestionsSub');if(sub)sub.textContent='/ '+totalQ+' questions';for(var ci=0;ci<TEST_DATA.categories.length;ci++){var cat=TEST_DATA.categories[ci];var sec=document.createElement('div');sec.className='category-section';var header=document.createElement('div');header.className='category-header';var iconWrap=document.createElement('div');iconWrap.className='cat-icon';iconWrap.textContent=cat.icon;header.appendChild(iconWrap);var info=document.createElement('div');info.className='cat-info';var name=document.createElement('div');name.className='cat-name';name.textContent=cat.name;info.appendChild(name);var weight=document.createElement('div');weight.className='cat-weight';weight.textContent='Weight: '+Math.round((cat.weight||(1/TEST_DATA.categories.length))*100)+'%';info.appendChild(weight);header.appendChild(info);var scoreEl=document.createElement('div');scoreEl.className='cat-score';scoreEl.id='catScore_'+cat.id;scoreEl.textContent='—';header.appendChild(scoreEl);var chevron=document.createElement('span');chevron.className='cat-chevron';chevron.textContent='▼';header.appendChild(chevron);sec.appendChild(header);var body=document.createElement('div');body.className='category-body';body.id='catBody_'+cat.id;var openDefault=ci===0;if(!openDefault)body.style.display='none';else chevron.classList.add('open');for(var qi=0;qi<cat.questions.length;qi++){var q=cat.questions[qi];var qItem=document.createElement('div');qItem.className='question-item';var qHeader=document.createElement('div');qHeader.className='question-header';var badge=document.createElement('div');badge.className='question-badge';badge.textContent=q.id;qHeader.appendChild(badge);var qText=document.createElement('div');qText.className='question-text';qText.textContent=q.text;qHeader.appendChild(qText);qItem.appendChild(qHeader);var ratingGroup=document.createElement('div');ratingGroup.className='rating-group';var leftLabel=document.createElement('span');leftLabel.className='rating-label rating-label-left';leftLabel.textContent='❌ (never)';ratingGroup.appendChild(leftLabel);var btnWrap=document.createElement('div');btnWrap.className='rating-buttons';for(var ri=1;ri<=TEST_DATA.maxPerQuestion;ri++){var btn=document.createElement('button');btn.className='rating-btn';btn.textContent=ri;btn.dataset.value=ri;if(ratings[q.id]===ri)btn.classList.add('selected-'+ri);btn.addEventListener('click',(function(qId,val){return function(){setRating(qId,val)}})(q.id,ri));btnWrap.appendChild(btn)}ratingGroup.appendChild(btnWrap);var rightLabel=document.createElement('span');rightLabel.className='rating-label rating-label-right';rightLabel.textContent='✅ (always)';ratingGroup.appendChild(rightLabel);qItem.appendChild(ratingGroup);body.appendChild(qItem)}sec.appendChild(body);container.appendChild(sec);header.addEventListener('click',(function(bodyEl,chevEl){return function(){if(bodyEl.style.display==='none'){bodyEl.style.display='';chevEl.classList.add('open')}else{bodyEl.style.display='none';chevEl.classList.remove('open')}}})(body,chevron))}updateUI(ratings);var resetBtn=document.getElementById('resetBtn');if(resetBtn){resetBtn.addEventListener('click',function(){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}var allBtns=document.querySelectorAll('.rating-btn');for(var bi=0;bi<allBtns.length;bi++)allBtns[bi].className='rating-btn';updateUI({})})}}
+function setRating(qId,value){var ratings=ls(STORAGE_KEY,{});ratings[qId]=value;ss(STORAGE_KEY,ratings);var fresh=ls(STORAGE_KEY,{});var items=document.querySelectorAll('.question-item');for(var i=0;i<items.length;i++){var badge=items[i].querySelector('.question-badge');if(!badge)continue;var qId2=badge.textContent;var btns=items[i].querySelectorAll('.rating-btn');for(var j=0;j<btns.length;j++){btns[j].className='rating-btn';if(fresh[qId2]===parseInt(btns[j].textContent,10))btns[j].classList.add('selected-'+btns[j].textContent)}}updateUI(fresh)}
+function updateUI(ratings){var totalQ=totalQuestions();var answered=answeredCount(ratings);var total=calculateTotal(ratings);var grade=getGrade(total.total);var el=document.getElementById('answeredCount');if(el)el.textContent=answered;el=document.getElementById('totalScore');if(el)el.textContent=answered>0?Math.round(total.total):'—';el=document.getElementById('gradeDisplay');if(el){if(answered===totalQ){el.textContent=grade.grade;el.style.color=grade.color}else{el.textContent='—';el.style.color=''}}el=document.getElementById('gradeSub');if(el)el.textContent=answered===totalQ?'Complete':'Complete the test';el=document.getElementById('recDisplay');if(el){if(answered===totalQ){el.textContent=grade.label;el.style.color=grade.color}else{el.textContent='—';el.style.color=''}}el=document.getElementById('recSub');if(el)el.textContent=answered===totalQ?grade.label:'Complete the test';el=document.getElementById('progressText');if(el)el.textContent=answered+'/'+totalQ;el=document.getElementById('progressFill');if(el)el.style.width=(totalQ>0?(answered/totalQ)*100:0)+'%';for(var ci=0;ci<TEST_DATA.categories.length;ci++){var cat=TEST_DATA.categories[ci];var s=catScore(cat.id,ratings);var cel=document.getElementById('catScore_'+cat.id);if(cel)cel.textContent=s.count>0?s.sum+'/'+s.max:'—'}var resultsSection=document.getElementById('resultsSection');if(resultsSection)resultsSection.style.display=answered===totalQ?'':'none';var recSection=document.getElementById('recommendationsSection');if(recSection)recSection.style.display=answered===totalQ?'':'none';if(answered===totalQ){var fg=document.getElementById('finalGrade');if(fg){fg.textContent=grade.grade;fg.style.color=grade.color}var fl=document.getElementById('finalLabel');if(fl)fl.textContent=grade.label;var fd=document.getElementById('finalDesc');if(fd)fd.textContent=grade.desc;var bd=document.getElementById('resultsBreakdown');if(bd){bd.innerHTML='';for(var ci2=0;ci2<total.catScores.length;ci2++){var cs=total.catScores[ci2];var item=document.createElement('div');item.className='breakdown-item';var hdr=document.createElement('div');hdr.className='breakdown-header';var nm=document.createElement('span');nm.className='breakdown-name';nm.textContent=cs.icon+' '+cs.name;hdr.appendChild(nm);var sc=document.createElement('span');sc.className='breakdown-score';sc.textContent=cs.sum+'/'+cs.max;hdr.appendChild(sc);item.appendChild(hdr);var bar=document.createElement('div');bar.className='breakdown-bar';var fill=document.createElement('div');fill.className='breakdown-bar-fill';fill.style.width=cs.pct+'%';fill.style.background=grade.color||'var(--blue)';bar.appendChild(fill);item.appendChild(bar);bd.appendChild(item)}}var recList=document.getElementById('recommendationsList');if(recList){recList.innerHTML='';var recs=getCategoryRecommendations(ratings);for(var ri=0;ri<recs.length;ri++){var rItem=document.createElement('div');rItem.className='recommendation-item';var rIcon=document.createElement('div');rIcon.className='recommendation-icon';rIcon.textContent=recs[ri].icon;rItem.appendChild(rIcon);var rText=document.createElement('div');rText.className='recommendation-text';rText.textContent=recs[ri].text;rItem.appendChild(rText);var rCat=document.createElement('div');rCat.className='recommendation-category';rCat.textContent='— '+recs[ri].category;rText.appendChild(rCat);recList.appendChild(rItem)}}}}
+document.addEventListener('DOMContentLoaded',render);
+</script>
+</body>
+</html>
