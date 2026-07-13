@@ -696,6 +696,14 @@ a:hover {
   margin-top: 4px;
 }
 
+/* ─── Scale Guide ─── */
+
+.scale-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scale-guide-title{font-size:13px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.scale-guide-items{display:flex;gap:12px;flex-wrap:wrap}
+.scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim)}
+.scale-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text-muted);background:#0f1825}
+
 /* ─── Responsive ─── */
 
 @media (max-width: 640px) {
