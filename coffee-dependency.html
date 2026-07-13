@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>☕ ყავაზე დამოკიდებულების ტესტი — Self-Assessment</title>
-<meta name="description" content="20-პუნქტიანი ტესტი — Physical, Emotional, Productivity, Identity">
+<title>☕ Coffee Dependency Test — Self-Assessment</title>
+<meta name="description" content="20-question test — Physical, Emotional, Productivity, Identity">
 <style>
 :root{--bg:#0c0f1a;--surface:#111827;--border:#1e293b;--text:#e2e8f0;--text-muted:#64748b;--text-dim:#475569;--blue:#3b82f6;--blue-light:#60a5fa;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:20px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code',monospace;--transition:200ms ease}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -96,8 +96,8 @@ a:hover{text-decoration:underline}
 <div class="container">
   <header class="header">
     <div class="header-icon">☕</div>
-    <h1>ყავაზე დამოკიდებულების ტესტი</h1>
-    <div class="header-subtitle">რამდენად ხარ დამოკიდებული ყავაზე? 4 კატეგორია, 20 კითხვა</div>
+    <h1>Coffee Dependency Test</h1>
+    <div class="header-subtitle">How dependent are you on coffee? 4 categories, 20 questions</div>
     <div class="header-footer">Physical, Emotional, Productivity, Identity</div>
   </header>
 
@@ -160,7 +160,7 @@ a:hover{text-decoration:underline}
 <script>
 var TEST_DATA = {
   id: "coffee-dependency",
-  title: "ყავაზე დამოკიდებულების ტესტი",
+  title: "Coffee Dependency Test",
   icon: "☕",
   maxPerQuestion: 5,
   categories: [
@@ -170,16 +170,16 @@ var TEST_DATA = {
       icon: "🫀",
       weight: 0.35,
       questions: [
-        { id: "A1", text: "დღეში 3+ ფინჯან ყავას ვსვამ" },
-        { id: "A2", text: "თუ ყავა არ დავლიე, მაქვს თავის ტკივილი" },
-        { id: "A3", text: "ყავის გამოტოვებას ფიზიკურად ვგრძნობ — თავის ტკივილი, დაღლილობა" },
-        { id: "A4", text: "დროთა განმავლობაში მეტი ყავა მჭირდება იგივე ეფექტისთვის" },
-        { id: "A5", text: "ყავის გარეშე ვგრძნობ ძლიერ დაღლილობას და ლეთარგიას" }
+        { id: "A1", text: "I drink 3+ cups of coffee per day" },
+        { id: "A2", text: "If I skip coffee, I get a headache" },
+        { id: "A3", text: "I physically feel skipping coffee — headache, fatigue, low energy" },
+        { id: "A4", text: "Over time, I need more coffee to get the same effect" },
+        { id: "A5", text: "Without coffee, I feel severe fatigue and lethargy" }
       ],
       recommendations: [
-        { maxScore: 40, text: "კარგი მაჩვენებელია — ფიზიკური დამოკიდებულება არ გაქვს. ყავა მხოლოდ სასიამოვნო სასმელია შენთვის." },
-        { maxScore: 70, text: "მსუბუქი ტოლერანტობა გაქვს. სცადე 1-2 დღით ყავის გამოტოვება — თუ headache ან დაღლილობა გაჩნდა, ეს physical dependency-ის ნიშანია." },
-        { maxScore: 100, text: "ფიზიკური დამოკიდებულება გაქვს. სცადე თანდათანობით შემცირება: 1 ფინჯნით ნაკლები ყოველ კვირას. თუ 3+ ფინჯანს სვამ, ჯერ 2-მდე დაწიე." }
+        { maxScore: 40, text: "Good — no physical dependency. Coffee is just a pleasant drink for you, not a need." },
+        { maxScore: 70, text: "Mild tolerance. Try skipping coffee for 1-2 days — if you get headaches or fatigue, that's a sign of physical dependency." },
+        { maxScore: 100, text: "Physical dependency detected. Try gradual reduction: 1 less cup per week. If you drink 3+ cups, cut to 2 first." }
       ]
     },
     {
@@ -188,16 +188,16 @@ var TEST_DATA = {
       icon: "🧠",
       weight: 0.25,
       questions: [
-        { id: "B1", text: "ყავის დალევა ჩემთვის რიტუალია, რომელსაც ვტკბები" },
-        { id: "B2", text: "ყავა მაუმჯობესებს გუნება-განწყობას" },
-        { id: "B3", text: "ყავის გარეშე ვხდები გაღიზიანებული" },
-        { id: "B4", text: "ყავა ჩემთვის კომფორტია — stress-ის დროს პირველ რიგში ყავას ვეძებ" },
-        { id: "B5", text: "ყავის სუნი და გემო უფრო მნიშვნელოვანია ვიდრე კოფეინი" }
+        { id: "B1", text: "Drinking coffee is a ritual I genuinely enjoy" },
+        { id: "B2", text: "Coffee improves my mood" },
+        { id: "B3", text: "Without coffee, I get irritable" },
+        { id: "B4", text: "Coffee is my comfort — when stressed, I reach for coffee first" },
+        { id: "B5", text: "The smell and taste of coffee matter more to me than the caffeine" }
       ],
       recommendations: [
-        { maxScore: 40, text: "ემოციურად ყავაზე არ ხარ დამოკიდებული. ყავა სასიამოვნოა, მაგრამ არ გჭირდება — ჯანსაღი ურთიერთობა." },
-        { maxScore: 70, text: "ყავა შენთვის კომფორტი და რიტუალია. კარგია, მაგრამ სცადე ხანდახან ჩაით ან სხვა თბილი სასმელით ჩანაცვლება." },
-        { maxScore: 100, text: "ყავა შენი ემოციური საყრდენია. თუ ყავის გარეშე გაღიზიანება გაქვს, იპოვე ალტერნატივები: მედიტაცია, მოკლე სეირნობა, ღრმა სუნთქვა." }
+        { maxScore: 40, text: "No emotional dependency. Coffee is enjoyable but not needed — a healthy relationship." },
+        { maxScore: 70, text: "Coffee is your comfort and ritual. That's fine, but try swapping it for tea or a warm alternative occasionally." },
+        { maxScore: 100, text: "Coffee is your emotional crutch. If you get irritable without it, find alternatives: meditation, a short walk, deep breathing." }
       ]
     },
     {
@@ -206,16 +206,16 @@ var TEST_DATA = {
       icon: "⚡",
       weight: 0.25,
       questions: [
-        { id: "C1", text: "სამუშაოს დაწყებამდე ყავა აუცილებლად მჭირდება" },
-        { id: "C2", text: "ყავის გარეშე კონცენტრაცია მიჭირს" },
-        { id: "C3", text: "ყავა ჩემი #1 productivity tool-ია" },
-        { id: "C4", text: "ყავის გარეშე ვერ ვახერხებ სამუშაო დავალებების შესრულებას" },
-        { id: "C5", text: "თუ ყავა არ მაქვს, სამუშაოს გადავდებ" }
+        { id: "C1", text: "I absolutely need coffee before starting work" },
+        { id: "C2", text: "Without coffee, I struggle to concentrate" },
+        { id: "C3", text: "Coffee is my #1 productivity tool" },
+        { id: "C4", text: "I can't complete work tasks without coffee" },
+        { id: "C5", text: "If I don't have coffee, I postpone my work" }
       ],
       recommendations: [
-        { maxScore: 40, text: "პროდუქტიულობა ყავაზე არ არის დამოკიდებული. შენი ენერგია შენშია — ყავა მხოლოდ ბონუსია." },
-        { maxScore: 70, text: "ყავა გეხმარება, მაგრამ ჯერ არ გაკონტროლებია. სცადე 1 დღე/კვირა ყავის გარეშე მუშაობა — აღმოაჩენ, რომ უფრო მეტი შეგიძლია ვიდრე გგონია." },
-        { maxScore: 100, text: "ყავა = productivity. ეს პრობლემაა, რადგან ყავის გარეშე მუშაობა არ შეგიძლია. ისწავლე ყავის გარეშე მუშაობა: დაიწყე 1 დღით/კვირაში, მერე 2-ით." }
+        { maxScore: 40, text: "Productivity is not dependent on coffee. Your energy comes from you — coffee is just a bonus." },
+        { maxScore: 70, text: "Coffee helps you, but it hasn't taken over yet. Try 1 day/week without coffee — you might surprise yourself." },
+        { maxScore: 100, text: "Coffee = productivity. This is a problem because you can't work without it. Start with 1 day/week coffee-free, then 2." }
       ]
     },
     {
@@ -224,25 +224,25 @@ var TEST_DATA = {
       icon: "🎭",
       weight: 0.15,
       questions: [
-        { id: "D1", text: "ჩემი მეგობრები მიცნობენ როგორც \"ყავის მოყვარულს\"" },
-        { id: "D2", text: "ყავის შეხვედრები (coffee dates/meetings) ჩემი სოციალური ცხოვრების ნაწილია" },
-        { id: "D3", text: "ყავის გარეშე თავს არასრულფასოვნად ვგრძნობ" },
-        { id: "D4", text: "მიყვარს ყავის ახალი სახეობებისა და ყავახანების გამოცდა" },
-        { id: "D5", text: "\"მე ყავის ადამიანი ვარ\" — ეს ჩემი იმიჯის ნაწილია" }
+        { id: "D1", text: "My friends know me as a 'coffee lover'" },
+        { id: "D2", text: "Coffee meetups (coffee dates, meetings) are part of my social life" },
+        { id: "D3", text: "Without coffee, I feel incomplete" },
+        { id: "D4", text: "I love trying new coffee varieties and coffee shops" },
+        { id: "D5", text: "\"I'm a coffee person\" — this is part of my identity" }
       ],
       recommendations: [
-        { maxScore: 40, text: "ყავა შენი იდენტობა არ არის — ჯანსაღი ურთიერთობა. ყავას სვამ, მაგრამ ეს არ განსაზღვრავს ვინ ხარ." },
-        { maxScore: 70, text: "ყავა შენი სოციალური ცხოვრების ნაწილია. კარგია, მაგრამ იპოვე არა-ყავის social activities — სეირნობა მეგობრებთან, სპორტი." },
-        { maxScore: 100, text: "ყავა შენი იდენტობაა. \"ყავის მოყვარული\" კარგი იარლიყია, მაგრამ თუ ამის გარეშე თავს არასრულფასოვნად გრძნობ, ეს უკვე identity dependency-ის ნიშანია." }
+        { maxScore: 40, text: "Coffee is not your identity — healthy relationship. You drink it, but it doesn't define you." },
+        { maxScore: 70, text: "Coffee is part of your social life. That's fine, but find non-coffee activities too — walks, sports, hobbies." },
+        { maxScore: 100, text: "Coffee is your identity. Being a 'coffee lover' is fine, but if you feel incomplete without it, that's identity dependency." }
       ]
     }
   ],
   gradeBands: [
-    { min: 85, grade: "A", label: "🆘 Coffee Dependent", desc: "სერიოზული დამოკიდებულება. ყავა აკონტროლებს შენს ცხოვრებას — ფიზიკურად, ემოციურად და პროდუქტიულობის დონეზე. სცადე თანდათანობით შემცირება: 1 ფინჯნით ნაკლები ყოველ კვირას, ან 1 დღე/კვირა ყავის გარეშე.", color: "#dc2626" },
-    { min: 70, grade: "B", label: "🚨 Functional Addict", desc: "დამოკიდებული ხარ, მაგრამ ჯერ ფუნქციონირებ. Physical withdrawal გაქვს, ყავა = productivity. სცადე 'კოფეინის არდადეგები' — weekend-ზე ყავის გარეშე, ან ჩაით ჩანაცვლება.", color: "#ef4444" },
-    { min: 55, grade: "C", label: "⚡ Habitual User", desc: "ყავა შენი ჩვევაა, მაგრამ ჯერ კონტროლის ქვეშ ხარ. გიყვარს რიტუალი, იყენებ productivity-სთვის. ყურადღება მიაქციე — თუ headache გაჩნდება ყავის გარეშე, ეს უკვე physical dependency-ის ნიშანია.", color: "#f59e0b" },
-    { min: 40, grade: "D", label: "🔄 Ritual Drinker", desc: "რიტუალი გიყვარს, მაგრამ არ გჭირდება. ყავას ტკბები, მაგრამ უპრობლემოდ ჩაანაცვლებ. იდეალური balance — enjoy without dependency. გააგრძელე ასე!", color: "#3b82f6" },
-    { min: 0,  grade: "F", label: "😌 Casual Sipper", desc: "ყავას სვამ, მაგრამ სრულიად თავისუფალი ხარ. არც physical dependency, არც emotional reliance. ყავა შენთვის უბრალოდ სასიამოვნო სასმელია — ისე, როგორც უნდა იყოს.", color: "#10b981" }
+    { min: 85, grade: "A", label: "🆘 Coffee Dependent", desc: "Serious dependency. Coffee controls your life — physically, emotionally, and productivity-wise. Try gradual reduction: 1 less cup per week, or 1 day/week coffee-free.", color: "#dc2626" },
+    { min: 70, grade: "B", label: "🚨 Functional Addict", desc: "You're dependent, but still functional. Physical withdrawal is present, coffee = productivity. Try 'caffeine holidays' — weekends without coffee, or swapping for tea.", color: "#ef4444" },
+    { min: 55, grade: "C", label: "⚡ Habitual User", desc: "Coffee is a habit, but still under control. You enjoy the ritual, use it for productivity. Watch out — if headaches appear without coffee, that's physical dependency starting.", color: "#f59e0b" },
+    { min: 40, grade: "D", label: "🔄 Ritual Drinker", desc: "You love the ritual, but don't need it. You enjoy coffee but can easily skip it. Ideal balance — enjoy without dependency. Keep it up!", color: "#3b82f6" },
+    { min: 0,  grade: "F", label: "😌 Casual Sipper", desc: "You drink coffee, but you're completely free. No physical dependency, no emotional reliance. Coffee is just a pleasant drink — the way it should be.", color: "#10b981" }
   ]
 };
 
