@@ -298,7 +298,10 @@ function renderCatalog() {
 
       var titleEl = document.createElement('div');
       titleEl.className = 'card-title';
-      titleEl.textContent = assessment.title;
+      /* Strip a leading emoji + whitespace so the big card icon is not duplicated next to the title.
+         Uses a broad emoji-range regex (covers ☕ 🐍 ₿ 🔥 etc.) and falls back to the original on no match. */
+      var cleanTitle = (assessment.title || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{20A0}-\u{20CF}]\s*/u, '');
+      titleEl.textContent = cleanTitle || assessment.title;
       titleGroup.appendChild(titleEl);
 
       var subEl = document.createElement('div');
