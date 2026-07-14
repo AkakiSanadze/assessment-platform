@@ -1084,6 +1084,10 @@ document.addEventListener('DOMContentLoaded', function () {
   initTheme();
   initShortcuts();
 
+  /* Theme toggle button click */
+  var themeBtn = document.getElementById('themeToggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
   /* Force SW refresh to pick up latest cache */
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
