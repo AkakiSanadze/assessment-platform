@@ -917,5 +917,86 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🔴 Struggling Freelancer", desc: "Multiple survival gaps are actively hurting your freelance career. The feast-famine cycle, weak boundaries, or tax problems are costing you money and peace of mind. Pick ONE category and commit to 3 specific actions this month — not all four at once. Small consistent wins build momentum. Many successful freelancers started exactly where you are.", prob: "Survival: At Risk", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🌱 Freelance Newcomer", desc: "Critical gaps across all survival dimensions. The good news: freelancing is a learnable skill, and every dimension is improvable. Start with two changes that will have the highest impact: (1) build a 3-month savings buffer (start with $50/week), and (2) set non-negotiable working hours. These two alone will dramatically improve your survival odds and reduce the stress that drives most freelancers back to regular employment.", prob: "Survival: Critical", color: "#dc2626" }
     ]
+  },
+  "adhd-self-screening": {
+    id: "adhd-self-screening",
+    title: "🧠 ADHD Self-Screening",
+    icon: "🧠",
+    subtitle: "20-question test — Focus, Hyperactivity, Executive Function, Coping",
+    tags: ["Health", "Psychology"],
+    description: "A self-awareness tool to understand your patterns of attention, energy, organization, and coping strategies. Not a diagnostic tool.",
+    standalone: "adhd-self-screening.html",
+    footer: "Based on ADHD behavioral research — Barkley (1997), Brown (2005), and WHO ASRS framework • For self-awareness only, not clinical diagnosis",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Focus", icon: "🎯", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I can maintain sustained attention on a single task for 30+ minutes without my mind wandering" },
+          { id: "A2", text: "When someone speaks to me, I listen fully without my attention drifting to other thoughts" },
+          { id: "A3", text: "I can read a book or article from start to finish without needing to re-read paragraphs" },
+          { id: "A4", text: "I complete tasks without getting sidetracked by other tasks that catch my attention" },
+          { id: "A5", text: "I can work in a quiet environment without feeling the need for constant background stimulation" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Try the Pomodoro Technique — 25 min focus, 5 min break. Start with just 2 cycles. Use a timer app to build the habit. Remove phone from the room during focus blocks." },
+          { maxScore: 70, text: "Your focus is functional but has room to grow. Identify your peak focus hours and schedule demanding tasks then. Reduce digital distractions with app blockers like Cold Turkey or Freedom." },
+          { maxScore: 100, text: "Strong attention control! Leverage this by tackling deep work first. Your focus is a foundation for quality output. Guard your focus time jealously." }
+        ]
+      },
+      {
+        id: "B", name: "Hyperactivity", icon: "⚡", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I feel comfortable sitting still during meetings or meals without needing to fidget or move" },
+          { id: "B2", text: "I think carefully before speaking or acting, rather than acting on impulse" },
+          { id: "B3", text: "My mind feels calm and settled, not constantly racing with multiple thoughts" },
+          { id: "B4", text: "I can wait patiently in lines or queues without feeling restless or agitated" },
+          { id: "B5", text: "I prefer one focused activity at a time rather than juggling many things at once" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Restlessness may be high. Try regular movement breaks — stand, stretch, or walk every 25 minutes. Fidget tools or standing desks can help channel energy. Practice the '3-second pause' before impulsive actions." },
+          { maxScore: 70, text: "You manage restlessness reasonably well. Physical activity (even a 15 min walk) helps regulate energy. Practice pausing before decisions — 'sleep on it' for non-urgent choices." },
+          { maxScore: 100, text: "Excellent impulse control and calm presence. You may be a source of steady energy for others. Guard quiet time in your schedule." }
+        ]
+      },
+      {
+        id: "C", name: "Executive Function", icon: "🧩", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I organize my tasks and schedule effectively without procrastinating on priorities" },
+          { id: "C2", text: "I consistently meet deadlines with time to spare" },
+          { id: "C3", text: "I break large projects into manageable steps and follow through on each step" },
+          { id: "C4", text: "I keep my physical space (desk, room, files) organized without letting clutter accumulate" },
+          { id: "C5", text: "I can estimate how long a task will take and plan accordingly" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "External structure is your friend. Use calendars, to-do lists, and phone reminders for everything. Break tasks into 5-minute micro-steps. Apps like Todoist or TickTick can help. The 2-minute rule: if it takes <2 min, do it now." },
+          { maxScore: 70, text: "Organization is improving. Try weekly planning sessions — Sunday evening, 15 minutes. One habit: 'everything has a home' (physical and digital). Set 3 priorities per day, not 10." },
+          { maxScore: 100, text: "Strong planning and organization skills. You can mentor others. Keep one system simple — don't over-engineer what works." }
+        ]
+      },
+      {
+        id: "D", name: "Coping", icon: "🛡️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I have specific strategies that help me stay focused and productive" },
+          { id: "D2", text: "When I feel overwhelmed by tasks, I use effective techniques to regain control" },
+          { id: "D3", text: "I have a support system (friends, family, or professionals) I can turn to for help" },
+          { id: "D4", text: "I practice self-compassion — I don't criticize myself harshly when I struggle with focus or organization" },
+          { id: "D5", text: "I regularly exercise, sleep well, and eat in ways that support my mental clarity" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Building coping skills is your priority. Start with ONE habit: 7+ hours sleep, daily movement, or 5 min mindfulness. Recovery is a skill, not a luxury. Consider tracking your mood and energy for 2 weeks to find patterns." },
+          { maxScore: 70, text: "You have some strategies but need resilience depth. Add one tool: journaling, therapy (if available), or a structured support group. Consistency matters more than intensity — 5 min daily beats 1 hour weekly." },
+          { maxScore: 100, text: "Your coping toolkit is strong — you bounce back well. Share what works with others. Stay vigilant: coping needs maintenance, not just acquisition." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🧭 Self-Aware Navigator", desc: "You have a strong understanding of your cognitive patterns and effective strategies in place. You navigate challenges with awareness and resilience. Keep refining your systems — your self-knowledge is your superpower.", prob: "Awareness: High", color: "#10b981" },
+      { min: 70, grade: "B", label: "🌱 Conscious Adaptor", desc: "You recognize your challenges and many strategies work well. Some areas could benefit from additional tools. Focus on strengthening your coping mechanisms in areas where you scored lower.", prob: "Awareness: Good", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🔍 Emerging Awareness", desc: "You're starting to identify patterns in your focus, energy, and organization. Some challenges are clear, but strategies are still developing. Explore one new coping technique per week.", prob: "Awareness: Moderate", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🌫️ Uncertain Explorer", desc: "Many aspects feel challenging and unclear. You may feel overwhelmed by daily demands. Consider journaling to track patterns — what times of day work best, what environments help, what drains you.", prob: "Awareness: Growing", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🌪️ Overwhelmed", desc: "Daily life feels like a struggle — focus, organization, and restlessness are significant challenges. Please remember: this is a self-awareness tool, not a diagnosis. If daily life feels unmanageable, consider speaking with a healthcare professional who can provide personalized guidance.", prob: "Awareness: Starting", color: "#dc2626" }
+    ]
   }
 };
