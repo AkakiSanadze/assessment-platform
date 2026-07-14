@@ -1,5 +1,5 @@
 /* Service Worker — offline-first for static assets */
-const CACHE_NAME = 'self-assess-v3';
+const CACHE_NAME = 'self-assess-v4';
 const STATIC_URLS = [
   '/',
   '/index.html',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Static assets — cache-first */
+  /* Static assets — network-first (stale-while-revalidate style) */
   if (
     url.pathname.startsWith('/css/') ||
     url.pathname.startsWith('/js/') ||
@@ -61,7 +61,13 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.json')
   ) {
     event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request))
+      fetch(request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }
