@@ -601,9 +601,39 @@ function renderResults(assessment, ratings, grade, total) {
   }
 }
 
+/* ─── Theme Toggle ─── */
+
+function initTheme() {
+  var saved = 'dark';
+  try { saved = localStorage.getItem('theme') || 'dark'; } catch(e) {}
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  var btn = document.getElementById('themeToggle');
+  if (btn) {
+    btn.textContent = saved === 'light' ? '☀️' : '🌙';
+  }
+}
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var isLight = html.getAttribute('data-theme') === 'light';
+  var next = isLight ? '' : 'light';
+  if (next) {
+    html.setAttribute('data-theme', 'light');
+  } else {
+    html.removeAttribute('data-theme');
+  }
+  try { localStorage.setItem('theme', next || 'dark'); } catch(e) {}
+  var btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = next ? '☀️' : '🌙';
+}
+
 /* ─── Init ─── */
 
 document.addEventListener('DOMContentLoaded', function () {
+  initTheme();
+
   var path = window.location.pathname;
   var isAssessment = path.indexOf('assessment.html') !== -1;
 
