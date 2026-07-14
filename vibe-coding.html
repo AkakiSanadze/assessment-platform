@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎵 Vibe Coding Assessment — Self-Assessment</title>
 <meta name="description" content="What kind of vibe coder are you? Pure vibe? Strategic hybrid? Old guard purist? 4 dimensions, 20 questions.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0f1a">
 <style>
 :root{--bg:#0c0f1a;--surface:#111827;--border:#1e293b;--text:#e2e8f0;--text-muted:#64748b;--text-dim:#475569;--blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:20px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code',monospace;--transition:200ms ease}
 [data-theme="light"]{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#0f172a;--text-muted:#64748b;--text-dim:#94a3b8;--blue:#2563eb;--blue-light:#3b82f6}
@@ -620,9 +622,15 @@ function updateUI(ratings) {
   }
 }
 
+function copyResults(){var el=document.getElementById('finalGrade');var label=document.getElementById('finalLabel');var desc=document.getElementById('finalDesc');var title=document.querySelector('.assessment-header h1')||document.querySelector('.header h1');var t=title?title.textContent:'Self-Assessment';var text='📋 '+t+'\n';text+='Grade: '+(el?el.textContent:'—')+'\n';text+='Label: '+(label?label.textContent:'—')+'\n';text+=(desc?desc.textContent:'')+'\n';text+='— assessment-platform-iota.vercel.app';if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){var btn=document.getElementById('shareBtn');if(btn){btn.textContent='✅ Copied!';setTimeout(function(){btn.textContent='📋 Copy Results';},2000)}})}}
+function saveHistory(assessment,grade,total){var hk='history_'+assessment.id;var h=[];try{h=JSON.parse(localStorage.getItem(hk))||[]}catch(e){}h.push({date:new Date().toISOString().slice(0,10),score:Math.round(total.total),grade:grade.grade,label:grade.label,color:grade.color});if(h.length>20)h=h.slice(-20);try{localStorage.setItem(hk,JSON.stringify(h))}catch(e){}}
+function loadHistory(id){var hk='history_'+id;try{return JSON.parse(localStorage.getItem(hk))||[]}catch(e){return[]}}
+function renderHistory(id){var c=document.getElementById('historyList');if(!c)return;var h=loadHistory(id);c.innerHTML='';if(h.length===0){c.innerHTML='<div class="history-item-empty">No previous results</div>';return}for(var i=h.length-1;i>=0;i--){var x=h[i];var d=document.createElement('div');d.className='history-item';d.innerHTML='<span>'+x.date+' — '+(x.label||'')+'</span><span class="history-item-grade" style="color:'+(x.color||'var(--blue)')+'">'+x.grade+' · '+x.score+'</span>';c.appendChild(d)}}
+function initShortcuts(){document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='r'||e.key==='R'){var r=document.getElementById('resetBtn')||document.getElementById('resetBtn2');if(r)r.click()}if(e.key==='t'||e.key==='T'){toggleTheme()}})}
 function initTheme(){var saved='dark';try{saved=localStorage.getItem('theme')||'dark'}catch(e){}if(saved==='light')document.documentElement.setAttribute('data-theme','light');var btn=document.getElementById('themeToggle');if(btn)btn.textContent=saved==='light'?'☀️':'🌙'}function toggleTheme(){var html=document.documentElement;var isLight=html.getAttribute('data-theme')==='light';var next=isLight?'':'light';if(next)html.setAttribute('data-theme','light');else html.removeAttribute('data-theme');try{localStorage.setItem('theme',next||'dark')}catch(e){}var btn=document.getElementById('themeToggle');if(btn)btn.textContent=next?'☀️':'🌙'}
 
-document.addEventListener('DOMContentLoaded', function(){initTheme();render();});
+document.addEventListener('DOMContentLoaded', function(){initTheme();initShortcuts();render();});
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>☕ Coffee Dependency Test — Self-Assessment</title>
 <meta name="description" content="20-question test — Physical, Emotional, Productivity, Identity">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c0f1a">
 <style>
 :root{--bg:#0c0f1a;--surface:#111827;--border:#1e293b;--text:#e2e8f0;--text-muted:#64748b;--text-dim:#475569;--blue:#3b82f6;--blue-light:#60a5fa;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:20px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code',monospace;--transition:200ms ease}
 [data-theme="light"]{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#0f172a;--text-muted:#64748b;--text-dim:#94a3b8;--blue:#2563eb;--blue-light:#3b82f6}
@@ -14,6 +16,7 @@ a{color:var(--blue-light);text-decoration:none}
 a:hover{text-decoration:underline}
 .nav-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px;background:rgba(12,15,26,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.nav-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text);text-decoration:none}.nav-brand:hover{text-decoration:none;color:var(--blue-light)}.nav-back{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-muted);text-decoration:none;padding:6px 12px;border-radius:var(--radius);transition:all var(--transition)}.nav-back:hover{color:var(--blue-light);background:rgba(59,130,246,0.1);text-decoration:none}
 [data-theme="light"] .nav-bar{background:rgba(248,250,252,0.85)}.nav-right{display:flex;align-items:center;gap:6px}.theme-toggle{background:none;border:none;cursor:pointer;font-size:16px;padding:6px;border-radius:var(--radius);color:var(--text-muted);transition:all var(--transition);line-height:1}.theme-toggle:hover{color:var(--blue-light);background:rgba(59,130,246,0.1)}
+.partial-results{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.partial-label{font-size:14px;color:var(--text-muted)}.partial-score{font-size:24px;font-weight:700;font-family:var(--font-mono)}.partial-grade{display:inline-block;font-size:28px;font-weight:900;margin-left:8px}.btn-share{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--blue-light)}.btn-share:hover{background:rgba(59,130,246,0.2)}.history-section{margin-top:16px;text-align:left}.history-toggle{font-size:13px;color:var(--text-muted);cursor:pointer;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);display:inline-flex;align-items:center;gap:6px;transition:all var(--transition)}.history-toggle:hover{color:var(--blue-light);border-color:var(--blue)}.history-list{margin-top:8px;max-height:200px;overflow-y:auto}.history-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:var(--radius-sm);font-size:13px;color:var(--text-muted)}.history-item:nth-child(odd){background:rgba(255,255,255,0.02)}.history-item-grade{font-weight:700;font-size:15px;font-family:var(--font-mono)}.history-item-empty{text-align:center;color:var(--text-dim);font-size:12px;padding:12px}
 .container{max-width:820px;margin:0 auto}
 .header{text-align:center;padding:40px 0 32px}
 .header-icon{font-size:48px;margin-bottom:12px}
@@ -155,6 +158,17 @@ a:hover{text-decoration:underline}
       <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
       <span class="scale-item"><span class="scale-num">4</span> Often</span>
       <span class="scale-item"><span class="scale-num">5</span> Always</span>
+    </div>
+  </div>
+
+  <!-- Partial Results -->
+  <div class="partial-results" id="partialResults" style="display:none">
+    <div>
+      <div class="partial-label" id="partialLabel">0/20 answered · estimated</div>
+    </div>
+    <div>
+      <span class="partial-score" id="partialScore">—</span>
+      <span class="partial-grade" id="partialGrade">—</span>
     </div>
   </div>
 
@@ -596,9 +610,15 @@ function updateUI(ratings) {
   }
 }
 
+function copyResults(){var el=document.getElementById('finalGrade');var label=document.getElementById('finalLabel');var desc=document.getElementById('finalDesc');var title=document.querySelector('.assessment-header h1')||document.querySelector('.header h1');var t=title?title.textContent:'Self-Assessment';var text='📋 '+t+'\n';text+='Grade: '+(el?el.textContent:'—')+'\n';text+='Label: '+(label?label.textContent:'—')+'\n';text+=(desc?desc.textContent:'')+'\n';text+='— assessment-platform-iota.vercel.app';if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){var btn=document.getElementById('shareBtn');if(btn){btn.textContent='✅ Copied!';setTimeout(function(){btn.textContent='📋 Copy Results';},2000)}})}}
+function saveHistory(assessment,grade,total){var hk='history_'+assessment.id;var h=[];try{h=JSON.parse(localStorage.getItem(hk))||[]}catch(e){}h.push({date:new Date().toISOString().slice(0,10),score:Math.round(total.total),grade:grade.grade,label:grade.label,color:grade.color});if(h.length>20)h=h.slice(-20);try{localStorage.setItem(hk,JSON.stringify(h))}catch(e){}}
+function loadHistory(id){var hk='history_'+id;try{return JSON.parse(localStorage.getItem(hk))||[]}catch(e){return[]}}
+function renderHistory(id){var c=document.getElementById('historyList');if(!c)return;var h=loadHistory(id);c.innerHTML='';if(h.length===0){c.innerHTML='<div class="history-item-empty">No previous results</div>';return}for(var i=h.length-1;i>=0;i--){var x=h[i];var d=document.createElement('div');d.className='history-item';d.innerHTML='<span>'+x.date+' — '+(x.label||'')+'</span><span class="history-item-grade" style="color:'+(x.color||'var(--blue)')+'">'+x.grade+' · '+x.score+'</span>';c.appendChild(d)}}
+function initShortcuts(){document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='r'||e.key==='R'){var r=document.getElementById('resetBtn')||document.getElementById('resetBtn2');if(r)r.click()}if(e.key==='t'||e.key==='T'){toggleTheme()}})}
 function initTheme(){var saved='dark';try{saved=localStorage.getItem('theme')||'dark'}catch(e){}if(saved==='light')document.documentElement.setAttribute('data-theme','light');var btn=document.getElementById('themeToggle');if(btn)btn.textContent=saved==='light'?'☀️':'🌙'}function toggleTheme(){var html=document.documentElement;var isLight=html.getAttribute('data-theme')==='light';var next=isLight?'':'light';if(next)html.setAttribute('data-theme','light');else html.removeAttribute('data-theme');try{localStorage.setItem('theme',next||'dark')}catch(e){}var btn=document.getElementById('themeToggle');if(btn)btn.textContent=next?'☀️':'🌙'}
 
-document.addEventListener('DOMContentLoaded', function(){initTheme();render();});
+document.addEventListener('DOMContentLoaded', function(){initTheme();initShortcuts();render();});
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

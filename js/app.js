@@ -545,6 +545,22 @@ function updateUI(assessment, ratings, storageKey) {
       resultsSection.style.display = 'none';
     }
   }
+
+  /* Partial results */
+  var partialEl = document.getElementById('partialResults');
+  if (partialEl) {
+    if (answered > 0 && answered < totalQ) {
+      partialEl.style.display = 'flex';
+      var pGrade = document.getElementById('partialGrade');
+      var pScore = document.getElementById('partialScore');
+      var pLabel = document.getElementById('partialLabel');
+      if (pScore) pScore.textContent = Math.round(total.total);
+      if (pGrade) { pGrade.textContent = grade.grade; pGrade.style.color = grade.color; }
+      if (pLabel) pLabel.textContent = answered + '/' + totalQ + ' answered · estimated';
+    } else {
+      partialEl.style.display = 'none';
+    }
+  }
 }
 
 function renderResults(assessment, ratings, grade, total) {
@@ -599,6 +615,10 @@ function renderResults(assessment, ratings, grade, total) {
     item.appendChild(bar);
     breakdown.appendChild(item);
   }
+
+  /* Save history & render */
+  saveHistory(assessment, grade, total);
+  renderHistory(assessment.id);
 }
 
 /* ─── Theme Toggle ─── */
@@ -629,10 +649,87 @@ function toggleTheme() {
   if (btn) btn.textContent = next ? '☀️' : '🌙';
 }
 
+/* ─── Share / Export ─── */
+
+function copyResults() {
+  var el = document.getElementById('finalGrade');
+  var label = document.getElementById('finalLabel');
+  var desc = document.getElementById('finalDesc');
+  var title = document.querySelector('.assessment-header h1') || document.querySelector('.header h1');
+  var t = title ? title.textContent : 'Self-Assessment';
+  var text = '📋 ' + t + '\n';
+  text += 'Grade: ' + (el ? el.textContent : '—') + '\n';
+  text += 'Label: ' + (label ? label.textContent : '—') + '\n';
+  text += (desc ? desc.textContent : '') + '\n';
+  text += '— assessment-platform-iota.vercel.app';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.getElementById('shareBtn');
+      if (btn) { btn.textContent = '✅ Copied!'; setTimeout(function(){ btn.textContent = '📋 Copy Results'; }, 2000); }
+    });
+  }
+}
+
+/* ─── History ─── */
+
+function saveHistory(assessment, grade, total) {
+  var historyKey = 'history_' + assessment.id;
+  var history = [];
+  try { history = JSON.parse(localStorage.getItem(historyKey)) || []; } catch(e) {}
+  history.push({
+    date: new Date().toISOString().slice(0, 10),
+    score: Math.round(total.total),
+    grade: grade.grade,
+    label: grade.label,
+    color: grade.color
+  });
+  if (history.length > 20) history = history.slice(-20);
+  try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch(e) {}
+}
+
+function loadHistory(assessmentId) {
+  var historyKey = 'history_' + assessmentId;
+  try { return JSON.parse(localStorage.getItem(historyKey)) || []; } catch(e) { return []; }
+}
+
+function renderHistory(assessmentId) {
+  var container = document.getElementById('historyList');
+  if (!container) return;
+  var history = loadHistory(assessmentId);
+  container.innerHTML = '';
+  if (history.length === 0) {
+    container.innerHTML = '<div class="history-item-empty">No previous results</div>';
+    return;
+  }
+  for (var i = history.length - 1; i >= 0; i--) {
+    var h = history[i];
+    var item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML = '<span>' + h.date + ' — ' + (h.label || '') + '</span><span class="history-item-grade" style="color:' + (h.color || 'var(--blue)') + '">' + h.grade + ' · ' + h.score + '</span>';
+    container.appendChild(item);
+  }
+}
+
+/* ─── Keyboard Shortcuts ─── */
+
+function initShortcuts() {
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'r' || e.key === 'R') {
+      var reset = document.getElementById('resetBtn') || document.getElementById('resetBtn2');
+      if (reset) reset.click();
+    }
+    if (e.key === 't' || e.key === 'T') {
+      toggleTheme();
+    }
+  });
+}
+
 /* ─── Init ─── */
 
 document.addEventListener('DOMContentLoaded', function () {
   initTheme();
+  initShortcuts();
 
   var path = window.location.pathname;
   var isAssessment = path.indexOf('assessment.html') !== -1;

@@ -6,6 +6,8 @@
   <title>ტესტი — Self-Assessment</title>
   <meta name="description" content="თვითშეფასების ტესტი">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c0f1a">
 </head>
 <body>
   <nav class="nav-bar">
@@ -65,6 +67,17 @@
       </div>
     </div>
 
+    <!-- Partial Results -->
+    <div class="partial-results" id="partialResults" style="display: none;">
+      <div>
+        <div class="partial-label" id="partialLabel">0/20 answered · estimated</div>
+      </div>
+      <div>
+        <span class="partial-score" id="partialScore">—</span>
+        <span class="partial-grade" id="partialGrade">—</span>
+      </div>
+    </div>
+
     <div id="categoriesContainer">
       <!-- Filled by app.js -->
     </div>
@@ -87,7 +100,13 @@
         </div>
 
         <div class="btn-group">
+          <button class="btn btn-share" id="shareBtn" onclick="copyResults()">📋 Copy Results</button>
           <button class="btn btn-danger" id="resetBtn">🔄 Reset & Start Over</button>
+        </div>
+
+        <div class="history-section">
+          <button class="history-toggle" onclick="var l=document.getElementById('historyList');l.style.display=l.style.display==='none'?'':'none';renderHistory(document.querySelector('.assessment-header h1')?location.search.split('=')[1]:'')">📜 History <span id="historyCount"></span></button>
+          <div class="history-list" id="historyList" style="display: none;"></div>
         </div>
       </div>
     </div>
@@ -103,5 +122,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
