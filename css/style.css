@@ -1102,10 +1102,20 @@ a:hover {
   color: #fca5a5;
 }
 
+[data-theme="light"] .rating-btn.selected-1 {
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+
 .rating-btn.selected-2 {
   border-color: var(--orange);
   background: rgba(249, 115, 22, 0.15);
   color: #fdba74;
+}
+
+[data-theme="light"] .rating-btn.selected-2 {
+  background: rgba(249, 115, 22, 0.08);
+  color: #c2410c;
 }
 
 .rating-btn.selected-3 {
@@ -1114,16 +1124,31 @@ a:hover {
   color: #fde68a;
 }
 
+[data-theme="light"] .rating-btn.selected-3 {
+  background: rgba(234, 179, 8, 0.08);
+  color: #a16207;
+}
+
 .rating-btn.selected-4 {
   border-color: #22c55e;
   background: rgba(34, 197, 94, 0.15);
   color: #86efac;
 }
 
+[data-theme="light"] .rating-btn.selected-4 {
+  background: rgba(34, 197, 94, 0.08);
+  color: #15803d;
+}
+
 .rating-btn.selected-5 {
   border-color: var(--green);
   background: rgba(16, 185, 129, 0.15);
   color: #6ee7b7;
+}
+
+[data-theme="light"] .rating-btn.selected-5 {
+  background: rgba(16, 185, 129, 0.08);
+  color: #0f766e;
 }
 
 /* ─── Results Card ─── */
@@ -1138,6 +1163,10 @@ a:hover {
   border-radius: var(--radius-xl);
   padding: 36px 28px;
   text-align: center;
+}
+
+[data-theme="light"] .results-card {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
 }
 
 .results-title {
@@ -1182,6 +1211,11 @@ a:hover {
   padding: 14px;
 }
 
+[data-theme="light"] .breakdown-item {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
 .breakdown-header {
   display: flex;
   justify-content: space-between;
@@ -1205,6 +1239,10 @@ a:hover {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 4px;
   overflow: hidden;
+}
+
+[data-theme="light"] .breakdown-bar {
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .breakdown-bar-fill {
@@ -1452,6 +1490,7 @@ a:hover {
 .scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);transition:color var(--transition)}
 .scale-item:hover{color:var(--text)}
 .scale-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-muted);background:#0f1825;transition:all var(--transition);flex-shrink:0}
+[data-theme="light"] .scale-num{background:var(--surface)}
 .scale-item:hover .scale-num{border-color:var(--blue);color:var(--blue-light);background:rgba(59,130,246,0.1)}
 
 /* ─── Assessment Page Entrance ─── */
