@@ -836,5 +836,86 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🛡️ The Independent", desc: "You have exit options and a firm walk-away point — that's rare and powerful. But leverage without skill is wasted. Learn the market, practice asking, and articulate your value. Your independence + these skills = unstoppable.", prob: "Negotiator: Leveraged", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🐢 The Underearner", desc: "You're leaving significant money on the table. The good news: every category is improvable, and small gains compound over your entire career. A $10K improvement negotiated today is worth $200K+ over a career. Start with one category this quarter.", prob: "Negotiator: Beginner", color: "#dc2626" }
     ]
+  },
+  "freelancer-survival": {
+    id: "freelancer-survival",
+    title: "💪 Freelancer Survival Assessment",
+    icon: "💪",
+    subtitle: "20-question test — Client Management, Feast-Famine, Boundaries, Taxes",
+    tags: ["Career", "Business", "Productivity"],
+    description: "How well are you equipped to survive and thrive as a freelancer? Measure your readiness across 4 critical survival dimensions.",
+    standalone: "freelancer-survival.html",
+    footer: "Self-assessment for freelancers, independent contractors, and solopreneurs — 4 dimensions of freelance survival readiness.",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Client Management", icon: "🧑‍💼", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I have a reliable system for consistently finding and attracting new clients" },
+          { id: "A2", text: "I know when to fire a difficult client and have done so when necessary" },
+          { id: "A3", text: "I write clear contracts and scope-of-work documents before starting every project" },
+          { id: "A4", text: "I actively ask satisfied clients for referrals and receive them regularly" },
+          { id: "A5", text: "I handle client feedback, scope changes, and difficult conversations professionally and calmly" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Your client pipeline is unreliable, which creates feast-famine pressure. Start with: define your ideal client profile, create a simple outreach system (3 cold outreaches/week), and write a contract template for every project. One referral client generates 3x the lifetime value of a cold lead — so start asking satisfied clients for referrals this week." },
+          { maxScore: 70, text: "You have some client systems but they're inconsistent. Strengthen your weakest area: if you're good at acquisition but bad at firing bad clients, create a 'client red flag' checklist. If contracts are missing, use a template tool like HelloSign or PandaDoc. Refining one system per quarter compounds into serious income stability." },
+          { maxScore: 100, text: "Your client management is a competitive advantage. Focus on premium positioning — raise rates for your best clients, build a referral-only pipeline, and systematize your onboarding. At this level, your time is better spent mentoring than managing." }
+        ]
+      },
+      {
+        id: "B", name: "Feast-Famine", icon: "📈↕️", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I maintain a financial safety net of at least 3 months of living expenses" },
+          { id: "B2", text: "I have recurring or retainer income that covers my baseline monthly expenses" },
+          { id: "B3", text: "During slow periods, I proactively market myself rather than waiting and worrying" },
+          { id: "B4", text: "My income is predictable enough that I can estimate my earnings for the next 3 months" },
+          { id: "B5", text: "I have diversified income streams and am not reliant on a single client for most of my income" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "The feast-famine cycle controls your life. This is the #1 freelancer killer. Immediate action: open a separate savings account, auto-transfer 10% of every payment into it, and don't touch it until you have 3 months of expenses saved. Even $50/week builds a $2,600 buffer in a year. Without this, one slow month can end your freelance career." },
+          { maxScore: 70, text: "You have some financial stability but feast-famine still threatens. Focus on: convert one project client to a retainer (even a small one), build your pipeline to 4-6 weeks of visibility, and increase your savings rate to 20%. Predictable income is freedom." },
+          { maxScore: 100, text: "Income stability is your superpower. Use it to take strategic risks — invest in courses, tools, or marketing that you couldn't afford in feast-famine mode. Consider building passive income products (digital products, templates, courses) to supplement client work." }
+        ]
+      },
+      {
+        id: "C", name: "Boundaries", icon: "🧱", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I set clear working hours and stick to them consistently" },
+          { id: "C2", text: "I say no to scope creep and unreasonable client requests without guilt" },
+          { id: "C3", text: "I take weekends off and fully disconnect from work" },
+          { id: "C4", text: "I communicate my availability and response times clearly to every new client" },
+          { id: "C5", text: "I take regular vacations or breaks without fear of losing clients" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Weak boundaries are burning you out. Without clear limits, freelancing becomes a 24/7 job with no off switch — and that's unsustainable. Immediate steps: define non-negotiable work hours, turn off notifications after hours, and include response-time expectations in your contract. Freelancers without boundaries typically burn out within 2 years." },
+          { maxScore: 70, text: "You have some boundaries but they break under pressure. When a big client asks for 'just one more thing' on Friday night, you say yes. Strengthen your enforcement: prepare polite refusal scripts in advance, and set an autoresponder for evenings and weekends." },
+          { maxScore: 100, text: "Your boundaries protect your time and energy — this is rare and valuable. Now use that protected time strategically: invest in skill development, networking, or high-value work instead of just 'more hours'. Model good boundaries for your peers." }
+        ]
+      },
+      {
+        id: "D", name: "Taxes", icon: "💰", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I set aside money for taxes from every payment I receive before spending any of it" },
+          { id: "D2", text: "I know my tax obligations — deadlines, rates, brackets, and deductible expenses" },
+          { id: "D3", text: "I keep organized financial records throughout the year (not just at tax season)" },
+          { id: "D4", text: "I work with a tax professional or use accounting software to manage my freelance taxes" },
+          { id: "D5", text: "I make estimated quarterly tax payments on time (if required in my jurisdiction)" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Taxes are a ticking time bomb for your freelance business. Late payments, missed deadlines, and disorganized records can result in penalties that eat 10-20% of your annual income. Start today: open a separate tax savings account, set aside 25-30% of every payment, and schedule a consultation with a freelance-friendly accountant. Most tax disasters are caused by avoidance, not complexity." },
+          { maxScore: 70, text: "You have basic tax awareness but gaps exist. If you're not making quarterly estimated payments (where required), you're building a year-end surprise. If records are disorganized, use a tool like FreshBooks, QuickBooks Self-Employed, or a simple spreadsheet — updated weekly, not yearly." },
+          { maxScore: 100, text: "Your tax systems are solid. Now optimize: work with a CPA who specializes in freelancers to find deductions you're missing (home office, equipment, software, education, health insurance). Proper tax optimization saves 5-15% annually — that's real money." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🏗️ Freelance Architect", desc: "You've built a sustainable, resilient freelance business. Strong systems across client acquisition, financial stability, personal boundaries, and tax compliance keep you protected from the most common freelancer failures. You're in the top tier — most freelancers never reach this level. Keep mentoring others, raising your rates, and building passive income streams. Your freelance career is built to last.", prob: "Survival: Architect", color: "#10b981" },
+      { min: 70, grade: "B", label: "🌟 Thriving Freelancer", desc: "Solid survivor with one or two areas that need attention. Most freelancers are still in feast-famine chaos while you've built stability. Identify your lowest category and create a 90-day improvement plan. Closing those gaps moves you from 'thriving' to 'architect' level — and increases your lifetime freelance earnings by tens of thousands.", prob: "Survival: Strong", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚠️ Surviving Freelancer", desc: "You're getting by, but one major client loss or emergency could derail everything. The survival gaps are real, but fixable. Focus on your weakest category first — that single improvement will have the biggest impact. A 3-month savings buffer alone moves most freelancers from 'surviving' to 'thriving'.", prob: "Survival: Moderate", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🔴 Struggling Freelancer", desc: "Multiple survival gaps are actively hurting your freelance career. The feast-famine cycle, weak boundaries, or tax problems are costing you money and peace of mind. Pick ONE category and commit to 3 specific actions this month — not all four at once. Small consistent wins build momentum. Many successful freelancers started exactly where you are.", prob: "Survival: At Risk", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🌱 Freelance Newcomer", desc: "Critical gaps across all survival dimensions. The good news: freelancing is a learnable skill, and every dimension is improvable. Start with two changes that will have the highest impact: (1) build a 3-month savings buffer (start with $50/week), and (2) set non-negotiable working hours. These two alone will dramatically improve your survival odds and reduce the stress that drives most freelancers back to regular employment.", prob: "Survival: Critical", color: "#dc2626" }
+    ]
   }
 };
