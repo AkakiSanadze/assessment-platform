@@ -775,5 +775,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "⚙️ Operator", desc: "Reliable, steady, and disciplined. You run a tight ship — but your risk appetite and vision clarity may limit you to lifestyle businesses or slow growth. Consider acquiring an existing business rather than inventing from scratch.", prob: "Founder: Grounded", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🎲 Gambler", desc: "You move fast and take big swings. That energy is valuable — but without structure, discipline, and emotional support, the startup game will burn you out. Slow down. Build systems. Join a founder group. Read \"The Lean Startup\" before your next move.", prob: "Founder: High-Risk", color: "#dc2626" }
     ]
+  },
+  "salary-negotiation-confidence": {
+    id: "salary-negotiation-confidence",
+    title: "💰 Salary Negotiation Confidence",
+    icon: "💰",
+    subtitle: "20-question test — Market Knowledge, Ask Comfort, Value Articulation, Walk-Away Power",
+    tags: ["Career", "Business", "Finance"],
+    description: "How confident are you at negotiating salary? 4 critical skills — Market Knowledge, Ask Comfort, Value Articulation, Walk-Away Power.",
+    standalone: "salary-negotiation-confidence.html",
+    footer: "Behavioral self-assessment — 4 dimensions of salary negotiation confidence. Based on Harvard PON negotiation theory (BATNA, Fisher & Ury), personality-negotiation research (2024–2026), and total compensation benchmarking best practices.",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Market Knowledge", icon: "💰", weight: 0.25,
+        questions: [
+          { id: "A1", text: "I know the typical salary range for my role, experience level, and location" },
+          { id: "A2", text: "I research compensation benchmarks before every salary negotiation" },
+          { id: "A3", text: "I understand total compensation — base salary, equity, bonus, and benefits — and how to value each" },
+          { id: "A4", text: "I can name 3+ comparable companies' compensation ranges for my position" },
+          { id: "A5", text: "I know the difference between market rate, median, and 75th percentile for my role" }
+        ]
+      },
+      {
+        id: "B", name: "Ask Comfort", icon: "🗣️", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I ask for what I'm worth without feeling guilty or anxious" },
+          { id: "B2", text: "I initiate salary conversations — I don't wait for the employer to bring it up" },
+          { id: "B3", text: "I'm comfortable discussing money openly with recruiters and hiring managers" },
+          { id: "B4", text: "I state my desired salary range clearly without hedging or apologizing" },
+          { id: "B5", text: "I can counter an offer without worrying it will damage the relationship" }
+        ]
+      },
+      {
+        id: "C", name: "Value Articulation", icon: "📊", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I can list my top 3 career achievements with specific, quantified results" },
+          { id: "C2", text: "I connect my past contributions directly to business outcomes — revenue, efficiency, or team impact" },
+          { id: "C3", text: "I prepare a verbal pitch about my value before every salary conversation" },
+          { id: "C4", text: "I ask questions that help me understand what the employer values most before negotiating" },
+          { id: "C5", text: "I frame my compensation request around the value I bring, not what I personally need" }
+        ]
+      },
+      {
+        id: "D", name: "Walk-Away Power", icon: "🛡️", weight: 0.25,
+        questions: [
+          { id: "D1", text: "I always have another option — another offer, a current job, or freelance work — before entering salary talks" },
+          { id: "D2", text: "I know my walk-away number and stick to it without second-guessing" },
+          { id: "D3", text: "I'm willing to reject an offer that doesn't meet my minimum threshold" },
+          { id: "D4", text: "I actively cultivate my professional network so I always have leverage in negotiations" },
+          { id: "D5", text: "I calculate my BATNA (Best Alternative To Negotiated Agreement) before every negotiation" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "💎 Power Negotiator", desc: "You negotiate from strength: market-informed, confident, articulate, and never desperate. You maximize every offer and know exactly what you're worth. Your challenge: use your skills to mentor others — the best negotiators raise the whole table, not just themselves.", prob: "Negotiator: Elite", color: "#10b981" },
+      { min: 70, grade: "B", label: "📚 The Researcher", desc: "Data is your superpower — you know the market cold. But knowledge without ask is wasted. Your bottleneck is speaking up. Practice stating your number out loud. Role-play with a friend. The gap between B and A is one uncomfortable conversation.", prob: "Negotiator: Informed", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🎤 The Natural", desc: "You're confident and articulate — a natural communicator. But without market data or a walk-away plan, you're negotiating blind. Confident guesses can cost you $10K–$50K per job change. Add research and leverage to your natural charisma.", prob: "Negotiator: Confident", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🛡️ The Independent", desc: "You have exit options and a firm walk-away point — that's rare and powerful. But leverage without skill is wasted. Learn the market, practice asking, and articulate your value. Your independence + these skills = unstoppable.", prob: "Negotiator: Leveraged", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🐢 The Underearner", desc: "You're leaving significant money on the table. The good news: every category is improvable, and small gains compound over your entire career. A $10K improvement negotiated today is worth $200K+ over a career. Start with one category this quarter.", prob: "Negotiator: Beginner", color: "#dc2626" }
+    ]
   }
 };
