@@ -409,6 +409,12 @@ function initAssessment() {
 
   document.getElementById('progressText').textContent = '0/' + totalQ;
 
+  /* Stagger animation for stat cards */
+  var statCards = document.querySelectorAll('.stat-card');
+  for (var sci = 0; sci < statCards.length; sci++) {
+    statCards[sci].style.animation = 'fadeInUp 0.5s ' + (0.1 + sci * 0.08) + 's ease both';
+  }
+
   renderAssessmentHeader(assessment);
 
   var footer = document.getElementById('assessmentFooter');
@@ -554,6 +560,9 @@ function renderCategories(assessment, ratings, storageKey) {
     header.appendChild(chevron);
 
     sec.appendChild(header);
+
+    /* Stagger entrance delay */
+    sec.style.animationDelay = (ci * 0.08) + 's';
 
     /* Body */
     var body = document.createElement('div');
@@ -759,6 +768,10 @@ function updateUI(assessment, ratings, storageKey) {
     if (answered === totalQ) {
       resultsSection.style.display = '';
       renderResults(assessment, ratings, grade, total);
+      /* Smooth scroll to results */
+      setTimeout(function () {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
     } else {
       resultsSection.style.display = 'none';
     }
@@ -794,6 +807,9 @@ function renderResults(assessment, ratings, grade, total) {
   if (finalLabel) finalLabel.textContent = grade.label;
   if (finalDesc) finalDesc.textContent = grade.desc;
   if (probPercent) probPercent.textContent = grade.prob;
+
+  /* Toast notification for completion */
+  showToast('Test complete! Grade: ' + grade.grade, '🎯');
 
   var breakdown = document.getElementById('resultsBreakdown');
   if (!breakdown) return;
