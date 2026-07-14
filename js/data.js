@@ -434,5 +434,85 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "⚠️ Limited Awareness", desc: "Your understanding of AI ethics is partial. You may recognize some risks but haven't developed consistent practices. Start with foundational concepts in your weakest category.", prob: "Limited", color: "#ef4444" },
       { min: 0,  grade: "F", label: "❌ Unaware", desc: "AI ethics is new territory for you. You haven't thought deeply about bias, privacy, accountability, or misuse. The good news: the journey starts here. Pick one category and begin learning today.", prob: "Unaware", color: "#dc2626" }
     ]
+  },
+  "investor-psychology": {
+    id: "investor-psychology",
+    title: "🧠 Investor Psychology Assessment",
+    icon: "🧠",
+    subtitle: "20-question test — Loss Aversion, FOMO, Overconfidence, Discipline",
+    description: "How susceptible are you to behavioral biases? Measure your psychological vulnerability across 4 key dimensions that affect every trade you make.",
+    standalone: "investor-psychology.html",
+    footer: "Behavioral finance self-assessment — Loss Aversion, FOMO, Overconfidence, Discipline",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Loss Aversion", icon: "😰", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I accept losses as part of trading and move on without emotional distress" },
+          { id: "A2", text: "I cut losing positions quickly when they hit my stop-loss — no hesitation" },
+          { id: "A3", text: "A $100 loss and a $100 gain feel emotionally equal to me — I don't favor one over the other" },
+          { id: "A4", text: "After a loss, I stick to my plan instead of trying to 'get even' immediately" },
+          { id: "A5", text: "I feel comfortable being in cash — waiting for the right setup, not forcing trades" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You struggle to cut losses and exit losing positions. Start with hard stop-losses — set them before entering and never move them. Practice the \"3-second rule\": when stop hits, exit within 3 seconds." },
+          { maxScore: 70, text: "You have some awareness of loss aversion but it still affects your decisions. Try \"deliberate practice\" — close one position early every week to train yourself that losses are normal and survivable." },
+          { maxScore: 100, text: "You handle losses well emotionally. Keep using stop-losses and maintain your detachment. Your superpower: you can take losses without hesitation and move to the next trade." }
+        ]
+      },
+      {
+        id: "B", name: "FOMO", icon: "🔥", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I skip trades that don't fit my setup, even when the market is moving fast" },
+          { id: "B2", text: "I feel calm when I see a coin pumping and I'm not in it" },
+          { id: "B3", text: "I enter trades based on my own analysis, not because others are buying" },
+          { id: "B4", text: "I can go a full day without checking prices and feel completely fine" },
+          { id: "B5", text: "Other people's trading wins don't affect my strategy — I make independent decisions" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "FOMO drives your trading decisions. You enter positions based on fear, not analysis. Implement a \"24-hour rule\" — wait 24 hours before entering any trade. If it still looks good, analyze it properly with your checklist." },
+          { maxScore: 70, text: "You feel FOMO but can sometimes resist. Strengthen your pre-trade checklist — only enter when ALL conditions are met, not most. Reduce your screen time and price-check frequency." },
+          { maxScore: 100, text: "You're immune to market noise. You trade your plan, not the crowd. Keep your independence — it's your greatest edge as a trader." }
+        ]
+      },
+      {
+        id: "C", name: "Overconfidence", icon: "🦚", weight: 0.25,
+        questions: [
+          { id: "C1", text: "After a winning streak, I become more cautious, not more aggressive" },
+          { id: "C2", text: "I recognize that luck plays a significant role in short-term trading results" },
+          { id: "C3", text: "I question my analysis and actively consider alternative scenarios before entering" },
+          { id: "C4", text: "I keep my position size consistent regardless of recent results — no 'doubling down'" },
+          { id: "C5", text: "I attribute both wins and losses to the same standard: process over outcome" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Overconfidence is your blind spot. After wins, you increase risk without realizing it. Solution: after every winning trade, reduce your position size by 25% for the next 3 trades. This breaks the \"hot hand\" cycle." },
+          { maxScore: 70, text: "You're aware of overconfidence but it creeps in after success. Keep a \"humble journal\" — after every trade (win or loss), write down what you could have done better." },
+          { maxScore: 100, text: "You're properly calibrated — you know your limits and respect uncertainty. Your humility is your edge. Keep questioning your assumptions and considering alternative scenarios." }
+        ]
+      },
+      {
+        id: "D", name: "Discipline", icon: "⚔️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I follow my trading plan with 90%+ consistency" },
+          { id: "D2", text: "I keep a detailed trade journal with entry/exit rationale and emotional state" },
+          { id: "D3", text: "I set a stop-loss before entering every trade and never move it wider" },
+          { id: "D4", text: "I wait patiently for my specific setup to appear before I trade" },
+          { id: "D5", text: "I do weekly reviews of my trades to identify patterns and improve my strategy" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You trade without a plan or consistent rules. This is the most dangerous gap. Start with: write a 1-page trading plan, define entry/exit rules, and follow it for 20 trades minimum. No deviations." },
+          { maxScore: 70, text: "You have a plan but don't always follow it. Pick ONE rule and commit to it 100% for 30 days — no exceptions. Then add another rule. Consistency builds discipline." },
+          { maxScore: 100, text: "You have strong discipline and process adherence. Keep journaling, keep reviewing, keep refining. Your discipline is a competitive advantage that most traders lack." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🧘 Stoic Mind", desc: "You have the psychological profile of a top-tier trader. Minimal biases, iron discipline, and emotional neutrality. You're in the top 5% mentally. Your edge is not strategy — it's your psychology. Keep refining your process and maintain your humility.", prob: "Stoic Mind", color: "#10b981" },
+      { min: 70, grade: "B", label: "⚖️ Balanced", desc: "You're aware of your biases and mostly keep them under control. Solid psychological foundation with room for improvement. Focus on your lowest-scoring category and practice deliberate awareness in live trading.", prob: "Balanced", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🌱 Developing", desc: "One or more behavioral biases are affecting your trading decisions. You recognize the issues but haven't fully overcome them. Pick one category to work on for 30 days, track your progress, and re-test.", prob: "Developing", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "⚠️ Vulnerable", desc: "Your biases are actively hurting your trading results. Loss aversion, FOMO, or overconfidence is costing you money. This is the most important area to work on — psychology matters more than strategy. Start with the recommendations below.", prob: "Vulnerable", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🔴 Reckless", desc: "Multiple strong biases are putting your capital at serious risk. Emotional trading, revenge trading, and poor discipline are a dangerous combination. Stop trading live. Go to testnet or paper trading for 3 months while you work on your psychology.", prob: "Reckless", color: "#dc2626" }
+    ]
   }
 };
