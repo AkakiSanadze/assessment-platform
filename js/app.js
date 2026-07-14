@@ -197,6 +197,7 @@ function renderFilterChips() {
 }
 
 var activeFilter = 'all';
+var activeSort = 'popular';
 var renderCardsGlobal = null;
 
 function setActiveFilter(filter) {
@@ -208,6 +209,12 @@ function setActiveFilter(filter) {
       chips[ci].classList.add('chip-active');
     }
   }
+  if (renderCardsGlobal) renderCardsGlobal(getSearchValue());
+}
+
+function setActiveSort(sort) {
+  activeSort = sort;
+  try { localStorage.setItem('catalog_sort', sort); } catch (e) {}
   if (renderCardsGlobal) renderCardsGlobal(getSearchValue());
 }
 
@@ -227,6 +234,45 @@ function renderCatalog() {
 
   var keys = Object.keys(ASSESSMENTS);
   var recent = getRecentlyTaken();
+
+  /* Compute popularity = total times any assessment was taken, across all history entries */
+  var popularity = {};
+  for (var pi = 0; pi < keys.length; pi++) {
+    var pId = keys[pi];
+    var pCount = 0;
+    var pLastDate = 0;
+    try {
+      var pHist = JSON.parse(localStorage.getItem('history_' + pId)) || [];
+      pCount = pHist.length;
+      if (pHist.length > 0) {
+        pLastDate = new Date(pHist[pHist.length - 1].date).getTime();
+      }
+    } catch (e) {}
+    popularity[pId] = { count: pCount, lastDate: pLastDate };
+  }
+
+  /* Sort keys based on activeSort */
+  var sortType = activeSort || 'popular';
+  /* Helper: strip leading emoji for sorting so we sort by actual letter, not by glyph */
+  var emojiRe = /^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{20A0}-\u{20CF}]\s*/u;
+  function cleanForSort(t) { return (t || '').replace(emojiRe, '').trim(); }
+  keys.sort(function (a, b) {
+    if (sortType === 'popular') {
+      var diff = (popularity[b] ? popularity[b].count : 0) - (popularity[a] ? popularity[a].count : 0);
+      if (diff !== 0) return diff;
+      /* tiebreaker: alphabetical */
+      return cleanForSort(ASSESSMENTS[a].title).localeCompare(cleanForSort(ASSESSMENTS[b].title));
+    } else if (sortType === 'recent') {
+      var rA = recent[a] ? new Date(recent[a].date).getTime() : 0;
+      var rB = recent[b] ? new Date(recent[b].date).getTime() : 0;
+      var rDiff = rB - rA;
+      if (rDiff !== 0) return rDiff;
+      return cleanForSort(ASSESSMENTS[a].title).localeCompare(cleanForSort(ASSESSMENTS[b].title));
+    } else {
+      /* title */
+      return cleanForSort(ASSESSMENTS[a].title).localeCompare(cleanForSort(ASSESSMENTS[b].title));
+    }
+  });
 
   function renderCards(filter) {
     grid.innerHTML = '';
@@ -325,6 +371,14 @@ function renderCatalog() {
         card.appendChild(tagsEl);
       }
 
+      /* Description preview (visible on hover) */
+      if (assessment.description) {
+        var previewEl = document.createElement('div');
+        previewEl.className = 'card-preview';
+        previewEl.textContent = assessment.description;
+        card.appendChild(previewEl);
+      }
+
       /* Meta: questions & categories */
       var metaEl = document.createElement('div');
       metaEl.className = 'card-meta';
@@ -375,6 +429,23 @@ function renderCatalog() {
         })(visibleCards[ci], ci);
       }
     }, 50);
+  }
+
+  /* Restore persisted sort preference */
+  try {
+    var savedSort = localStorage.getItem('catalog_sort');
+    if (savedSort && (savedSort === 'popular' || savedSort === 'recent' || savedSort === 'title')) {
+      activeSort = savedSort;
+    }
+  } catch (e) {}
+
+  /* Sync sort dropdown UI with activeSort */
+  var sortSelect = document.getElementById('sortSelect');
+  if (sortSelect) {
+    sortSelect.value = activeSort;
+    sortSelect.addEventListener('change', function () {
+      setActiveSort(sortSelect.value);
+    });
   }
 
   renderCards('');

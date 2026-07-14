@@ -75,9 +75,19 @@
       <div class="search-container">
         <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search tests..." autocomplete="off">
       </div>
-      <div class="filter-chips" id="filterChips">
-        <button class="chip chip-active" data-filter="all">All</button>
-        <!-- Dynamically generated from categories -->
+      <div class="filter-row">
+        <div class="filter-chips" id="filterChips">
+          <button class="chip chip-active" data-filter="all">All</button>
+          <!-- Dynamically generated from categories -->
+        </div>
+        <div class="sort-container">
+          <label class="sort-label" for="sortSelect">📊 Sort by</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="popular">Popular</option>
+            <option value="recent">Recently taken</option>
+            <option value="title">Title (A-Z)</option>
+          </select>
+        </div>
       </div>
     </div>
 
