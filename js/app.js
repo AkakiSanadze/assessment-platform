@@ -124,28 +124,27 @@ function computeStats() {
 
 function renderStats() {
   var stats = computeStats();
-  var el = document.getElementById('statTests');
-  if (el) el.textContent = stats.totalTests;
-  el = document.getElementById('statQuestions');
-  if (el) {
-    /* Animate count */
+  var qEl = document.getElementById('statQuestions');
+  if (qEl) {
     var target = stats.totalQuestions;
     var current = 0;
     var step = Math.max(1, Math.floor(target / 30));
-    var interval = setInterval(function () {
-      current += step;
-      if (current >= target) {
-        current = target;
-        clearInterval(interval);
-      }
-      el.textContent = current;
-    }, 30);
+    (function(el, t) {
+      var interval = setInterval(function () {
+        current += step;
+        if (current >= t) {
+          current = t;
+          clearInterval(interval);
+        }
+        el.textContent = current;
+      }, 30);
+    })(qEl, target);
   }
-  el = document.getElementById('statCategories');
-  if (el) el.textContent = stats.totalCategories;
+  var tEl = document.getElementById('statTests');
+  if (tEl) tEl.textContent = stats.totalTests;
+  var cEl = document.getElementById('statCategories');
+  if (cEl) cEl.textContent = stats.totalCategories;
 }
-
-/* ─── Recently Taken Detection ─── */
 
 function getRecentlyTaken() {
   var recent = {};
