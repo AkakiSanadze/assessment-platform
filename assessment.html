@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Self-Assess">
+<link rel="apple-touch-icon" href="favicon-192.png">
   <title>Assessment — Self-Assessment Platform</title>
   <meta name="description" content="Take a self-assessment test — 100% private, no tracking, localStorage only.">
   <meta property="og:title" content="Self-Assessment Platform">
@@ -31,7 +35,7 @@
     <a href="index.html" class="nav-brand">📋 Self-Assessment</a>
     <div class="nav-right">
       <a href="index.html" class="nav-back">← Back</a>
-      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
     </div>
   </nav>
 
@@ -123,12 +127,12 @@
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-share" id="shareBtn" onclick="copyResults()">📋 Copy Results</button>
-          <button class="btn btn-danger" id="resetBtn">🔄 Reset & Start Over</button>
+          <button class="btn btn-share" id="shareBtn">📋 Copy Results</button>
+          <button class="btn btn-danger" id="resetBtn">🔄 Reset &amp; Start Over</button>
         </div>
 
         <div class="history-section">
-          <button class="history-toggle" onclick="var l=document.getElementById('historyList');l.style.display=l.style.display==='none'?'':'none';renderHistory(document.querySelector('.assessment-header h1')?location.search.split('=')[1]:'')">📜 History <span id="historyCount"></span></button>
+          <button class="history-toggle" id="historyToggle">📜 History <span id="historyCount"></span></button>
           <div class="history-list" id="historyList" style="display: none;"></div>
         </div>
       </div>

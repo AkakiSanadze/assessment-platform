@@ -170,12 +170,17 @@ a:hover {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 16px;
-  padding: 8px;
+  font-size: 18px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius);
   color: var(--text-muted);
   transition: all var(--transition);
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .theme-toggle:hover {
@@ -570,14 +575,17 @@ a:hover {
 }
 
 .card-tag {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-muted);
   letter-spacing: 0.2px;
   text-transform: uppercase;
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .card-tag-blue {
@@ -634,6 +642,7 @@ a:hover {
   font-weight: 500;
   cursor: pointer;
   transition: all var(--transition);
+  min-height: 36px;
 }
 
 .card-btn:hover {
@@ -1442,7 +1451,7 @@ a:hover {
 .scale-guide-items{display:flex;gap:12px;flex-wrap:wrap}
 .scale-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);transition:color var(--transition)}
 .scale-item:hover{color:var(--text)}
-.scale-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text-muted);background:#0f1825;transition:all var(--transition)}
+.scale-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-muted);background:#0f1825;transition:all var(--transition);flex-shrink:0}
 .scale-item:hover .scale-num{border-color:var(--blue);color:var(--blue-light);background:rgba(59,130,246,0.1)}
 
 /* ─── Assessment Page Entrance ─── */
@@ -1507,11 +1516,15 @@ a:hover {
 
 @media (max-width: 640px) {
   body {
-    padding: 12px;
+    padding: 88px 16px 20px;
   }
 
   .hero {
-    padding: 32px 0 28px;
+    padding: 16px 0 24px;
+  }
+
+  .hero-badge {
+    margin-bottom: 16px;
   }
 
   .hero-title {

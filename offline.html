@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Offline — Self-Assessment Platform</title>
+  <meta name="description" content="You are offline. Some features may not be available.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#0c0f1a">
+  <style>
+    .offline-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    .offline-icon {
+      font-size: 72px;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+    .offline-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .offline-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 400px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+    .offline-note {
+      font-size: 14px;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      max-width: 400px;
+    }
+    .offline-emoji {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 480px) {
+      .offline-title { font-size: 22px; }
+      .offline-desc { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="offline-icon">📶</div>
+    <h1 class="offline-title">You are offline</h1>
+    <p class="offline-desc">The Self-Assessment Platform needs an internet connection to load tests. Your previously saved results are still available in your browser.</p>
+    <div class="offline-note">
+      <div class="offline-emoji">🔒</div>
+      <strong>100% private</strong> — All your assessment data is stored locally in your browser. No data is ever sent to any server.
+    </div>
+  </div>
+</body>
+</html>
