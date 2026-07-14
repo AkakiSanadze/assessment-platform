@@ -1,5 +1,5 @@
 /* Service Worker — offline-first for static assets */
-const CACHE_NAME = 'self-assess-v6';
+const CACHE_NAME = 'self-assess-v7';
 const STATIC_URLS = [
   '/',
   '/index.html',
