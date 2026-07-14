@@ -588,5 +588,70 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "High Risk", desc: "Active burnout symptoms detected. You need to take action — reduce workload, strengthen boundaries, and prioritize recovery.", prob: "High Risk", color: "#ef4444" },
       { min: 0, grade: "F", label: "Severe Burnout", desc: "Critical burnout risk. Professional support is strongly recommended.", prob: "Severe", color: "#dc2626" }
     ]
+  },
+  "imposter-syndrome": {
+    id: "imposter-syndrome",
+    title: "🎭 Imposter Syndrome Assessment",
+    icon: "🎭",
+    subtitle: "24-question test — Competence Doubt, Attribution, Perfectionism, Disclosure",
+    description: "Measure your impostor characteristics across 4 dimensions — Competence Doubt, Attribution, Perfectionism, Disclosure",
+    standalone: "imposter-syndrome.html",
+    footer: "Based on Clance Impostor Phenomenon Scale (CIPS) framework — extended with 4-dimensional scoring",
+    tags: ["Psychology", "Health"],
+    questionsPerCategory: 6,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Competence Doubt", icon: "🧠", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I feel confident in my technical abilities when starting a new project" },
+          { id: "A2", text: "I believe I have the skills required for my current role" },
+          { id: "A3", text: "I trust my own judgment when making technical decisions" },
+          { id: "A4", text: "I feel I deserve the recognition I receive at work" },
+          { id: "A5", text: "I compare myself to others and feel I measure up" },
+          { id: "A6", text: "I accept compliments about my work without dismissing them" }
+        ]
+      },
+      {
+        id: "B", name: "Attribution", icon: "🎯", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I believe my successes are due to my own skills and effort" },
+          { id: "B2", text: "I think my achievements are repeatable, not just one-time flukes" },
+          { id: "B3", text: "I feel I earned my position through merit" },
+          { id: "B4", text: "When I succeed, I attribute it to my preparation and hard work" },
+          { id: "B5", text: "I believe I can reproduce my successes in the future" },
+          { id: "B6", text: "I feel my career progress is a result of my competence" }
+        ]
+      },
+      {
+        id: "C", name: "Perfectionism", icon: "✨", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I feel satisfied with my work even when it's not perfect" },
+          { id: "C2", text: "I accept that making mistakes is part of learning" },
+          { id: "C3", text: "I can submit work that is good enough without excessive revision" },
+          { id: "C4", text: "I am comfortable asking for help when I'm stuck" },
+          { id: "C5", text: "I set realistic expectations for myself at work" },
+          { id: "C6", text: "I can celebrate progress without fixating on what's unfinished" }
+        ]
+      },
+      {
+        id: "D", name: "Disclosure", icon: "🙈", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I feel comfortable sharing my opinions in meetings" },
+          { id: "D2", text: "I can honestly discuss my career achievements with others" },
+          { id: "D3", text: "I feel I can be myself at work without fear of exposure" },
+          { id: "D4", text: "I speak up about my contributions during team discussions" },
+          { id: "D5", text: "I am open about my knowledge gaps without feeling ashamed" },
+          { id: "D6", text: "I feel I belong in my professional community" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "Confident", desc: "Low impostor characteristics. You trust your skills, own your successes, and set realistic standards.", prob: "Confident", color: "#10b981" },
+      { min: 70, grade: "B", label: "Self-Aware", desc: "Moderate impostor experiences. You have healthy self-awareness but occasional doubt creeps in.", prob: "Self-Aware", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "Growing", desc: "Noticeable impostor patterns are present. One or more dimensions need attention.", prob: "Growing", color: "#8b5cf6" },
+      { min: 40, grade: "D", label: "Struggling", desc: "Strong impostor feelings are actively affecting your career. Talk to a mentor or therapist.", prob: "Struggling", color: "#f59e0b" },
+      { min: 0, grade: "F", label: "Intense", desc: "Severe impostor phenomenon. Professional support is strongly recommended.", prob: "Intense", color: "#ef4444" }
+    ]
   }
 };
