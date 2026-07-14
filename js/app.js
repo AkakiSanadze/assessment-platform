@@ -86,57 +86,273 @@ function getGrade(assessment, total) {
   return sorted[sorted.length - 1];
 }
 
+/* ─── Toast Notification ─── */
+
+function showToast(message, icon) {
+  var container = document.getElementById('toastContainer');
+  if (!container) return;
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  if (icon) toast.innerHTML = '<span>' + icon + '</span>' + message;
+  else toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(function () {
+    if (toast.parentNode) toast.parentNode.removeChild(toast);
+  }, 3000);
+}
+
+/* ─── Stats Computation ─── */
+
+function computeStats() {
+  var keys = Object.keys(ASSESSMENTS);
+  var totalTests = keys.length;
+  var totalQuestions = 0;
+  var totalCategories = 0;
+  var uniqueTags = {};
+  for (var ki = 0; ki < keys.length; ki++) {
+    var a = ASSESSMENTS[keys[ki]];
+    totalCategories += a.categories.length;
+    totalQuestions += getTotalQuestions(a);
+    if (a.tags) {
+      for (var ti = 0; ti < a.tags.length; ti++) {
+        uniqueTags[a.tags[ti]] = true;
+      }
+    }
+  }
+  return { totalTests: totalTests, totalQuestions: totalQuestions, totalCategories: totalCategories, tags: Object.keys(uniqueTags) };
+}
+
+function renderStats() {
+  var stats = computeStats();
+  var el = document.getElementById('statTests');
+  if (el) el.textContent = stats.totalTests;
+  el = document.getElementById('statQuestions');
+  if (el) {
+    /* Animate count */
+    var target = stats.totalQuestions;
+    var current = 0;
+    var step = Math.max(1, Math.floor(target / 30));
+    var interval = setInterval(function () {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(interval);
+      }
+      el.textContent = current;
+    }, 30);
+  }
+  el = document.getElementById('statCategories');
+  if (el) el.textContent = stats.totalCategories;
+}
+
+/* ─── Recently Taken Detection ─── */
+
+function getRecentlyTaken() {
+  var recent = {};
+  var keys = Object.keys(ASSESSMENTS);
+  var now = Date.now();
+  for (var ki = 0; ki < keys.length; ki++) {
+    var id = keys[ki];
+    var historyKey = 'history_' + id;
+    try {
+      var history = JSON.parse(localStorage.getItem(historyKey)) || [];
+      if (history.length > 0) {
+        var last = history[history.length - 1];
+        var daysAgo = (now - new Date(last.date).getTime()) / (1000 * 60 * 60 * 24);
+        if (daysAgo < 30) {
+          recent[id] = { date: last.date, grade: last.grade, daysAgo: Math.round(daysAgo) };
+        }
+      }
+    } catch (e) {}
+  }
+  return recent;
+}
+
+/* ─── Filter Chips ─── */
+
+function getTestTags() {
+  var tags = {};
+  var keys = Object.keys(ASSESSMENTS);
+  for (var ki = 0; ki < keys.length; ki++) {
+    var a = ASSESSMENTS[keys[ki]];
+    if (a.tags) {
+      for (var ti = 0; ti < a.tags.length; ti++) {
+        tags[a.tags[ti]] = true;
+      }
+    }
+  }
+  return Object.keys(tags).sort();
+}
+
+function getTagColor(tag) {
+  var colors = ['blue', 'green', 'purple', 'orange'];
+  var hash = 0;
+  for (var i = 0; i < tag.length; i++) {
+    hash = (hash * 31 + tag.charCodeAt(i)) | 0;
+  }
+  return colors[Math.abs(hash) % colors.length];
+}
+
+function renderFilterChips() {
+  var container = document.getElementById('filterChips');
+  if (!container) return;
+  var tags = getTestTags();
+  for (var ti = 0; ti < tags.length; ti++) {
+    var chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = tags[ti];
+    chip.dataset.filter = tags[ti];
+    chip.addEventListener('click', function (tag) {
+      return function () {
+        setActiveFilter(tag);
+      };
+    }(tags[ti]));
+    container.appendChild(chip);
+  }
+}
+
+var activeFilter = 'all';
+
+function setActiveFilter(filter) {
+  activeFilter = filter;
+  var chips = document.querySelectorAll('.chip');
+  for (var ci = 0; ci < chips.length; ci++) {
+    chips[ci].className = 'chip';
+    if (chips[ci].dataset.filter === filter) {
+      chips[ci].classList.add('chip-active');
+    }
+  }
+  renderCards(getSearchValue());
+}
+
+function getSearchValue() {
+  var input = document.getElementById('searchInput');
+  return input ? input.value.trim() : '';
+}
+
 /* ─── Catalog Mode ─── */
 
 function renderCatalog() {
   var grid = document.getElementById('cardsGrid');
   if (!grid) return;
 
+  renderStats();
+  renderFilterChips();
+
   var keys = Object.keys(ASSESSMENTS);
+  var recent = getRecentlyTaken();
 
   function renderCards(filter) {
     grid.innerHTML = '';
     var hasResults = false;
+    var fLow = filter.toLowerCase();
+
+    var visibleCards = [];
 
     for (var ki = 0; ki < keys.length; ki++) {
       var assessment = ASSESSMENTS[keys[ki]];
+      var id = keys[ki];
+
+      /* Filter by search */
       if (filter) {
-        var match = assessment.title.toLowerCase().indexOf(filter.toLowerCase()) !== -1;
+        var match = assessment.title.toLowerCase().indexOf(fLow) !== -1 ||
+                    assessment.subtitle.toLowerCase().indexOf(fLow) !== -1;
+        if (assessment.tags) {
+          for (var ti = 0; ti < assessment.tags.length; ti++) {
+            if (assessment.tags[ti].toLowerCase().indexOf(fLow) !== -1) match = true;
+          }
+        }
         if (!match) continue;
       }
+
+      /* Filter by active chip */
+      if (activeFilter !== 'all') {
+        var tagMatch = false;
+        if (assessment.tags) {
+          for (var tgi = 0; tgi < assessment.tags.length; tgi++) {
+            if (assessment.tags[tgi] === activeFilter) { tagMatch = true; break; }
+          }
+        }
+        if (!tagMatch) continue;
+      }
+
       hasResults = true;
 
       var totalQ = getTotalQuestions(assessment);
       var catCount = assessment.categories.length;
+      var isRecent = recent[id];
 
       var card = document.createElement('div');
       card.className = 'catalog-card';
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
 
-      var iconEl = document.createElement('div');
-      iconEl.className = 'card-icon';
-      iconEl.textContent = assessment.icon;
-      card.appendChild(iconEl);
+      /* Recently taken badge */
+      if (isRecent) {
+        var badge = document.createElement('div');
+        badge.className = 'card-recent-badge';
+        badge.textContent = '✓ Taken ' + isRecent.daysAgo + 'd ago';
+        card.appendChild(badge);
+      }
+
+      /* Card header: icon + title */
+      var header = document.createElement('div');
+      header.className = 'card-header';
+
+      var iconWrap = document.createElement('div');
+      iconWrap.className = 'card-icon-wrap';
+      iconWrap.textContent = assessment.icon;
+      header.appendChild(iconWrap);
+
+      var titleGroup = document.createElement('div');
+      titleGroup.style.minWidth = '0';
 
       var titleEl = document.createElement('div');
       titleEl.className = 'card-title';
       titleEl.textContent = assessment.title;
-      card.appendChild(titleEl);
+      titleGroup.appendChild(titleEl);
 
       var subEl = document.createElement('div');
       subEl.className = 'card-subtitle';
       subEl.textContent = assessment.subtitle;
-      card.appendChild(subEl);
+      titleGroup.appendChild(subEl);
 
+      header.appendChild(titleGroup);
+      card.appendChild(header);
+
+      /* Tags */
+      if (assessment.tags && assessment.tags.length > 0) {
+        var tagsEl = document.createElement('div');
+        tagsEl.className = 'card-tags';
+        for (var tagIdx = 0; tagIdx < assessment.tags.length; tagIdx++) {
+          var tag = document.createElement('span');
+          tag.className = 'card-tag card-tag-' + getTagColor(assessment.tags[tagIdx]);
+          tag.textContent = assessment.tags[tagIdx];
+          tagsEl.appendChild(tag);
+        }
+        card.appendChild(tagsEl);
+      }
+
+      /* Meta: questions & categories */
       var metaEl = document.createElement('div');
       metaEl.className = 'card-meta';
-      metaEl.textContent = totalQ + ' questions · ' + catCount + ' categories';
+
+      var qMeta = document.createElement('span');
+      qMeta.className = 'card-meta-item';
+      qMeta.innerHTML = '<span class="meta-icon">📝</span> ' + totalQ + ' questions';
+      metaEl.appendChild(qMeta);
+
+      var cMeta = document.createElement('span');
+      cMeta.className = 'card-meta-item';
+      cMeta.innerHTML = '<span class="meta-icon">📂</span> ' + catCount + ' categories';
+      metaEl.appendChild(cMeta);
+
       card.appendChild(metaEl);
 
+      /* CTA button */
       var btn = document.createElement('button');
       btn.className = 'card-btn';
-      btn.textContent = 'Take Test →';
+      btn.innerHTML = 'Take Test <span class="card-btn-arrow">→</span>';
       card.appendChild(btn);
 
       card.addEventListener('click', function (id) {
@@ -147,6 +363,7 @@ function renderCatalog() {
       }(keys[ki]));
 
       grid.appendChild(card);
+      visibleCards.push(card);
     }
 
     if (!hasResults) {
@@ -155,14 +372,29 @@ function renderCatalog() {
       empty.textContent = '🔍 No tests found';
       grid.appendChild(empty);
     }
+
+    /* Staggered entrance animation */
+    setTimeout(function () {
+      for (var ci = 0; ci < visibleCards.length; ci++) {
+        (function (card, idx) {
+          setTimeout(function () {
+            card.classList.add('visible');
+          }, idx * 60);
+        })(visibleCards[ci], ci);
+      }
+    }, 50);
   }
 
   renderCards('');
 
   var searchInput = document.getElementById('searchInput');
   if (searchInput) {
+    var debounceTimer;
     searchInput.addEventListener('input', function () {
-      renderCards(searchInput.value.trim());
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () {
+        renderCards(searchInput.value.trim());
+      }, 200);
     });
   }
 }
@@ -215,6 +447,7 @@ function initAssessment() {
     }
     var emptyRatings = {};
     updateUI(assessment, emptyRatings, storageKey);
+    showToast('Test reset', '🔄');
   }
 
   var resetBtn = document.getElementById('resetBtn');
@@ -666,6 +899,7 @@ function copyResults() {
     navigator.clipboard.writeText(text).then(function() {
       var btn = document.getElementById('shareBtn');
       if (btn) { btn.textContent = '✅ Copied!'; setTimeout(function(){ btn.textContent = '📋 Copy Results'; }, 2000); }
+      showToast('Results copied to clipboard', '📋');
     });
   }
 }
