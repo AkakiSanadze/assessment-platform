@@ -653,5 +653,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "Struggling", desc: "Strong impostor feelings are actively affecting your career. Talk to a mentor or therapist.", prob: "Struggling", color: "#f59e0b" },
       { min: 0, grade: "F", label: "Intense", desc: "Severe impostor phenomenon. Professional support is strongly recommended.", prob: "Intense", color: "#ef4444" }
     ]
+  },
+  "procrastination-profile": {
+    id: "procrastination-profile",
+    title: "📋 Procrastination Profile",
+    icon: "📋",
+    subtitle: "20-question test — Emotional Avoidance, Impulse & Focus, Planning & Prioritization, Follow-Through",
+    tags: ["Psychology", "Productivity"],
+    description: "Why do you procrastinate? Measure your procrastination profile across 4 psychological dimensions of delay.",
+    standalone: "procrastination-profile.html",
+    footer: "Behavioral self-assessment based on procrastination research (Cambridge University, Steel 2007, Pychyl 2013)",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Emotional Avoidance", icon: "😰", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I start tasks without waiting for the perfect conditions or the 'right moment'" },
+          { id: "A2", text: "When a task feels overwhelming, I break it into small steps and begin immediately" },
+          { id: "A3", text: "I accept that 'good enough' is better than perfect and submit work without excessive polishing" },
+          { id: "A4", text: "I handle critical feedback without it derailing my progress or stopping me from continuing" },
+          { id: "A5", text: "I start difficult tasks even when I'm worried I might not do them perfectly" }
+        ]
+      },
+      {
+        id: "B", name: "Impulse & Focus", icon: "🎯", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I stay focused on my task without checking social media, messages, or notifications" },
+          { id: "B2", text: "When I hit a difficulty, I push through rather than switching to an easier task" },
+          { id: "B3", text: "I can work on a single task for 45+ minutes without losing concentration" },
+          { id: "B4", text: "I complete one task at a time rather than juggling multiple things at once" },
+          { id: "B5", text: "I follow a structured schedule rather than working spontaneously whenever I feel like it" }
+        ]
+      },
+      {
+        id: "C", name: "Planning & Prioritization", icon: "📋", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I prioritize tasks by importance, not by what feels easiest or most pleasant" },
+          { id: "C2", text: "I break large projects into specific, actionable steps before I start working" },
+          { id: "C3", text: "I set realistic deadlines for myself and actually meet them" },
+          { id: "C4", text: "I start important tasks early instead of waiting until the last minute" },
+          { id: "C5", text: "I maintain a clear to-do system (digital or paper) that I actually follow consistently" }
+        ]
+      },
+      {
+        id: "D", name: "Follow-Through", icon: "🏁", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I finish what I start — most of my projects reach completion" },
+          { id: "D2", text: "I follow up on commitments without needing reminders from others" },
+          { id: "D3", text: "When I lose momentum on a task, I find a way to regain it quickly" },
+          { id: "D4", text: "I complete the last 20% of a project with the same energy as the first 20%" },
+          { id: "D5", text: "I hold myself accountable for deadlines without needing external pressure" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🏆 The Executor", desc: "You rarely procrastinate. When you commit, you act. You handle emotions, focus, planning, and follow-through with consistency. Your challenge: help others who struggle, and watch for complacency — even Executors can slip.", prob: "Executor", color: "#10b981" },
+      { min: 70, grade: "B", label: "✅ The Balanced", desc: "You procrastinate occasionally, but you're aware of it and usually catch yourself. One or two dimensions may be dragging you down. Targeted work on those areas will move you to Executor level.", prob: "Balanced", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⏳ The Staller", desc: "Procrastination is a noticeable pattern in your life. Some areas are strong, others are weak. Your specific archetype(s) are becoming clear — use the category recommendations below to build targeted habits.", prob: "Staller", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🔴 The Struggler", desc: "Procrastination is actively affecting your work, health, or relationships. Multiple dimensions need attention. Pick ONE category to work on for 30 days before moving to the next. Small consistent steps matter more than big plans.", prob: "Struggler", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🚫 The Paralyzed", desc: "Severe procrastination is significantly impacting your life. You're stuck in avoidance loops, and it's hurting your goals and wellbeing. Please be kind to yourself — this is a pattern, not a character flaw. Consider professional support (therapist, coach) and start with the smallest possible action today.", prob: "Paralyzed", color: "#dc2626" }
+    ]
   }
 };
