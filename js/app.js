@@ -197,6 +197,7 @@ function renderFilterChips() {
 }
 
 var activeFilter = 'all';
+var renderCardsGlobal = null;
 
 function setActiveFilter(filter) {
   activeFilter = filter;
@@ -207,7 +208,7 @@ function setActiveFilter(filter) {
       chips[ci].classList.add('chip-active');
     }
   }
-  renderCards(getSearchValue());
+  if (renderCardsGlobal) renderCardsGlobal(getSearchValue());
 }
 
 function getSearchValue() {
@@ -233,6 +234,9 @@ function renderCatalog() {
     var fLow = filter.toLowerCase();
 
     var visibleCards = [];
+
+    /* Store for global access */
+    renderCardsGlobal = renderCards;
 
     for (var ki = 0; ki < keys.length; ki++) {
       var assessment = ASSESSMENTS[keys[ki]];

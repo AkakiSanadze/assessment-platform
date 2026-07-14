@@ -967,16 +967,23 @@ a:hover {
   font-weight: 600;
   font-family: var(--font);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+}
+
+[data-theme="light"] .rating-btn {
+  background: #f1f5f9;
+  color: #64748b;
 }
 
 .rating-btn:hover {
   border-color: var(--blue);
   color: var(--blue-light);
-  transform: scale(1.05);
+  transform: scale(1.08);
+  z-index: 1;
 }
 
 .rating-btn.selected-1 {
