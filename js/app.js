@@ -950,6 +950,14 @@ document.addEventListener('DOMContentLoaded', function () {
   initTheme();
   initShortcuts();
 
+  /* Force SW refresh to pick up latest cache */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.unregister(); });
+    });
+    navigator.serviceWorker.register('sw.js?v=2');
+  }
+
   var path = window.location.pathname;
   var isAssessment = path.indexOf('assessment.html') !== -1;
 
