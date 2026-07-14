@@ -31,7 +31,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   line-height: 1.6;
-  padding: 20px;
+  padding: 72px 20px 20px;
   min-height: 100vh;
 }
 
@@ -42,6 +42,58 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* ─── Nav Bar ─── */
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 52px;
+  background: rgba(12, 15, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-brand:hover {
+  text-decoration: none;
+  color: var(--blue-light);
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.nav-back:hover {
+  color: var(--blue-light);
+  background: rgba(59, 130, 246, 0.1);
+  text-decoration: none;
 }
 
 .container {
