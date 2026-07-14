@@ -714,5 +714,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🔴 The Struggler", desc: "Procrastination is actively affecting your work, health, or relationships. Multiple dimensions need attention. Pick ONE category to work on for 30 days before moving to the next. Small consistent steps matter more than big plans.", prob: "Struggler", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🚫 The Paralyzed", desc: "Severe procrastination is significantly impacting your life. You're stuck in avoidance loops, and it's hurting your goals and wellbeing. Please be kind to yourself — this is a pattern, not a character flaw. Consider professional support (therapist, coach) and start with the smallest possible action today.", prob: "Paralyzed", color: "#dc2626" }
     ]
+  },
+  "startup-founder-readiness": {
+    id: "startup-founder-readiness",
+    title: "🚀 Startup Founder Readiness",
+    icon: "🚀",
+    subtitle: "20-question test — Risk Tolerance, Vision Clarity, Execution, Loneliness",
+    tags: ["Business", "Career", "Entrepreneurship"],
+    description: "How ready are you to build a startup? 4 critical dimensions — Risk Tolerance, Vision Clarity, Execution, Loneliness & Resilience.",
+    standalone: "startup-founder-readiness.html",
+    footer: "Behavioral self-assessment — 4 dimensions of founder readiness. Based on UCL founder resilience research (2024–2025) and entrepreneurial personality studies.",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Risk Tolerance", icon: "🎯", weight: 0.30,
+        questions: [
+          { id: "A1", text: "Before making a risky business decision, I systematically evaluate the worst-case scenario" },
+          { id: "A2", text: "I can move forward confidently with 60-70% of the information I'd ideally want" },
+          { id: "A3", text: "I have clear criteria for when to pivot, shut down, or persevere on a project" },
+          { id: "A4", text: "I separate emotional conviction from calculated risk when making decisions" },
+          { id: "A5", text: "I take bold action when the potential upside justifies the risk, even if failure is possible" }
+        ]
+      },
+      {
+        id: "B", name: "Vision Clarity", icon: "🔭", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I can articulate my startup's core value proposition in one clear sentence" },
+          { id: "B2", text: "I have a clear 12-month vision for where my startup needs to be" },
+          { id: "B3", text: "I regularly revisit and refine my vision based on what I learn from customers" },
+          { id: "B4", text: "I say \"no\" to promising opportunities that don't align with my core vision" },
+          { id: "B5", text: "I understand my target customer's problem deeply enough to explain it better than they can" }
+        ]
+      },
+      {
+        id: "C", name: "Execution", icon: "⚡", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I complete my most important task of the day before checking email or social media" },
+          { id: "C2", text: "I break down big goals into weekly, actionable steps with clear owners" },
+          { id: "C3", text: "I ship things that are \"good enough\" rather than waiting for perfection" },
+          { id: "C4", text: "I track key metrics weekly and adjust my actions based on data" },
+          { id: "C5", text: "I maintain consistent output over weeks — not bursts of intense work followed by crashes" }
+        ]
+      },
+      {
+        id: "D", name: "Loneliness & Resilience", icon: "🧠", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I have a support network of fellow founders or mentors I can talk to honestly" },
+          { id: "D2", text: "I maintain hobbies, friendships, and routines outside of my startup" },
+          { id: "D3", text: "When a major setback happens, I process the emotion and return to work within 48 hours" },
+          { id: "D4", text: "I can spend long stretches working alone without my mood or motivation declining" },
+          { id: "D5", text: "I talk about my struggles with someone I trust rather than bottling them up" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "💎 Resilient Founder", desc: "You have the complete founder stack — vision, execution, calculated risk-taking, and emotional resilience. You're built for the startup journey. Founders like you have the highest survival odds. Keep building, and surround yourself with people who challenge you.", prob: "Founder: Elite", color: "#10b981" },
+      { min: 70, grade: "B", label: "🏗️ Builder", desc: "Strong execution and smart risk-taking. You ship consistently and make things happen. Your weakest area is likely Vision (seeing ahead clearly) or Loneliness (emotional resilience under isolation). Identify it and create a 90-day plan to improve it. Consider a co-founder who complements your gaps.", prob: "Founder: Strong", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🚀 Visionary", desc: "You see possibilities others miss. Your vision is your superpower — but execution inconsistency or working alone holds you back. Find a co-founder who loves operations and systems. Together, you're unstoppable.", prob: "Founder: Emerging", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "⚙️ Operator", desc: "Reliable, steady, and disciplined. You run a tight ship — but your risk appetite and vision clarity may limit you to lifestyle businesses or slow growth. Consider acquiring an existing business rather than inventing from scratch.", prob: "Founder: Grounded", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🎲 Gambler", desc: "You move fast and take big swings. That energy is valuable — but without structure, discipline, and emotional support, the startup game will burn you out. Slow down. Build systems. Join a founder group. Read \"The Lean Startup\" before your next move.", prob: "Founder: High-Risk", color: "#dc2626" }
+    ]
   }
 };
