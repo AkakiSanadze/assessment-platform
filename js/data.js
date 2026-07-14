@@ -522,5 +522,71 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "⚠️ Vulnerable", desc: "Your biases are actively hurting your trading results. Loss aversion, FOMO, or overconfidence is costing you money. This is the most important area to work on — psychology matters more than strategy. Start with the recommendations below.", prob: "Vulnerable", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🔴 Reckless", desc: "Multiple strong biases are putting your capital at serious risk. Emotional trading, revenge trading, and poor discipline are a dangerous combination. Stop trading live. Go to testnet or paper trading for 3 months while you work on your psychology.", prob: "Reckless", color: "#dc2626" }
     ]
+  },
+  "burnout-risk": {
+    id: "burnout-risk",
+    title: "🔥 Burnout Risk Assessment",
+    icon: "🔥",
+    subtitle: "25-question test — Exhaustion, Cynicism, Efficacy, Recovery",
+    description: "Measure your burnout risk across 4 dimensions — Exhaustion, Cynicism, Efficacy, and Recovery",
+    standalone: "burnout-risk.html",
+    footer: "Based on Maslach Burnout Inventory (MBI) framework — extended with Recovery dimension",
+    tags: ["Health", "Psychology"],
+    questionsPerCategory: 6,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Exhaustion", icon: "😰", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I feel energized when I start my workday" },
+          { id: "A2", text: "I sleep well and wake up feeling rested" },
+          { id: "A3", text: "I have enough physical energy to get through my workday" },
+          { id: "A4", text: "I rarely feel emotionally drained at work" },
+          { id: "A5", text: "I can concentrate on my tasks without mental fatigue" },
+          { id: "A6", text: "I don't feel tired even after a full day of work" },
+          { id: "A7", text: "I bounce back quickly from stressful work situations" }
+        ]
+      },
+      {
+        id: "B", name: "Cynicism", icon: "🧊", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I find meaning and purpose in my work" },
+          { id: "B2", text: "I care about the quality of my work output" },
+          { id: "B3", text: "I feel enthusiastic about my work projects" },
+          { id: "B4", text: "I believe my work makes a positive impact" },
+          { id: "B5", text: "I am interested in learning new skills for my job" },
+          { id: "B6", text: "I feel connected to my team and colleagues" }
+        ]
+      },
+      {
+        id: "C", name: "Efficacy", icon: "💪", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I feel effective in my role at work" },
+          { id: "C2", text: "I consistently meet my work goals and deadlines" },
+          { id: "C3", text: "I handle work challenges with confidence" },
+          { id: "C4", text: "I receive positive feedback about my work performance" },
+          { id: "C5", text: "I feel I contribute meaningfully to my team's success" },
+          { id: "C6", text: "I can solve problems that come up at work" }
+        ]
+      },
+      {
+        id: "D", name: "Recovery", icon: "🧘", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I disconnect from work completely during time off" },
+          { id: "D2", text: "I maintain clear boundaries between work and personal life" },
+          { id: "D3", text: "I take regular breaks during the workday" },
+          { id: "D4", text: "I have hobbies and activities outside of work" },
+          { id: "D5", text: "I use my vacation days and actually rest" },
+          { id: "D6", text: "I practice habits that help me recharge (exercise, meditation, etc.)" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "Thriving", desc: "Low burnout risk, strong recovery habits. You maintain energy, engagement, and effectiveness at work.", prob: "Thriving", color: "#10b981" },
+      { min: 70, grade: "B", label: "Balanced", desc: "Manageable stress with good self-awareness. You have healthy habits but watch for early warning signs.", prob: "Balanced", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "At Risk", desc: "Early signs of burnout are present. Pick your lowest-scoring category and start with recommendations today.", prob: "At Risk", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "High Risk", desc: "Active burnout symptoms detected. You need to take action — reduce workload, strengthen boundaries, and prioritize recovery.", prob: "High Risk", color: "#ef4444" },
+      { min: 0, grade: "F", label: "Severe Burnout", desc: "Critical burnout risk. Professional support is strongly recommended.", prob: "Severe", color: "#dc2626" }
+    ]
   }
 };
