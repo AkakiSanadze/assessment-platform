@@ -1323,5 +1323,86 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🔧 Tinkerer", desc: "You can build working agents, but the code is fragile. Tool design is ad-hoc, memory is mostly ephemeral, evaluation is manual, and error handling is reactive. Invest in structure and process.", prob: "Maturity: Tinkerer", color: "#f59e0b" },
       { min: 0,  grade: "F", label: "🌱 Scaffolder", desc: "You're just getting started with AI agent building. You understand the concepts but struggle with practical tool design, memory management, and error handling. Focus on fundamentals — one tool at a time, one memory pattern at a time.", prob: "Maturity: Scaffolder", color: "#ef4444" }
     ]
+  },
+  "cybersecurity-hygiene": {
+    id: "cybersecurity-hygiene",
+    title: "🛡️ Cybersecurity Hygiene Score",
+    icon: "🛡️",
+    subtitle: "20-question test — Passwords, 2FA, Phishing, Device Security",
+    tags: ["Technology", "Security"],
+    description: "How good is your cybersecurity hygiene? Not about knowing theory — about your actual daily habits.",
+    standalone: "cybersecurity-hygiene.html",
+    footer: "Behavioural self-assessment — 4 dimensions of cybersecurity hygiene based on NIST CSF, OWASP guidelines, and industry best practices",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Passwords", icon: "🔑", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I use a password manager to store and generate strong, unique passwords for every account" },
+          { id: "A2", text: "I create passwords that are at least 12 characters with a mix of letters, numbers, and symbols" },
+          { id: "A3", text: "I never reuse passwords across different websites or services — every account has its own unique password" },
+          { id: "A4", text: "I change my passwords immediately if I suspect an account has been compromised" },
+          { id: "A5", text: "I regularly audit my passwords and update any that are weak, old, or exposed in data breaches" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Your password habits are putting all your accounts at risk. Reusing passwords is the #1 way accounts get compromised. Install a password manager today — Bitwarden or 1Password — and start generating unique, strong passwords for every account." },
+          { maxScore: 70, text: "You have some good password habits but room to improve. Make sure every single account has a unique password — no exceptions. Audit your existing passwords using your password manager's built-in health check." },
+          { maxScore: 100, text: "Excellent password hygiene. You understand that unique, strong passwords are the foundation of digital security. Keep using your password manager and enable breach monitoring." }
+        ]
+      },
+      {
+        id: "B", name: "Two-Factor Authentication", icon: "🔐", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I enable two-factor authentication on every online account that supports it" },
+          { id: "B2", text: "I use an authenticator app (like Google Authenticator, Authy, or Microsoft Authenticator) rather than SMS for 2FA" },
+          { id: "B3", text: "I store backup codes safely for my 2FA-enabled accounts in case I lose access to my authenticator device" },
+          { id: "B4", text: "I use hardware security keys (like YubiKey) or passkeys for my most important accounts (email, banking, crypto)" },
+          { id: "B5", text: "I understand the security differences between SMS-based 2FA, app-based TOTP, and hardware security keys" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You're missing the single most effective account protection. Enable 2FA on your email first, then banking, social media, and work accounts. Use an authenticator app (not SMS) for best security." },
+          { maxScore: 70, text: "You use 2FA on some accounts but not consistently. Enable it everywhere it's offered. Consider hardware security keys (YubiKey) for your most critical accounts." },
+          { maxScore: 100, text: "Outstanding 2FA adoption. You use authenticator apps or hardware keys and have backup codes stored safely. Stay updated on new methods like passkeys." }
+        ]
+      },
+      {
+        id: "C", name: "Phishing Awareness", icon: "🎣", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I carefully check email sender addresses before clicking any links or opening attachments" },
+          { id: "C2", text: "I can identify common phishing signs — urgency pressure, poor grammar, mismatched URLs, unexpected attachments" },
+          { id: "C3", text: "I hover over links to preview the real URL before clicking them, rather than clicking blindly" },
+          { id: "C4", text: "I report suspicious emails to my organization's security team instead of deleting or ignoring them" },
+          { id: "C5", text: "I never enter my credentials on a page I reached through a link in an email, text message, or social media DM" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You're vulnerable to phishing — the most common attack vector. Check sender addresses carefully, hover over links before clicking, and remember: urgency is always a red flag." },
+          { maxScore: 70, text: "You have some phishing awareness but need sharper instincts. Practice 'verify before trust' — always check URLs by hovering, and be skeptical of unexpected messages." },
+          { maxScore: 100, text: "You have strong phishing detection skills. Your cautious approach is your best defense. Share these habits with colleagues and family." }
+        ]
+      },
+      {
+        id: "D", name: "Device Security", icon: "📱", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I install operating system and software updates within 24 hours of release" },
+          { id: "D2", text: "I automatically lock my computer and phone whenever I step away from them" },
+          { id: "D3", text: "I use full-disk encryption (FileVault, BitLocker, or device encryption) on all my devices" },
+          { id: "D4", text: "I only connect to secure, trusted Wi-Fi networks — I never use open public Wi-Fi without a VPN" },
+          { id: "D5", text: "I regularly back up my important files using the 3-2-1 rule (3 copies, 2 media types, 1 offsite)" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Your devices are your weakest layer. Turn on automatic updates, enable auto-lock, encrypt your hard drive, and never use public Wi-Fi without a VPN." },
+          { maxScore: 70, text: "Reasonable device security but gaps remain. Confirm auto-updates on ALL devices (including router), full-disk encryption active everywhere, and 3-2-1 backups in place." },
+          { maxScore: 100, text: "Excellent device security. Keep monitoring for firmware updates and security patches. Consider DNS filtering for an extra protection layer." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🛡️ Cyber Guardian", desc: "Exemplary cybersecurity habits. You treat security as a daily practice, not an afterthought. Your accounts are well-protected, you spot threats instinctively, and your devices are hardened. Maintain your vigilance — cybersecurity is a marathon, not a sprint. Share your knowledge with friends and family who are less security-aware.", prob: "Security Posture: Guardian", color: "#10b981" },
+      { min: 70, grade: "B", label: "🔒 Security Conscious", desc: "Solid security habits with clear strengths. You're aware of the main threats and take reasonable precautions. The gap to Guardian level is consistency — make sure 2FA is enabled everywhere, update devices promptly, and consider adding a password manager if you haven't already.", prob: "Security Posture: Conscious", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚠️ Casual Defender", desc: "You know the basics of cybersecurity but have notable gaps in practice. Start with one change: enable a password manager and 2FA on your email — it's the single highest-impact step you can take.", prob: "Security Posture: Casual", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🎯 At Risk", desc: "Your cybersecurity habits have significant gaps that leave you exposed. Start with the basics: use a password manager, enable 2FA on email, and install updates promptly. These three changes eliminate 80% of common attack vectors.", prob: "Security Posture: At Risk", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "🚨 Vulnerable", desc: "Your digital life is dangerously exposed. Start today: 1) Install a password manager, 2) Turn on 2FA for your email, 3) Update all your devices. Do these this week.", prob: "Security Posture: Vulnerable", color: "#dc2626" }
+    ]
   }
 };
