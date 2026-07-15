@@ -1201,5 +1201,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🆘 Heavy Dependent", desc: "You're outsourcing significant thinking to AI. Critical thinking scores drop measurably at this level (2025 study: 580 students showed AI dependence → cognitive fatigue → lower critical thinking). Start with a digital detox: 2 hours daily without AI.", prob: "Dependency: High", color: "#ef4444" },
       { min: 0,  grade: "F", label: "⚠️ Critical Dependency", desc: "Full cognitive outsourcing. You panic without AI — your thinking muscle has atrophied. This is urgent — your independent capability is at risk. Take a 48-hour AI fast this week. Rebuild from scratch. The cost of not acting: complete loss of independent problem-solving ability.", prob: "Dependency: Critical", color: "#dc2626" }
     ]
+  },
+  "deepfake-literacy": {
+    id: "deepfake-literacy",
+    title: "🧠 Deepfake Detection Literacy",
+    icon: "🧠",
+    subtitle: "20-question test — Visual Cues, Audio Artifacts, Source Checking, Skepticism Level",
+    tags: ["Technology", "Media Literacy"],
+    description: "How well can you detect AI-generated media? 4 categories, 20 questions",
+    standalone: "deepfake-literacy.html",
+    footer: "Based on deepfake detection research from NewsGuard, MIT Media Lab, and academic media literacy studies (2025–2026)",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Visual Cues", icon: "👁️", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I notice unnatural blinking patterns or lack of blinking in videos" },
+          { id: "A2", text: "I check for lip-sync mismatches between speech and mouth movement" },
+          { id: "A3", text: "I pay attention to inconsistent lighting or shadows on faces vs the background" },
+          { id: "A4", text: "I examine skin texture for unnatural smoothness or waxy appearance" },
+          { id: "A5", text: "I look for blurring or artifacts around the edges of faces in videos" }
+        ]
+      },
+      {
+        id: "B", name: "Audio Artifacts", icon: "🎧", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I listen for unnatural pauses or robotic cadence in speech" },
+          { id: "B2", text: "I notice when a voice lacks natural breathing sounds" },
+          { id: "B3", text: "I can detect mismatched ambient reverb or background noise" },
+          { id: "B4", text: "I pay attention to unusual pitch shifts or tonal inconsistencies" },
+          { id: "B5", text: "I recognize when a voice lacks natural emotional inflection" }
+        ]
+      },
+      {
+        id: "C", name: "Source Checking", icon: "🔍", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I use reverse image or video search to verify suspicious media" },
+          { id: "C2", text: "I check the original source and upload date before sharing content" },
+          { id: "C3", text: "I look for metadata or digital fingerprints to verify authenticity" },
+          { id: "C4", text: "I cross-reference suspicious content with reliable news sources" },
+          { id: "C5", text: "I verify the context — does the video match what reputable sources report?" }
+        ]
+      },
+      {
+        id: "D", name: "Skepticism Level", icon: "🛡️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I question highly emotional or sensational content before believing it" },
+          { id: "D2", text: "I consider the motivation behind why a video or audio clip was created" },
+          { id: "D3", text: "I stay calm and verify before reacting to shocking content" },
+          { id: "D4", text: "I recognize that even highly realistic content can be AI-generated fake" },
+          { id: "D5", text: "I actively update my understanding as deepfake technology evolves" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🛡️ Deepfake Sentinel", desc: "Excellent deepfake detection literacy. You can identify AI-generated media across visual, audio, and source cues with high accuracy. Keep educating others and stay updated as technology evolves.", prob: "Detection: Expert", color: "#10b981" },
+      { min: 70, grade: "B", label: "✅ Literate Defender", desc: "Strong detection skills. You catch most deepfakes but sophisticated AI-generated media may still fool you in specific areas. Focus on your weakest category.", prob: "Detection: Proficient", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚠️ Casual Viewer", desc: "Average deepfake literacy. You can spot obvious fakes but advanced deepfakes using the latest AI models can deceive you. Practice active verification habits daily.", prob: "Detection: Average", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🚨 Easily Deceived", desc: "Below-average detection skills. You're vulnerable to deepfake-based disinformation. Start practicing basic verification techniques — reverse image search, checking sources.", prob: "Detection: At Risk", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "❌ Digital Naive", desc: "High vulnerability to deepfakes. You may not know what signs to look for or how to verify media. Start with the basics — blinking, skin texture, source checking.", prob: "Detection: Vulnerable", color: "#dc2626" }
+    ]
   }
 };
