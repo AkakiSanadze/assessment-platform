@@ -1262,5 +1262,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🚨 Easily Deceived", desc: "Below-average detection skills. You're vulnerable to deepfake-based disinformation. Start practicing basic verification techniques — reverse image search, checking sources.", prob: "Detection: At Risk", color: "#ef4444" },
       { min: 0,  grade: "F", label: "❌ Digital Naive", desc: "High vulnerability to deepfakes. You may not know what signs to look for or how to verify media. Start with the basics — blinking, skin texture, source checking.", prob: "Detection: Vulnerable", color: "#dc2626" }
     ]
+  },
+  "ai-agent-builder": {
+    id: "ai-agent-builder",
+    title: "🤖 AI Agent Builder Assessment",
+    icon: "🤖",
+    subtitle: "20-question test — Tool Use, Memory Design, Evaluation Loops, Failure Handling",
+    tags: ["Technology", "AI"],
+    description: "How mature are you as an AI agent builder? 4 categories, 20 questions",
+    standalone: "ai-agent-builder.html",
+    footer: "Based on 2026 AI agent architecture research and production patterns",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Tool Use", icon: "🛠️", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I design tools with clear, specific signatures and avoid overly broad or ambiguous parameters" },
+          { id: "A2", text: "I validate tool inputs and outputs rather than trusting the LLM to always produce correct arguments" },
+          { id: "A3", text: "I compose multiple tools into coherent workflows instead of relying on a single monolithic tool" },
+          { id: "A4", text: "I document tool behavior, side effects, and error conditions so the agent can use them correctly" },
+          { id: "A5", text: "I proactively monitor tool usage patterns and optimize frequently-called tools for performance" }
+        ]
+      },
+      {
+        id: "B", name: "Memory Design", icon: "🧠", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I design clear memory structures — separating short-term context from long-term knowledge" },
+          { id: "B2", text: "I implement context window management strategies (summarization, pruning, sliding window) to prevent token overflow" },
+          { id: "B3", text: "I persist important agent state across sessions rather than relying on ephemeral conversation context" },
+          { id: "B4", text: "I design memory retrieval strategies that surface the right information at the right time" },
+          { id: "B5", text: "I regularly audit what the agent remembers and prune stale or irrelevant information" }
+        ]
+      },
+      {
+        id: "C", name: "Evaluation Loops", icon: "🔄", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I define clear success criteria for agent behavior before writing any code" },
+          { id: "C2", text: "I run systematic evaluations — not just manual spot checks — to validate agent behavior" },
+          { id: "C3", text: "I use regression testing when modifying agent prompts, tools, or memory strategies" },
+          { id: "C4", text: "I gather and analyze failure cases to systematically improve the agent" },
+          { id: "C5", text: "I measure and track agent performance metrics over time rather than relying on intuition" }
+        ]
+      },
+      {
+        id: "D", name: "Failure Handling", icon: "🛡️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I anticipate common failure modes (tool errors, timeouts, hallucinations) and design for them upfront" },
+          { id: "D2", text: "I implement retry logic with exponential backoff and graceful degradation" },
+          { id: "D3", text: "I design guardrails that prevent the agent from making irreversible mistakes" },
+          { id: "D4", text: "I log failures with enough context to debug and fix the root cause" },
+          { id: "D5", text: "I build fallback strategies — when the agent fails, it has a clear recovery path" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🏆 Agent Engineer", desc: "You master all four dimensions of agent building. Your tools are clean and composable, your memory strategies are elegant, your evaluation is automated and data-driven, and every failure mode is anticipated and handled gracefully. You're ready to mentor others and build production-grade multi-agent systems.", prob: "Maturity: Master", color: "#8b5cf6" },
+      { min: 70, grade: "B", label: "🧩 Architect", desc: "You design agents with a systems-thinking mindset. Tool contracts are clear, memory strategies are sophisticated, evaluation is rigorous, and failures degrade gracefully. You produce production-ready code that others can build on.", prob: "Maturity: Architect", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "⚙️ Builder", desc: "You build reliable agents with good tool design and structured memory. You have basic evaluation loops and know the common failure patterns. Consistency and documentation are the next frontiers.", prob: "Maturity: Builder", color: "#10b981" },
+      { min: 40, grade: "D", label: "🔧 Tinkerer", desc: "You can build working agents, but the code is fragile. Tool design is ad-hoc, memory is mostly ephemeral, evaluation is manual, and error handling is reactive. Invest in structure and process.", prob: "Maturity: Tinkerer", color: "#f59e0b" },
+      { min: 0,  grade: "F", label: "🌱 Scaffolder", desc: "You're just getting started with AI agent building. You understand the concepts but struggle with practical tool design, memory management, and error handling. Focus on fundamentals — one tool at a time, one memory pattern at a time.", prob: "Maturity: Scaffolder", color: "#ef4444" }
+    ]
   }
 };
