@@ -1140,5 +1140,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🌀 Chronic Overthinker", desc: "Overthinking significantly impacts your daily life. You frequently experience analysis paralysis, rumination, and mental rehearsal. Your mental energy is drained by repetitive thought loops. The recommendations below are critical — every strategy you implement can reclaim real time and peace of mind.", prob: "Chronic", color: "#ef4444" },
       { min: 0,  grade: "F", label: "⛓️ Paralyzed Mind", desc: "Overthinking controls your life. Your mental energy is consumed by repetitive thought patterns that prevent action and peace. Seeking professional support alongside these recommendations is strongly advised. Recovery is possible — start with one small change today.", prob: "Paralyzed", color: "#dc2626" }
     ]
+  },
+  "chatgpt-dependency-index": {
+    id: "chatgpt-dependency-index",
+    title: "🤖 ChatGPT Dependency Index",
+    icon: "🤖",
+    subtitle: "20-question test — Daily Usage, Critical Thinking, Prompt Laziness, Offline Panic",
+    tags: ["Technology", "AI", "Psychology"],
+    description: "How dependent are you on ChatGPT? 4 dimensions of AI dependency.",
+    standalone: "chatgpt-dependency-index.html",
+    footer: "Based on behavioral psychology — AI dependency, cognitive outsourcing, and digital resilience patterns",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Daily Usage", icon: "📱", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I go through entire days without using ChatGPT" },
+          { id: "A2", text: "I only use ChatGPT for specific tasks, not as a general habit" },
+          { id: "A3", text: "I have clear boundaries for when I do and don't use ChatGPT" },
+          { id: "A4", text: "I can complete most daily tasks without AI assistance" },
+          { id: "A5", text: "My ChatGPT usage is measured and intentional, not automatic" }
+        ]
+      },
+      {
+        id: "B", name: "Critical Thinking Loss", icon: "🧠", weight: 0.30,
+        questions: [
+          { id: "B1", text: "I always think through a problem myself before asking ChatGPT" },
+          { id: "B2", text: "I question and verify ChatGPT's answers instead of accepting them" },
+          { id: "B3", text: "I can solve problems independently without AI help" },
+          { id: "B4", text: "I notice when ChatGPT's suggestions are wrong or misleading" },
+          { id: "B5", text: "Using ChatGPT has not reduced my ability to think through problems" }
+        ]
+      },
+      {
+        id: "C", name: "Prompt Laziness", icon: "⚡", weight: 0.20,
+        questions: [
+          { id: "C1", text: "I write detailed, specific prompts rather than quick one-liners" },
+          { id: "C2", text: "I structure my prompts with clear context and instructions" },
+          { id: "C3", text: "I edit and refine AI outputs rather than using them verbatim" },
+          { id: "C4", text: "I put genuine effort into my prompts even for simple requests" },
+          { id: "C5", text: "When ChatGPT misunderstands, I improve my prompt rather than accepting poor output" }
+        ]
+      },
+      {
+        id: "D", name: "Offline Panic", icon: "😰", weight: 0.20,
+        questions: [
+          { id: "D1", text: "When ChatGPT is unavailable, I calmly continue my work with other tools" },
+          { id: "D2", text: "I have a backup plan for when AI tools are down" },
+          { id: "D3", text: "ChatGPT being offline doesn't affect my mood or productivity" },
+          { id: "D4", text: "I can produce the same quality of work without ChatGPT" },
+          { id: "D5", text: "I feel no anxiety when I can't access ChatGPT" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🧠 Independent Thinker", desc: "You use ChatGPT as a tool — not a crutch. Healthy boundaries, sharp critical thinking, zero panic when offline. A 2025 survey of 666 people found that high AI dependency correlates with lower critical thinking — you're on the right side of that line. Keep it up.", prob: "Dependency: None", color: "#10b981" },
+      { min: 70, grade: "B", label: "⚖️ Conscious User", desc: "You use ChatGPT regularly but stay aware. You question outputs and maintain some independence. Watch for the drift — every year of heavy AI use can quietly erode 10-15% of independent thinking if unchecked.", prob: "Dependency: Low", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🤖 Habitual User", desc: "AI is becoming an automatic reflex. You reach for ChatGPT before your own brain. Research shows this pattern leads to cognitive fatigue and reduced critical thinking over time. Try one 'think-first' rule: 3 minutes of your own thought before every AI query.", prob: "Dependency: Moderate", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🆘 Heavy Dependent", desc: "You're outsourcing significant thinking to AI. Critical thinking scores drop measurably at this level (2025 study: 580 students showed AI dependence → cognitive fatigue → lower critical thinking). Start with a digital detox: 2 hours daily without AI.", prob: "Dependency: High", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "⚠️ Critical Dependency", desc: "Full cognitive outsourcing. You panic without AI — your thinking muscle has atrophied. This is urgent — your independent capability is at risk. Take a 48-hour AI fast this week. Rebuild from scratch. The cost of not acting: complete loss of independent problem-solving ability.", prob: "Dependency: Critical", color: "#dc2626" }
+    ]
   }
 };
