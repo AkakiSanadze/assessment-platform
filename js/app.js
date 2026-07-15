@@ -336,7 +336,7 @@ function renderCatalog() {
 
       var iconWrap = document.createElement('div');
       iconWrap.className = 'card-icon-wrap';
-      iconWrap.textContent = assessment.icon;
+      iconWrap.innerHTML = '<img src="icons/' + assessment.id + '.webp" alt="" class="card-icon-img" loading="lazy">';
       header.appendChild(iconWrap);
 
       var titleGroup = document.createElement('div');
@@ -584,7 +584,7 @@ function renderAssessmentHeader(assessment) {
 
   var iconEl = document.createElement('div');
   iconEl.className = 'header-icon';
-  iconEl.textContent = assessment.icon;
+  iconEl.innerHTML = '<img src="icons/' + assessment.id + '.webp" alt="" class="header-icon-img" loading="lazy">';
   header.appendChild(iconEl);
 
   var h1 = document.createElement('h1');
