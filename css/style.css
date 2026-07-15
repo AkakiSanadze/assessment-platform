@@ -520,6 +520,12 @@ a:hover {
   margin: 0 auto;
 }
 
+@media (max-width: 600px) {
+  .header-icon {
+    margin-top: 8px;
+  }
+}
+
 /* ─── Card Preview (description overlay on hover) ─── */
 
 .card-preview {

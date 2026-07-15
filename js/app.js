@@ -588,7 +588,9 @@ function renderAssessmentHeader(assessment) {
   header.appendChild(iconEl);
 
   var h1 = document.createElement('h1');
-  h1.textContent = assessment.title;
+  /* Strip leading emoji from title (same pattern as card titles) */
+  var cleanTitle = (assessment.title || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{20A0}-\u{20CF}]\s*/u, '');
+  h1.textContent = cleanTitle || assessment.title;
   header.appendChild(h1);
 
   var sub = document.createElement('div');
