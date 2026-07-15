@@ -998,5 +998,86 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🌫️ Uncertain Explorer", desc: "Many aspects feel challenging and unclear. You may feel overwhelmed by daily demands. Consider journaling to track patterns — what times of day work best, what environments help, what drains you.", prob: "Awareness: Growing", color: "#ef4444" },
       { min: 0,  grade: "F", label: "🌪️ Overwhelmed", desc: "Daily life feels like a struggle — focus, organization, and restlessness are significant challenges. Please remember: this is a self-awareness tool, not a diagnosis. If daily life feels unmanageable, consider speaking with a healthcare professional who can provide personalized guidance.", prob: "Awareness: Starting", color: "#dc2626" }
     ]
+  },
+  "decision-fatigue-index": {
+    id: "decision-fatigue-index",
+    title: "🧠 Decision Fatigue Index",
+    icon: "🧠",
+    subtitle: "4 categories · 20 questions — Daily Load, Simplification, Delegation, Regret",
+    tags: ["Psychology", "Productivity", "Health"],
+    description: "Measure how depleted your decision-making capacity really is. 4 categories, 20 questions.",
+    standalone: "decision-fatigue-index.html",
+    footer: "Based on Baumeister's ego depletion research and modern cognitive load theory",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Daily Load", icon: "🎯", weight: 0.30,
+        questions: [
+          { id: "A1", text: "At the end of the day, I still have enough mental energy for personal decisions" },
+          { id: "A2", text: "Unexpected decisions don't derail my day — I handle them calmly" },
+          { id: "A3", text: "I schedule important decisions for the morning, when my mind is freshest" },
+          { id: "A4", text: "I feel in control of how many decisions I need to make each day" },
+          { id: "A5", text: "Even after a day full of decisions, I can think clearly about important matters" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Your decision volume is too high. Start by tracking how many decisions you make in a day — awareness is the first step. Identify 3 decisions you can defer or eliminate tomorrow." },
+          { maxScore: 70, text: "You're managing okay, but heavy days still drain you. Try scheduling your hardest decisions before noon and protecting a 'no-decision' block (30-60 min) in your afternoon." },
+          { maxScore: 100, text: "Excellent load management. You've mastered the art of preserving mental energy for what matters. Share your system with others — teaching reinforces your own habits." }
+        ]
+      },
+      {
+        id: "B", name: "Simplification", icon: "⚡", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I have routines that automate small daily decisions (meals, clothes, schedule)" },
+          { id: "B2", text: "I use checklists, templates, or automation to reduce the number of decisions I make" },
+          { id: "B3", text: "I batch similar decisions together and handle them at once, not one by one" },
+          { id: "B4", text: "I consciously limit my options before making a choice" },
+          { id: "B5", text: "I have a system for saying 'no' to unnecessary decisions" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You're making too many small decisions manually. Pick one daily decision (breakfast, outfit, or commute) and automate it with a routine. One habit saves 50+ micro-decisions per week." },
+          { maxScore: 70, text: "You have some systems, but inconsistency costs you. Try batching: group similar decisions (email, errands, meetings) into 2-3 time blocks per day." },
+          { maxScore: 100, text: "Strong simplification skills. Your systems are working. Challenge yourself to eliminate one more decision category entirely — what can you put on autopilot next?" }
+        ]
+      },
+      {
+        id: "C", name: "Delegation", icon: "🤝", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I confidently trust others to make decisions they are capable of handling" },
+          { id: "C2", text: "I trust my team/colleagues/family to make good decisions without my input" },
+          { id: "C3", text: "I rarely feel I need to personally approve every decision" },
+          { id: "C4", text: "I proactively discuss which decisions others can take off my plate" },
+          { id: "C5", text: "I'm comfortable releasing control over small decisions" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "You're carrying too much alone. Start small: delegate one low-stakes decision this week (grocery planning, meeting scheduling, a routine work task). Trust builds with practice." },
+          { maxScore: 70, text: "You delegate some but still hold on to too much. Identify 3 decisions you're currently making that someone else could handle. Delegate them this week." },
+          { maxScore: 100, text: "You delegate effectively. Your team/network is a force multiplier. Consider mentoring others in delegation — the best way to master a skill is to teach it." }
+        ]
+      },
+      {
+        id: "D", name: "Regret", icon: "🛡️", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I rarely second-guess decisions I've already made" },
+          { id: "D2", text: "I'm okay with imperfect decisions — I don't dwell on them" },
+          { id: "D3", text: "I don't lose sleep over decisions I made during a busy day" },
+          { id: "D4", text: "When I make a wrong decision, I recover quickly and move on" },
+          { id: "D5", text: "I trust my decision-making process, even when the outcome isn't perfect" }
+        ],
+        recommendations: [
+          { maxScore: 40, text: "Decision regret is consuming your mental energy. Practice the '5-minute rule': after a decision, allow 5 minutes to reflect, then move on. Rehashing costs energy without improving outcomes." },
+          { maxScore: 70, text: "You recover from bad decisions, but slowly. Try writing down your decision process before judging the outcome. A good process can produce a bad result — trust the process, not the outcome." },
+          { maxScore: 100, text: "Healthy relationship with your decisions. You separate process from outcome. Use this resilience to take more calculated risks — your decision confidence is your superpower." }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🟢 Strategic Decider", desc: "Exceptional decision management. You conserve energy for what matters, delegate effectively, and rarely second-guess yourself. Your brain is optimized for high-impact choices.", prob: "Strategic", color: "#10b981" },
+      { min: 70, grade: "B", label: "🔵 Balanced Decider", desc: "Good overall, but some areas need attention. Small improvements in simplification or delegation could save you hours of mental energy each week.", prob: "Balanced", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🟡 Fatigued Decider", desc: "Decision fatigue is noticeable — you make worse choices later in the day. Time to build systems and routines. A 1-hour simplification investment saves 100+ hours per year.", prob: "Fatigued", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🟠 Depleted Decider", desc: "Frequently impulsive or regrettable decisions. Your cognitive reserves are running low. Prioritize rest, routines, and delegation — your brain needs a break.", prob: "Depleted", color: "#f97316" },
+      { min: 0,  grade: "F", label: "🔴 Crisis Zone", desc: "Critical level. Decision fatigue is draining your life quality. Immediate changes to routines, delegation, and recovery are essential. Start with one small routine today.", prob: "Crisis", color: "#dc2626" }
+    ]
   }
 };
