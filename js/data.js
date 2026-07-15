@@ -1079,5 +1079,66 @@ const ASSESSMENTS = {
       { min: 40, grade: "D", label: "🟠 Depleted Decider", desc: "Frequently impulsive or regrettable decisions. Your cognitive reserves are running low. Prioritize rest, routines, and delegation — your brain needs a break.", prob: "Depleted", color: "#f97316" },
       { min: 0,  grade: "F", label: "🔴 Crisis Zone", desc: "Critical level. Decision fatigue is draining your life quality. Immediate changes to routines, delegation, and recovery are essential. Start with one small routine today.", prob: "Crisis", color: "#dc2626" }
     ]
+  },
+  "overthinking-test": {
+    id: "overthinking-test",
+    title: "🧠 Overthinking Assessment",
+    icon: "🧠",
+    subtitle: "4 categories, 20 questions — Analysis Paralysis, Rehearsal, Rumination, Decision Speed",
+    tags: ["Psychology", "Growth"],
+    description: "Discover your overthinking patterns across 4 dimensions: Analysis Paralysis, Rehearsal, Rumination, Decision Speed",
+    standalone: "overthinking-test.html",
+    footer: "Based on cognitive psychology — analysis paralysis, rehearsal, rumination, and decision-speed frameworks",
+    questionsPerCategory: 5,
+    maxPerQuestion: 5,
+    categories: [
+      {
+        id: "A", name: "Analysis Paralysis", icon: "🎯", weight: 0.30,
+        questions: [
+          { id: "A1", text: "I can weigh my options and reach a decision without getting stuck in \"what if\" loops" },
+          { id: "A2", text: "When faced with multiple good choices, I pick one and move forward confidently" },
+          { id: "A3", text: "I trust my initial analysis without needing to re-examine everything repeatedly" },
+          { id: "A4", text: "I can make decisions with incomplete information without excessive anxiety" },
+          { id: "A5", text: "I rarely second-guess myself after making a choice" }
+        ]
+      },
+      {
+        id: "B", name: "Rehearsal", icon: "🔄", weight: 0.25,
+        questions: [
+          { id: "B1", text: "I don't mentally rehearse conversations before they happen" },
+          { id: "B2", text: "After a conversation ends, I can let it go without replaying it in my head" },
+          { id: "B3", text: "I speak spontaneously without needing to plan every word in advance" },
+          { id: "B4", text: "I don't worry about what I should have said differently after a conversation" },
+          { id: "B5", text: "I rarely prepare multiple scripts for casual social interactions" }
+        ]
+      },
+      {
+        id: "C", name: "Rumination", icon: "🔁", weight: 0.25,
+        questions: [
+          { id: "C1", text: "I can let go of past mistakes without replaying them over and over" },
+          { id: "C2", text: "I don't dwell on negative events long after they've passed" },
+          { id: "C3", text: "I rarely think about embarrassing moments from the past" },
+          { id: "C4", text: "I can move on from criticism without overthinking it" },
+          { id: "C5", text: "I don't analyze past conversations for hidden meanings" }
+        ]
+      },
+      {
+        id: "D", name: "Decision Speed", icon: "⚡", weight: 0.20,
+        questions: [
+          { id: "D1", text: "I make most decisions quickly and confidently" },
+          { id: "D2", text: "I don't need excessive time to choose between comparable options" },
+          { id: "D3", text: "Once I've decided, I rarely reconsider or change my mind" },
+          { id: "D4", text: "I trust my gut feeling when making decisions" },
+          { id: "D5", text: "I don't postpone decisions because I can't choose" }
+        ]
+      }
+    ],
+    gradeBands: [
+      { min: 85, grade: "A", label: "🧘 Clear Mind", desc: "You rarely overthink. Your mind is clear, decisive, and free from repetitive thought loops. You trust your decisions and move forward without second-guessing. This mental clarity is a rare gift — use it to make bold moves others hesitate on.", prob: "Clear Mind", color: "#10b981" },
+      { min: 70, grade: "B", label: "⚖️ Balanced Thinker", desc: "You overthink sometimes, but generally keep it under control. Occasional mental replays or analysis paralysis happen under stress, but you find your way out. With a few targeted strategies, you can reduce overthinking further — saving hours of mental energy each week.", prob: "Balanced", color: "#3b82f6" },
+      { min: 55, grade: "C", label: "🔄 Active Overthinker", desc: "Overthinking is a regular part of your life. You often replay conversations, get stuck in analysis, or dwell on the past. The good news: you're aware of it, and this test's recommendations are designed specifically for you. Small changes can recover 10+ hours of mental energy per week.", prob: "Active", color: "#f59e0b" },
+      { min: 40, grade: "D", label: "🌀 Chronic Overthinker", desc: "Overthinking significantly impacts your daily life. You frequently experience analysis paralysis, rumination, and mental rehearsal. Your mental energy is drained by repetitive thought loops. The recommendations below are critical — every strategy you implement can reclaim real time and peace of mind.", prob: "Chronic", color: "#ef4444" },
+      { min: 0,  grade: "F", label: "⛓️ Paralyzed Mind", desc: "Overthinking controls your life. Your mental energy is consumed by repetitive thought patterns that prevent action and peace. Seeking professional support alongside these recommendations is strongly advised. Recovery is possible — start with one small change today.", prob: "Paralyzed", color: "#dc2626" }
+    ]
   }
 };
