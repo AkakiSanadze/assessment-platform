@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#3b82f6"/><text x="50" y="68" font-size="52" text-anchor="middle" fill="white" font-family="sans-serif">📋</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="22" fill="url(#g)" opacity="0.12"/>
+  <rect x="0" y="0" width="100" height="100" rx="22" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.3"/>
+  <!-- Head -->
+  <circle cx="50" cy="32" r="18" fill="url(#g)"/>
+  <!-- Body -->
+  <path d="M24 56 L76 56 Q82 56 84 62 Q86 68 86 76 L86 88 Q86 92 82 92 L18 92 Q14 92 14 88 L14 76 Q14 68 16 62 Q18 56 24 56Z" fill="url(#g)" opacity="0.2"/>
+  <!-- Checkmark -->
+  <path d="M38 72 L49 83 L65 62" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

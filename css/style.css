@@ -137,6 +137,12 @@ a:hover {
   letter-spacing: -0.01em;
 }
 
+.nav-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
 .nav-brand:hover {
   text-decoration: none;
   color: var(--blue-light);
@@ -1349,10 +1355,20 @@ a:hover {
 }
 
 .footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 4px;
+}
+
+.footer-logo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .footer-links {
