@@ -178,7 +178,7 @@ a:hover{text-decoration:underline}
   <a href="index.html" class="nav-brand"><img src="logo.svg" alt="" class="nav-logo" width="28" height="28"><span>Self-Assessment</span></a>
   <div class="nav-right">
     <a href="index.html" class="nav-back">← Back</a>
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
   </div>
 </nav>
 
@@ -234,7 +234,8 @@ a:hover{text-decoration:underline}
       <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
       <span class="scale-item"><span class="scale-num">4</span> Often</span>
       <span class="scale-item"><span class="scale-num">5</span> Always</span>
-    </div>
+    
+    <div style="font-size:11px;color:var(--text-dim);margin-top:6px;width:100%;text-align:center">⚠️ Answer honestly — there are no right or wrong answers, just your actual habits</div>
   </div>
 
   <!-- Partial Results -->
@@ -261,12 +262,12 @@ a:hover{text-decoration:underline}
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-share" id="shareBtn" onclick="copyResults()">📋 Copy Results</button>
+        <button class="btn btn-share" id="shareBtn">📋 Copy Results</button>
         <button class="btn btn-danger" id="resetBtn">🔄 Reset & Start Over</button>
       </div>
 
       <div class="history-section">
-        <button class="history-toggle" onclick="var l=document.getElementById('historyList');l.style.display=l.style.display==='none'?'':'none';renderHistory()">📜 History <span id="historyCount"></span></button>
+        <button class="history-toggle" id="historyToggle">📜 History <span id="historyCount"></span></button>
         <div class="history-list" id="historyList" style="display:none"></div>
       </div>
     </div>
@@ -386,7 +387,7 @@ function ls(key, fallback) {
 }
 function ss(key, data) {
   try { localStorage.setItem(key, JSON.stringify(data)); return true; }
-  catch(e) { return false; }
+  catch(e) { showToast('Storage full — data may not save', '⚠️'); return false; }
 }
 function totalQuestions() {
   var t = 0;
@@ -700,7 +701,7 @@ function updateUI(ratings) {
   el = document.getElementById('probDisplay');
   if (el) {
     if (answered === totalQ) { el.textContent = grade.prob || grade.label; }
-    else { el.textContent = '—'; }
+    else if (answered > 0) { el.textContent = (grade.prob || grade.label) + ' (est.)'; } else { el.textContent = '—'; }
   }
   el = document.getElementById('probSub');
   if (el) el.textContent = answered === totalQ ? 'Completed' : 'Complete the test';
@@ -795,7 +796,18 @@ function renderResults(grade, total) {
   renderHistory();
 }
 
-document.addEventListener('DOMContentLoaded', render);
+document.addEventListener('DOMContentLoaded', function() {
+  render();
+  var t = document.getElementById('themeToggle');
+  if (t) t.addEventListener('click', toggleTheme);
+  var s = document.getElementById('shareBtn');
+  if (s) s.addEventListener('click', copyResults);
+  var h = document.getElementById('historyToggle');
+  if (h) h.addEventListener('click', function() {
+    var l = document.getElementById('historyList');
+    if (l) { l.style.display = l.style.display === 'none' ? '' : 'none'; renderHistory(); }
+  });
+});
 </script>
 </body>
 </html>

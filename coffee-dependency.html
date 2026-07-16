@@ -117,7 +117,7 @@ a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<nav class="nav-bar"><a href="index.html" class="nav-brand"><img src="logo.svg" alt="" class="nav-logo" width="28" height="28"><span>Self-Assessment</span></a><div class="nav-right"><a href="index.html" class="nav-back">← Back</a><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button></div></nav>
+<nav class="nav-bar"><a href="index.html" class="nav-brand"><img src="logo.svg" alt="" class="nav-logo" width="28" height="28"><span>Self-Assessment</span></a><div class="nav-right"><a href="index.html" class="nav-back">← Back</a><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></div></nav>
 <div class="container">
   <header class="header">
     <div class="header-icon"><img src="icons/coffee-dependency.webp" alt="" class="header-icon-img"></div>
@@ -168,7 +168,8 @@ a:hover{text-decoration:underline}
       <span class="scale-item"><span class="scale-num">3</span> Sometimes</span>
       <span class="scale-item"><span class="scale-num">4</span> Often</span>
       <span class="scale-item"><span class="scale-num">5</span> Always</span>
-    </div>
+    
+    <div style="font-size:11px;color:var(--text-dim);margin-top:6px;width:100%;text-align:center">⚠️ Answer honestly — there are no right or wrong answers, just your actual habits</div>
   </div>
 
   <!-- Partial Results -->
@@ -302,7 +303,7 @@ function ls(key, fallback) {
 }
 function ss(key, data) {
   try { localStorage.setItem(key, JSON.stringify(data)); return true; }
-  catch(e) { return false; }
+  catch(e) { showToast('Storage full — data may not save', '⚠️'); return false; }
 }
 
 function totalQuestions() {
@@ -627,7 +628,13 @@ function renderHistory(id){var c=document.getElementById('historyList');if(!c)re
 function initShortcuts(){document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='r'||e.key==='R'){var r=document.getElementById('resetBtn')||document.getElementById('resetBtn2');if(r)r.click()}if(e.key==='t'||e.key==='T'){toggleTheme()}})}
 function initTheme(){var saved='dark';try{saved=localStorage.getItem('theme')||'dark'}catch(e){}if(saved==='light')document.documentElement.setAttribute('data-theme','light');var btn=document.getElementById('themeToggle');if(btn)btn.textContent=saved==='light'?'☀️':'🌙'}function toggleTheme(){var html=document.documentElement;var isLight=html.getAttribute('data-theme')==='light';var next=isLight?'':'light';if(next)html.setAttribute('data-theme','light');else html.removeAttribute('data-theme');try{localStorage.setItem('theme',next||'dark')}catch(e){}var btn=document.getElementById('themeToggle');if(btn)btn.textContent=next?'☀️':'🌙'}
 
-document.addEventListener('DOMContentLoaded', function(){initTheme();initShortcuts();render();});
+document.addEventListener('DOMContentLoaded', function(){
+  initTheme();
+  initShortcuts();
+  render();
+  var t = document.getElementById('themeToggle');
+  if (t) t.addEventListener('click', toggleTheme);
+});
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 </body>
